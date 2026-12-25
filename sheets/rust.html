@@ -298,13 +298,13 @@
             },
             {
                 id: 'ml-embedded',
-                title: '🧠 ML Embarqué & Inference',
+                title: '🧠 ML Embarqué & Inférence',
                 icon: 'fa-microchip',
                 color: 'border-l-4 border-green-500',
                 commands: [
                     {
                         cmd: 'Charger un modèle ONNX',
-                        desc: 'onnxruntime ou tract pour inference',
+                        desc: 'onnxruntime ou tract pour inférence',
                         details: {
                             explanation: 'ONNX est le format standard pour l\'échange de modèles ML. Tract et onnxruntime permettent l\'inférence en Rust.',
                             syntax: 'cargo add tract-onnx',
@@ -313,7 +313,7 @@
                                 { flag: 'ort', desc: 'Bindings onnxruntime (plus rapide)' }
                             ],
                             examples: [
-                                { code: 'use tract_onnx::prelude::*;\n\nfn main() -> TractResult<()> {\n    // Charger le modèle\n    let model = tract_onnx::onnx()\n        .model_for_path("model.onnx")?\n        .with_input_fact(0, f32::fact([1, 3, 224, 224]).into())?\n        .into_optimized()?\n        .into_runnable()?;\n    \n    // Préparer l\'entrée\n    let input: Tensor = tract_ndarray::Array4::<f32>::zeros((1, 3, 224, 224)).into();\n    \n    // Inférence\n    let result = model.run(tvec!(input.into()))?;\n    let output = result[0].to_array_view::<f32>()?;\n    \n    println!("Output shape: {:?}", output.shape());\n    Ok(())\n}', desc: 'Inference avec Tract' }
+                                { code: 'use tract_onnx::prelude::*;\n\nfn main() -> TractResult<()> {\n    // Charger le modèle\n    let model = tract_onnx::onnx()\n        .model_for_path("model.onnx")?\n        .with_input_fact(0, f32::fact([1, 3, 224, 224]).into())?\n        .into_optimized()?\n        .into_runnable()?;\n    \n    // Préparer l\'entrée\n    let input: Tensor = tract_ndarray::Array4::<f32>::zeros((1, 3, 224, 224)).into();\n    \n    // Inférence\n    let result = model.run(tvec!(input.into()))?;\n    let output = result[0].to_array_view::<f32>()?;\n    \n    println!("Output shape: {:?}", output.shape());\n    Ok(())\n}', desc: 'Inférence avec Tract' }
                             ],
                             tips: ['Tract est pure Rust = pas de dépendances C'],
                             warnings: ['Convertissez vos modèles PyTorch/TF en ONNX']
@@ -383,7 +383,7 @@
                                 { flag: 'with_threads', desc: 'Multi-threading' }
                             ],
                             examples: [
-                                { code: 'use tflitec::interpreter::{Interpreter, Options};\nuse tflitec::tensor::Tensor;\n\nfn main() -> Result<(), Box<dyn std::error::Error>> {\n    let options = Options::default();\n    let interpreter = Interpreter::with_model_path("model.tflite", Some(options))?;\n    \n    interpreter.allocate_tensors()?;\n    \n    // Remplir l\'entrée\n    let input = interpreter.input(0)?;\n    // input.data_mut() pour modifier les données\n    \n    // Inférence\n    interpreter.invoke()?;\n    \n    // Récupérer la sortie\n    let output = interpreter.output(0)?;\n    let data = output.data::<f32>();\n    \n    Ok(())\n}', desc: 'Inference TFLite' }
+                                { code: 'use tflitec::interpreter::{Interpreter, Options};\nuse tflitec::tensor::Tensor;\n\nfn main() -> Result<(), Box<dyn std::error::Error>> {\n    let options = Options::default();\n    let interpreter = Interpreter::with_model_path("model.tflite", Some(options))?;\n    \n    interpreter.allocate_tensors()?;\n    \n    // Remplir l\'entrée\n    let input = interpreter.input(0)?;\n    // input.data_mut() pour modifier les données\n    \n    // Inférence\n    interpreter.invoke()?;\n    \n    // Récupérer la sortie\n    let output = interpreter.output(0)?;\n    let data = output.data::<f32>();\n    \n    Ok(())\n}', desc: 'Inférence TFLite' }
                             ],
                             tips: ['Modèles INT8 = 4x plus petits, souvent plus rapides'],
                             warnings: ['Nécessite le runtime TFLite C']
@@ -428,7 +428,7 @@
                             examples: [
                                 { code: 'use polars::prelude::*;\n\nfn main() -> Result<(), PolarsError> {\n    let df = df! [\n        "product" => ["A", "B", "A", "C", "B"],\n        "quantity" => [10, 20, 15, 5, 25],\n        "price" => [100.0, 200.0, 100.0, 300.0, 200.0]\n    ]?;\n    \n    let result = df.lazy()\n        // Filtrer\n        .filter(col("quantity").gt(lit(10)))\n        // Ajouter colonnes\n        .with_columns([\n            (col("quantity") * col("price")).alias("total"),\n            col("product").str().to_uppercase().alias("product_upper"),\n        ])\n        // Trier\n        .sort("total", SortOptions::default().with_order_descending(true))\n        .collect()?;\n    \n    println!("{}", result);\n    Ok(())\n}', desc: 'Filtrage et transformation' }
                             ],
-                            tips: ['Chaînez lazy operations avant collect()'],
+                            tips: ['Chaînez lazy opérations avant collect()'],
                             warnings: []
                         }
                     },

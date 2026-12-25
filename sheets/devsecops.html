@@ -26,7 +26,7 @@
                     <i class="fas fa-shield-alt text-3xl text-emerald-400"></i>
                 </div>
                 <h1 class="text-3xl font-bold mb-2 gradient-text">DevSecOps</h1>
-                <p class="text-slate-400">SAST, SCA, secrets, conteneurs, DAST, IaC et securite Kubernetes</p>
+                <p class="text-slate-400">SAST, SCA, secrets, conteneurs, DAST, IaC et sécurité Kubernetes</p>
             </div>
         </div>
     </header>
@@ -60,23 +60,23 @@
                 commands: [
                     {
                         cmd: 'Scanner avec Semgrep',
-                        desc: 'semgrep scan, regles, SARIF',
+                        desc: 'semgrep scan, règles, SARIF',
                         details: {
-                            explanation: 'Semgrep est un outil SAST open-source rapide et configurable pour detecter les vulnerabilites dans le code source.',
+                            explanation: 'Semgrep est un outil SAST open-source rapide et configurable pour détecter les vulnérabilités dans le code source.',
                             syntax: 'semgrep scan --config=auto .\nsemgrep scan --config=p/owasp-top-ten .',
                             options: [
-                                { flag: '--config=auto', desc: 'Detection automatique du langage' },
-                                { flag: '--config=p/NAME', desc: 'Ruleset predefinies (owasp, security-audit)' },
+                                { flag: '--config=auto', desc: 'Détection automatique du langage' },
+                                { flag: '--config=p/NAME', desc: 'Ruleset prédéfinies (owasp, security-audit)' },
                                 { flag: '--sarif', desc: 'Output format SARIF' },
                                 { flag: '--json', desc: 'Output JSON' },
-                                { flag: '--severity=ERROR', desc: 'Filtrer par severite' }
+                                { flag: '--severity=ERROR', desc: 'Filtrer par sévérité' }
                             ],
                             examples: [
                                 { code: '# Scan avec regles auto\nsemgrep scan --config=auto .\n\n# Scan OWASP Top 10\nsemgrep scan --config=p/owasp-top-ten --sarif -o results.sarif .', desc: 'Scan basique' },
-                                { code: '# Regles personnalisees\nrules:\n  - id: hardcoded-secret\n    pattern: password = "$PASSWORD"\n    message: "Secret hardcode detecte"\n    severity: ERROR\n    languages: [python]', desc: 'Regle custom YAML' },
+                                { code: '# Regles personnalisees\nrules:\n  - id: hardcoded-secret\n    pattern: password = "$PASSWORD"\n    message: "Secret hardcode detecte"\n    severity: ERROR\n    languages: [python]', desc: 'Règle custom YAML' },
                                 { code: '# GitHub Actions\n- uses: returntocorp/semgrep-action@v1\n  with:\n    config: p/security-audit', desc: 'CI Integration' }
                             ],
-                            tips: ['Utilisez --config=auto pour commencer', 'Creez des regles custom pour votre codebase'],
+                            tips: ['Utilisez --config=auto pour commencer', 'Créez des règles custom pour votre codebase'],
                             warnings: []
                         }
                     },
@@ -84,31 +84,31 @@
                         cmd: 'Analyser avec SonarQube',
                         desc: 'sonar-scanner, quality gates',
                         details: {
-                            explanation: 'SonarQube analyse la qualite du code et detecte les bugs, vulnerabilites et code smells.',
+                            explanation: 'SonarQube analyse la qualité du code et détecte les bugs, vulnérabilités et code smells.',
                             syntax: 'sonar-scanner -Dsonar.projectKey=myproject',
                             options: [
                                 { flag: 'sonar.projectKey', desc: 'Identifiant du projet' },
-                                { flag: 'sonar.sources', desc: 'Repertoires sources' },
+                                { flag: 'sonar.sources', desc: 'Répertoires sources' },
                                 { flag: 'sonar.host.url', desc: 'URL du serveur SonarQube' },
                                 { flag: 'sonar.token', desc: 'Token d\'authentification' }
                             ],
                             examples: [
                                 { code: '# sonar-project.properties\nsonar.projectKey=myapp\nsonar.sources=src\nsonar.host.url=https://sonarqube.example.com\nsonar.token=${SONAR_TOKEN}', desc: 'Configuration' },
-                                { code: '# Scan\nsonar-scanner\n\n# Avec Docker\ndocker run --rm -v $(pwd):/usr/src sonarsource/sonar-scanner-cli', desc: 'Execution' },
-                                { code: '# Quality Gate check\ncurl -s -u ${SONAR_TOKEN}: \\\n  "${SONAR_URL}/api/qualitygates/project_status?projectKey=${PROJECT}" | \\\n  jq -e ".projectStatus.status == \\"OK\\""', desc: 'Verifier Quality Gate' }
+                                { code: '# Scan\nsonar-scanner\n\n# Avec Docker\ndocker run --rm -v $(pwd):/usr/src sonarsource/sonar-scanner-cli', desc: 'Exécution' },
+                                { code: '# Quality Gate check\ncurl -s -u ${SONAR_TOKEN}: \\\n  "${SONAR_URL}/api/qualitygates/project_status?projectKey=${PROJECT}" | \\\n  jq -e ".projectStatus.status == \\"OK\\""', desc: 'Vérifier Quality Gate' }
                             ],
-                            tips: ['Configurez des Quality Gates strictes', 'Integrez dans les PR pour bloquer les merges'],
+                            tips: ['Configurez des Quality Gates strictes', 'Intégrez dans les PR pour bloquer les merges'],
                             warnings: []
                         }
                     },
                     {
-                        cmd: 'Linter securite Python',
+                        cmd: 'Linter sécurité Python',
                         desc: 'bandit, safety',
                         details: {
-                            explanation: 'Bandit analyse le code Python pour detecter les problemes de securite courants.',
+                            explanation: 'Bandit analyse le code Python pour détecter les problèmes de sécurité courants.',
                             syntax: 'bandit -r src/\nsafety check',
                             options: [
-                                { flag: '-r, --recursive', desc: 'Scan recursif' },
+                                { flag: '-r, --recursive', desc: 'Scan récursif' },
                                 { flag: '-f json', desc: 'Output JSON' },
                                 { flag: '-ll', desc: 'Niveau de confiance minimum' },
                                 { flag: '-s B101', desc: 'Skip certains tests' }
@@ -123,13 +123,13 @@
                         }
                     },
                     {
-                        cmd: 'Linter securite JavaScript',
+                        cmd: 'Linter sécurité JavaScript',
                         desc: 'eslint-plugin-security, njsscan',
                         details: {
-                            explanation: 'Detecte les vulnerabilites dans le code JavaScript/Node.js.',
+                            explanation: 'Détecte les vulnérabilités dans le code JavaScript/Node.js.',
                             syntax: 'eslint --ext .js,.ts src/\nnjsscan --sarif -o report.sarif .',
                             options: [
-                                { flag: 'eslint-plugin-security', desc: 'Plugin ESLint securite' },
+                                { flag: 'eslint-plugin-security', desc: 'Plugin ESLint sécurité' },
                                 { flag: 'njsscan', desc: 'Scanner SAST Node.js' }
                             ],
                             examples: [
@@ -137,12 +137,12 @@
                                 { code: '# njsscan\npip install njsscan\nnjsscan --sarif -o results.sarif ./src', desc: 'njsscan' },
                                 { code: '# npm audit\nnpm audit\nnpm audit --json > audit.json\nnpm audit fix', desc: 'npm audit' }
                             ],
-                            tips: ['Ajoutez eslint-plugin-security a votre config ESLint existante'],
+                            tips: ['Ajoutez eslint-plugin-security à votre config ESLint existante'],
                             warnings: []
                         }
                     },
                     {
-                        cmd: 'Integrer dans CI/CD',
+                        cmd: 'Intégrer dans CI/CD',
                         desc: 'GitHub Actions, GitLab CI',
                         details: {
                             explanation: 'Automatise les scans SAST dans votre pipeline CI/CD.',
@@ -163,7 +163,7 @@
             },
             {
                 id: 'sca-deps',
-                title: '📦 Scanner mes Dependances (SCA)',
+                title: '📦 Scanner mes Dépendances (SCA)',
                 icon: 'fa-boxes',
                 color: 'border-l-4 border-green-500',
                 commands: [
@@ -171,7 +171,7 @@
                         cmd: 'Analyser avec Snyk',
                         desc: 'snyk test, snyk monitor',
                         details: {
-                            explanation: 'Snyk detecte les vulnerabilites dans vos dependances et conteneurs.',
+                            explanation: 'Snyk détecte les vulnérabilités dans vos dépendances et conteneurs.',
                             syntax: 'snyk test\nsnyk monitor',
                             options: [
                                 { flag: 'test', desc: 'Scan local (CI)' },
@@ -184,7 +184,7 @@
                                 { code: '# Container scan\nsnyk container test myimage:latest\nsnyk container monitor myimage:latest', desc: 'Container' },
                                 { code: '# CI/CD\n- name: Snyk\n  uses: snyk/actions/node@master\n  env:\n    SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}\n  with:\n    args: --severity-threshold=high', desc: 'GitHub Actions' }
                             ],
-                            tips: ['snyk monitor envoie les resultats au dashboard pour suivi continu'],
+                            tips: ['snyk monitor envoie les résultats au dashboard pour suivi continu'],
                             warnings: []
                         }
                     },
@@ -192,13 +192,13 @@
                         cmd: 'Scanner avec Trivy',
                         desc: 'trivy fs, SBOM',
                         details: {
-                            explanation: 'Trivy est un scanner open-source polyvalent pour vulnerabilites et misconfigurations.',
+                            explanation: 'Trivy est un scanner open-source polyvalent pour vulnérabilités et misconfigurations.',
                             syntax: 'trivy fs .\ntrivy image myimage:latest',
                             options: [
                                 { flag: 'fs', desc: 'Scan filesystem (deps)' },
                                 { flag: 'image', desc: 'Scan image Docker' },
                                 { flag: 'config', desc: 'Scan IaC configs' },
-                                { flag: '--severity', desc: 'Filtrer par severite' },
+                                { flag: '--severity', desc: 'Filtrer par sévérité' },
                                 { flag: '--format sarif', desc: 'Output SARIF' }
                             ],
                             examples: [
@@ -214,15 +214,15 @@
                         cmd: 'Utiliser Dependabot',
                         desc: 'configuration, alertes',
                         details: {
-                            explanation: 'Dependabot cree automatiquement des PR pour mettre a jour les dependances vulnerables.',
+                            explanation: 'Dependabot créé automatiquement des PR pour mettre à jour les dépendances vulnérables.',
                             syntax: '.github/dependabot.yml',
                             options: [
                                 { flag: 'package-ecosystem', desc: 'Type de deps (npm, pip, docker)' },
-                                { flag: 'schedule.interval', desc: 'Frequence (daily, weekly)' },
+                                { flag: 'schedule.interval', desc: 'Fréquence (daily, weekly)' },
                                 { flag: 'open-pull-requests-limit', desc: 'Limite de PR ouvertes' }
                             ],
                             examples: [
-                                { code: '# .github/dependabot.yml\nversion: 2\nupdates:\n  - package-ecosystem: "npm"\n    directory: "/"\n    schedule:\n      interval: "weekly"\n    open-pull-requests-limit: 10\n    \n  - package-ecosystem: "docker"\n    directory: "/"\n    schedule:\n      interval: "weekly"\n    \n  - package-ecosystem: "github-actions"\n    directory: "/"\n    schedule:\n      interval: "weekly"', desc: 'Configuration complete' },
+                                { code: '# .github/dependabot.yml\nversion: 2\nupdates:\n  - package-ecosystem: "npm"\n    directory: "/"\n    schedule:\n      interval: "weekly"\n    open-pull-requests-limit: 10\n    \n  - package-ecosystem: "docker"\n    directory: "/"\n    schedule:\n      interval: "weekly"\n    \n  - package-ecosystem: "github-actions"\n    directory: "/"\n    schedule:\n      interval: "weekly"', desc: 'Configuration complète' },
                                 { code: '# Grouper les updates\nupdates:\n  - package-ecosystem: "npm"\n    groups:\n      dev-dependencies:\n        patterns:\n          - "*"\n        exclude-patterns:\n          - "react*"', desc: 'Grouping' }
                             ],
                             tips: ['Activez aussi les Security Alerts dans les settings'],
@@ -233,11 +233,11 @@
                         cmd: 'Analyser licences',
                         desc: 'FOSSA, license-checker',
                         details: {
-                            explanation: 'Verifie la conformite des licences de vos dependances.',
+                            explanation: 'Vérifie la conformité des licences de vos dépendances.',
                             syntax: 'license-checker --production\nfossa analyze',
                             options: [
                                 { flag: '--production', desc: 'Deps de production seulement' },
-                                { flag: '--onlyAllow', desc: 'Licences autorisees' },
+                                { flag: '--onlyAllow', desc: 'Licences autorisées' },
                                 { flag: '--failOn', desc: 'Licences interdites' }
                             ],
                             examples: [
@@ -245,12 +245,12 @@
                                 { code: '# pip-licenses (Python)\npip install pip-licenses\npip-licenses --allow-only="MIT;BSD;Apache Software License"', desc: 'Python' },
                                 { code: '# FOSSA CLI\nfossa analyze\nfossa test  # Check policy compliance', desc: 'FOSSA' }
                             ],
-                            tips: ['Definissez une politique de licences acceptables'],
-                            warnings: ['GPL peut etre problematique pour du code proprietaire']
+                            tips: ['Définissez une politique de licences acceptables'],
+                            warnings: ['GPL peut être problématique pour du code propriétaire']
                         }
                     },
                     {
-                        cmd: 'Generer SBOM',
+                        cmd: 'Générer SBOM',
                         desc: 'syft, CycloneDX',
                         details: {
                             explanation: 'Software Bill of Materials - inventaire de tous les composants logiciels.',
@@ -265,7 +265,7 @@
                                 { code: '# Trivy SBOM\ntrivy fs --format cyclonedx --output sbom.json .\ntrivy image --format spdx-json myapp:latest', desc: 'Trivy' },
                                 { code: '# CycloneDX pour Node.js\nnpx @cyclonedx/cyclonedx-npm --output-file sbom.json', desc: 'CycloneDX CLI' }
                             ],
-                            tips: ['SBOM est requis pour la conformite supply chain (ex: EO 14028)'],
+                            tips: ['SBOM est requis pour la conformité supply chain (ex: EO 14028)'],
                             warnings: []
                         }
                     }
@@ -273,15 +273,15 @@
             },
             {
                 id: 'secrets-mgmt',
-                title: '🔑 Gerer mes Secrets',
+                title: '🔑 Gérer mes Secrets',
                 icon: 'fa-key',
                 color: 'border-l-4 border-yellow-500',
                 commands: [
                     {
-                        cmd: 'Detecter les secrets',
+                        cmd: 'Détecter les secrets',
                         desc: 'gitleaks, truffleHog',
                         details: {
-                            explanation: 'Scanne le code et l\'historique Git pour trouver des secrets commites accidentellement.',
+                            explanation: 'Scanne le code et l\'historique Git pour trouver des secrets commités accidentellement.',
                             syntax: 'gitleaks detect --source .\ntrufflehog git file://.',
                             options: [
                                 { flag: 'detect', desc: 'Scan le repo' },
@@ -295,20 +295,20 @@
                                 { code: '# TruffleHog\ntrufflehog git file://. --only-verified\ntrufflehog github --org=myorg', desc: 'TruffleHog' }
                             ],
                             tips: ['Utilisez pre-commit hooks pour bloquer les commits avec secrets'],
-                            warnings: ['Si un secret est commite, considerez-le compromis et rotez-le']
+                            warnings: ['Si un secret est commité, considérez-le compromis et rotez-le']
                         }
                     },
                     {
                         cmd: 'Utiliser Vault',
                         desc: 'HashiCorp Vault, policies',
                         details: {
-                            explanation: 'HashiCorp Vault centralise et securise la gestion des secrets.',
+                            explanation: 'HashiCorp Vault centralise et sécurise la gestion des secrets.',
                             syntax: 'vault kv get secret/myapp\nvault kv put secret/myapp key=value',
                             options: [
                                 { flag: 'kv get', desc: 'Lire un secret' },
-                                { flag: 'kv put', desc: 'Ecrire un secret' },
+                                { flag: 'kv put', desc: 'Écrire un secret' },
                                 { flag: 'kv list', desc: 'Lister les secrets' },
-                                { flag: 'policy write', desc: 'Creer une policy' }
+                                { flag: 'policy write', desc: 'Créer une policy' }
                             ],
                             examples: [
                                 { code: '# Authentification\nexport VAULT_ADDR="https://vault.example.com"\nvault login -method=token\n\n# Lire/Ecrire\nvault kv get secret/myapp/db\nvault kv put secret/myapp/db password="s3cr3t"', desc: 'CLI basique' },
@@ -335,15 +335,15 @@
                                 { code: '# GitLab CI\nvariables:\n  DB_PASSWORD: $DB_PASSWORD  # From CI/CD settings\n\ndeploy:\n  script:\n    - echo $DB_PASSWORD | docker login -u user --password-stdin', desc: 'GitLab CI' },
                                 { code: '# Environment protection\njobs:\n  deploy-prod:\n    environment: production\n    steps:\n      - run: echo ${{ secrets.PROD_API_KEY }}', desc: 'Environment secrets' }
                             ],
-                            tips: ['Utilisez des environments pour separer dev/staging/prod'],
-                            warnings: ['Les secrets sont masques dans les logs mais pas chiffres en memoire']
+                            tips: ['Utilisez des environments pour séparer dev/staging/prod'],
+                            warnings: ['Les secrets sont masqués dans les logs mais pas chiffrés en mémoire']
                         }
                     },
                     {
                         cmd: 'Rotater les secrets',
                         desc: 'rotation automatique',
                         details: {
-                            explanation: 'Change regulierement les secrets pour limiter l\'impact d\'une compromission.',
+                            explanation: 'Change régulièrement les secrets pour limiter l\'impact d\'une compromission.',
                             syntax: 'vault write -f database/rotate-root/mydb',
                             options: [
                                 { flag: 'Rotation manuelle', desc: 'Scripts de rotation' },
@@ -359,10 +359,10 @@
                         }
                     },
                     {
-                        cmd: 'Audit des acces',
+                        cmd: 'Audit des accès',
                         desc: 'logs, alerting',
                         details: {
-                            explanation: 'Tracez qui accede aux secrets et quand.',
+                            explanation: 'Tracez qui accède aux secrets et quand.',
                             syntax: 'vault audit enable file file_path=/var/log/vault_audit.log',
                             options: [
                                 { flag: 'audit enable', desc: 'Active l\'audit' },
@@ -374,7 +374,7 @@
                                 { code: '# AWS CloudTrail\n{\n  "eventSource": "secretsmanager.amazonaws.com",\n  "eventName": "GetSecretValue"\n}', desc: 'AWS CloudTrail' },
                                 { code: '# Alerting (exemple)\nif grep -q "GetSecretValue.*CRITICAL_SECRET" /var/log/vault_audit.log; then\n  send_alert "Secret access detected"\nfi', desc: 'Alerting' }
                             ],
-                            tips: ['Envoyez les logs vers un SIEM pour correlation'],
+                            tips: ['Envoyez les logs vers un SIEM pour corrélation'],
                             warnings: []
                         }
                     }
@@ -382,7 +382,7 @@
             },
             {
                 id: 'container-security',
-                title: '🐳 Securiser mes Conteneurs',
+                title: '🐳 Sécuriser mes Conteneurs',
                 icon: 'fa-docker',
                 color: 'border-l-4 border-cyan-500',
                 commands: [
@@ -390,12 +390,12 @@
                         cmd: 'Scanner images avec Trivy',
                         desc: 'trivy image, CVE',
                         details: {
-                            explanation: 'Detecte les vulnerabilites (CVE) dans les images Docker.',
+                            explanation: 'Détecte les vulnérabilités (CVE) dans les images Docker.',
                             syntax: 'trivy image myimage:latest',
                             options: [
-                                { flag: '--severity', desc: 'Filtrer par severite' },
+                                { flag: '--severity', desc: 'Filtrer par sévérité' },
                                 { flag: '--ignore-unfixed', desc: 'Ignorer CVE sans fix' },
-                                { flag: '--exit-code 1', desc: 'Fail si vulnerabilites' },
+                                { flag: '--exit-code 1', desc: 'Fail si vulnérabilités' },
                                 { flag: '--format sarif', desc: 'Output SARIF' }
                             ],
                             examples: [
@@ -415,15 +415,15 @@
                             syntax: 'docker scout cves myimage:latest\ndocker scout recommendations myimage:latest',
                             options: [
                                 { flag: 'cves', desc: 'Liste les CVE' },
-                                { flag: 'quickview', desc: 'Resume rapide' },
-                                { flag: 'recommendations', desc: 'Suggestions de remediation' }
+                                { flag: 'quickview', desc: 'Résumé rapide' },
+                                { flag: 'recommendations', desc: 'Suggestions de remédiation' }
                             ],
                             examples: [
                                 { code: '# Scan\ndocker scout cves myapp:latest\ndocker scout quickview myapp:latest', desc: 'Scan basique' },
                                 { code: '# Comparaison\ndocker scout compare myapp:latest myapp:previous', desc: 'Compare versions' },
-                                { code: '# SBOM\ndocker scout sbom myapp:latest', desc: 'Generer SBOM' }
+                                { code: '# SBOM\ndocker scout sbom myapp:latest', desc: 'Générer SBOM' }
                             ],
-                            tips: ['Integre avec Docker Desktop pour une vue graphique'],
+                            tips: ['Intègre avec Docker Desktop pour une vue graphique'],
                             warnings: []
                         }
                     },
@@ -431,12 +431,12 @@
                         cmd: 'Hardening Dockerfile',
                         desc: 'USER non-root, COPY vs ADD',
                         details: {
-                            explanation: 'Bonnes pratiques pour securiser vos Dockerfiles.',
+                            explanation: 'Bonnes pratiques pour sécuriser vos Dockerfiles.',
                             syntax: 'FROM base AS builder\nUSER nonroot',
                             options: [
-                                { flag: 'USER', desc: 'Executer en non-root' },
-                                { flag: 'COPY', desc: 'Preferer a ADD' },
-                                { flag: 'multi-stage', desc: 'Reduire la surface d\'attaque' }
+                                { flag: 'USER', desc: 'Exécuter en non-root' },
+                                { flag: 'COPY', desc: 'Préférer à ADD' },
+                                { flag: 'multi-stage', desc: 'Réduire la surface d\'attaque' }
                             ],
                             examples: [
                                 { code: '# Dockerfile securise\nFROM python:3.11-slim AS builder\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\n\nFROM python:3.11-slim\nRUN useradd -m -u 1000 appuser\nWORKDIR /app\nCOPY --from=builder /usr/local/lib/python3.11/site-packages /usr/local/lib/python3.11/site-packages\nCOPY --chown=appuser:appuser . .\nUSER appuser\nCMD ["python", "app.py"]', desc: 'Multi-stage non-root' },
@@ -444,19 +444,19 @@
                                 { code: '# Hadolint (linter)\nhadolint Dockerfile\nhadolint --ignore DL3008 Dockerfile', desc: 'Lint Dockerfile' }
                             ],
                             tips: ['Utilisez des images distroless ou scratch quand possible'],
-                            warnings: ['Evitez ADD sauf pour extraire des archives']
+                            warnings: ['Évitez ADD sauf pour extraire des archives']
                         }
                     },
                     {
                         cmd: 'Signer les images',
                         desc: 'cosign, Notary',
                         details: {
-                            explanation: 'Signe cryptographiquement les images pour garantir leur integrite.',
+                            explanation: 'Signe cryptographiquement les images pour garantir leur intégrité.',
                             syntax: 'cosign sign myregistry/myimage:latest\ncosign verify myregistry/myimage:latest',
                             options: [
                                 { flag: 'sign', desc: 'Signer une image' },
-                                { flag: 'verify', desc: 'Verifier la signature' },
-                                { flag: '--key', desc: 'Cle privee' }
+                                { flag: 'verify', desc: 'Vérifier la signature' },
+                                { flag: '--key', desc: 'Clé privée' }
                             ],
                             examples: [
                                 { code: '# Generer cles\ncosign generate-key-pair\n\n# Signer\ncosign sign --key cosign.key myregistry/myimage:latest\n\n# Verifier\ncosign verify --key cosign.pub myregistry/myimage:latest', desc: 'Cosign basique' },
@@ -471,10 +471,10 @@
                         cmd: 'Runtime security',
                         desc: 'Falco, seccomp',
                         details: {
-                            explanation: 'Detecte les comportements suspects au runtime des conteneurs.',
+                            explanation: 'Détecte les comportements suspects au runtime des conteneurs.',
                             syntax: 'falco -r /etc/falco/falco_rules.yaml',
                             options: [
-                                { flag: 'Falco', desc: 'Detection runtime' },
+                                { flag: 'Falco', desc: 'Détection runtime' },
                                 { flag: 'seccomp', desc: 'Filtrage syscalls' },
                                 { flag: 'AppArmor', desc: 'Confinement' }
                             ],
@@ -483,7 +483,7 @@
                                 { code: '# Seccomp profile\n{\n  "defaultAction": "SCMP_ACT_ERRNO",\n  "syscalls": [\n    {\n      "names": ["read", "write", "exit"],\n      "action": "SCMP_ACT_ALLOW"\n    }\n  ]\n}', desc: 'Seccomp' },
                                 { code: '# Docker avec seccomp\ndocker run --security-opt seccomp=profile.json myimage', desc: 'Docker seccomp' }
                             ],
-                            tips: ['Falco peut alerter sur des comportements anormaux en temps reel'],
+                            tips: ['Falco peut alerter sur des comportements anormaux en temps réel'],
                             warnings: []
                         }
                     }
@@ -499,7 +499,7 @@
                         cmd: 'Scanner avec ZAP',
                         desc: 'zap-baseline, zap-full-scan',
                         details: {
-                            explanation: 'OWASP ZAP scanne les applications web pour detecter les vulnerabilites.',
+                            explanation: 'OWASP ZAP scanne les applications web pour détecter les vulnérabilités.',
                             syntax: 'zap-baseline.py -t https://target.com\nzap-full-scan.py -t https://target.com',
                             options: [
                                 { flag: 'baseline', desc: 'Scan rapide passif' },
@@ -512,28 +512,28 @@
                                 { code: '# Full scan\ndocker run -t owasp/zap2docker-stable zap-full-scan.py \\\n  -t https://myapp.example.com \\\n  -r report.html \\\n  -J report.json', desc: 'Full scan' },
                                 { code: '# GitHub Actions\n- name: ZAP Scan\n  uses: zaproxy/action-baseline@v0.9.0\n  with:\n    target: https://myapp.example.com\n    rules_file_name: .zap/rules.tsv', desc: 'GitHub Actions' }
                             ],
-                            tips: ['Baseline pour CI, full-scan pour tests periodiques approfondis'],
-                            warnings: ['Ne scannez que les environnements autorises!']
+                            tips: ['Baseline pour CI, full-scan pour tests périodiques approfondis'],
+                            warnings: ['Ne scannez que les environnements autorisés!']
                         }
                     },
                     {
                         cmd: 'Fuzzer avec Nuclei',
                         desc: 'nuclei -t, templates',
                         details: {
-                            explanation: 'Nuclei execute des templates de detection de vulnerabilites.',
+                            explanation: 'Nuclei exécute des templates de détection de vulnérabilités.',
                             syntax: 'nuclei -u https://target.com -t templates/',
                             options: [
                                 { flag: '-u', desc: 'URL cible' },
-                                { flag: '-t', desc: 'Templates a utiliser' },
-                                { flag: '-severity', desc: 'Filtrer par severite' },
+                                { flag: '-t', desc: 'Templates à utiliser' },
+                                { flag: '-severity', desc: 'Filtrer par sévérité' },
                                 { flag: '-o', desc: 'Output file' }
                             ],
                             examples: [
-                                { code: '# Scan avec templates\nnuclei -u https://myapp.example.com -t cves/\nnuclei -u https://myapp.example.com -t exposures/ -t vulnerabilities/', desc: 'Templates specifiques' },
-                                { code: '# Par severite\nnuclei -u https://myapp.example.com -severity critical,high -o findings.txt', desc: 'Filtrer severite' },
+                                { code: '# Scan avec templates\nnuclei -u https://myapp.example.com -t cves/\nnuclei -u https://myapp.example.com -t exposures/ -t vulnerabilities/', desc: 'Templates spécifiques' },
+                                { code: '# Par severite\nnuclei -u https://myapp.example.com -severity critical,high -o findings.txt', desc: 'Filtrer sévérité' },
                                 { code: '# Template custom\nid: my-api-check\ninfo:\n  name: Custom API Check\n  severity: medium\nrequests:\n  - method: GET\n    path:\n      - "/api/admin"\n    matchers:\n      - type: status\n        status:\n          - 200', desc: 'Template custom' }
                             ],
-                            tips: ['Nuclei est plus rapide que ZAP pour des checks specifiques'],
+                            tips: ['Nuclei est plus rapide que ZAP pour des checks spécifiques'],
                             warnings: []
                         }
                     },
@@ -541,8 +541,8 @@
                         cmd: 'Tester OWASP Top 10',
                         desc: 'injection, XSS, auth',
                         details: {
-                            explanation: 'Testez les vulnerabilites les plus courantes selon OWASP.',
-                            syntax: 'Tests manuels et automatises',
+                            explanation: 'Testez les vulnérabilités les plus courantes selon OWASP.',
+                            syntax: 'Tests manuels et automatisés',
                             options: [
                                 { flag: 'A01', desc: 'Broken Access Control' },
                                 { flag: 'A02', desc: 'Cryptographic Failures' },
@@ -562,12 +562,12 @@
                         cmd: 'Automatiser les tests',
                         desc: 'CI integration',
                         details: {
-                            explanation: 'Integre les tests DAST dans le pipeline CI/CD.',
+                            explanation: 'Intègre les tests DAST dans le pipeline CI/CD.',
                             syntax: 'Pipeline CI avec ZAP ou Nuclei',
                             options: [
                                 { flag: 'Staging', desc: 'Tester en pre-prod' },
                                 { flag: 'Baseline', desc: 'Tests rapides dans CI' },
-                                { flag: 'Scheduled', desc: 'Full scans periodiques' }
+                                { flag: 'Scheduled', desc: 'Full scans périodiques' }
                             ],
                             examples: [
                                 { code: '# GitHub Actions DAST\nname: DAST\non:\n  schedule:\n    - cron: "0 2 * * 1"  # Hebdomadaire\njobs:\n  zap-scan:\n    runs-on: ubuntu-latest\n    steps:\n      - name: ZAP Full Scan\n        uses: zaproxy/action-full-scan@v0.7.0\n        with:\n          target: https://staging.example.com', desc: 'Scheduled scan' },
@@ -578,10 +578,10 @@
                         }
                     },
                     {
-                        cmd: 'Generer rapports',
+                        cmd: 'Générer rapports',
                         desc: 'HTML, SARIF, JSON',
                         details: {
-                            explanation: 'Exportez les resultats dans differents formats pour analyse et tracking.',
+                            explanation: 'Exportez les résultats dans différents formats pour analyse et tracking.',
                             syntax: 'zap-baseline.py -r report.html -J report.json',
                             options: [
                                 { flag: '-r', desc: 'Rapport HTML' },
@@ -610,11 +610,11 @@
                         cmd: 'Scanner Terraform',
                         desc: 'tfsec, checkov',
                         details: {
-                            explanation: 'Detecte les misconfigurations de securite dans le code Terraform.',
+                            explanation: 'Détecte les misconfigurations de sécurité dans le code Terraform.',
                             syntax: 'tfsec .\ncheckov -d .',
                             options: [
                                 { flag: '--format', desc: 'Format output (sarif, json)' },
-                                { flag: '--soft-fail', desc: 'Ne pas echouer le build' },
+                                { flag: '--soft-fail', desc: 'Ne pas échouer le build' },
                                 { flag: '--skip-check', desc: 'Ignorer certains checks' }
                             ],
                             examples: [
@@ -630,38 +630,38 @@
                         cmd: 'Auditer CloudFormation',
                         desc: 'cfn-lint, cfn-nag',
                         details: {
-                            explanation: 'Valide et securise les templates CloudFormation AWS.',
+                            explanation: 'Valide et sécurise les templates CloudFormation AWS.',
                             syntax: 'cfn-lint template.yaml\ncfn_nag_scan --input-path template.yaml',
                             options: [
                                 { flag: 'cfn-lint', desc: 'Validation syntaxe et best practices' },
-                                { flag: 'cfn_nag', desc: 'Checks de securite' }
+                                { flag: 'cfn_nag', desc: 'Checks de sécurité' }
                             ],
                             examples: [
                                 { code: '# cfn-lint\npip install cfn-lint\ncfn-lint template.yaml', desc: 'cfn-lint' },
                                 { code: '# cfn_nag\ngem install cfn-nag\ncfn_nag_scan --input-path template.yaml', desc: 'cfn_nag' },
                                 { code: '# Checkov CFN\ncheckov -d . --framework cloudformation', desc: 'Checkov' }
                             ],
-                            tips: ['cfn-lint pour la syntaxe, cfn_nag pour la securite'],
+                            tips: ['cfn-lint pour la syntaxe, cfn_nag pour la sécurité'],
                             warnings: []
                         }
                     },
                     {
-                        cmd: 'Verifier Kubernetes YAML',
+                        cmd: 'Vérifier Kubernetes YAML',
                         desc: 'kubesec, kube-linter',
                         details: {
-                            explanation: 'Analyse les manifests Kubernetes pour les problemes de securite.',
+                            explanation: 'Analyse les manifests Kubernetes pour les problèmes de sécurité.',
                             syntax: 'kubesec scan deployment.yaml\nkube-linter lint .',
                             options: [
-                                { flag: 'kubesec', desc: 'Score de securite' },
+                                { flag: 'kubesec', desc: 'Score de sécurité' },
                                 { flag: 'kube-linter', desc: 'Best practices K8s' },
-                                { flag: 'kube-score', desc: 'Score qualite' }
+                                { flag: 'kube-score', desc: 'Score qualité' }
                             ],
                             examples: [
                                 { code: '# Kubesec\nkubesec scan deployment.yaml\nkubesec scan deployment.yaml --format json', desc: 'Kubesec' },
                                 { code: '# Kube-linter\nkube-linter lint manifests/\nkube-linter lint manifests/ --config .kube-linter.yaml', desc: 'Kube-linter' },
                                 { code: '# Checkov K8s\ncheckov -d manifests/ --framework kubernetes', desc: 'Checkov' }
                             ],
-                            tips: ['Integrez dans le CI pour bloquer les configs non securisees'],
+                            tips: ['Intégrez dans le CI pour bloquer les configs non sécurisées'],
                             warnings: []
                         }
                     },
@@ -669,7 +669,7 @@
                         cmd: 'Analyser Ansible',
                         desc: 'ansible-lint',
                         details: {
-                            explanation: 'Verifie les playbooks Ansible pour les erreurs et best practices.',
+                            explanation: 'Vérifie les playbooks Ansible pour les erreurs et best practices.',
                             syntax: 'ansible-lint playbook.yml',
                             options: [
                                 { flag: '-p', desc: 'Parseable output' },
@@ -689,11 +689,11 @@
                         cmd: 'Politiques avec OPA',
                         desc: 'Rego, Conftest',
                         details: {
-                            explanation: 'Open Policy Agent permet de definir des politiques de securite comme code.',
+                            explanation: 'Open Policy Agent permet de définir des politiques de sécurité comme code.',
                             syntax: 'conftest test deployment.yaml\nopa eval -d policy.rego -i input.json',
                             options: [
                                 { flag: 'conftest', desc: 'CLI pour tester avec OPA' },
-                                { flag: 'opa eval', desc: 'Evaluation OPA directe' },
+                                { flag: 'opa eval', desc: 'Évaluation OPA directe' },
                                 { flag: 'Rego', desc: 'Langage de policy' }
                             ],
                             examples: [
@@ -709,7 +709,7 @@
             },
             {
                 id: 'k8s-security',
-                title: '☸️ Securiser Kubernetes',
+                title: '☸️ Sécuriser Kubernetes',
                 icon: 'fa-dharmachakra',
                 color: 'border-l-4 border-indigo-500',
                 commands: [
@@ -717,7 +717,7 @@
                         cmd: 'Scanner cluster',
                         desc: 'kubescape, kube-bench',
                         details: {
-                            explanation: 'Evalue la securite du cluster Kubernetes contre les benchmarks.',
+                            explanation: 'Évalue la sécurité du cluster Kubernetes contre les benchmarks.',
                             syntax: 'kubescape scan framework nsa\nkube-bench run',
                             options: [
                                 { flag: 'kubescape', desc: 'Multi-framework (NSA, MITRE)' },
@@ -736,26 +736,26 @@
                         cmd: 'Network Policies',
                         desc: 'deny-all, allow specific',
                         details: {
-                            explanation: 'Controle le trafic reseau entre les pods avec des Network Policies.',
+                            explanation: 'Contrôle le trafic réseau entre les pods avec des Network Policies.',
                             syntax: 'kubectl apply -f network-policy.yaml',
                             options: [
                                 { flag: 'Ingress', desc: 'Trafic entrant' },
                                 { flag: 'Egress', desc: 'Trafic sortant' },
-                                { flag: 'podSelector', desc: 'Pods cibles' }
+                                { flag: 'podSelector', desc: 'Pods ciblés' }
                             ],
                             examples: [
                                 { code: '# Deny all par defaut\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: deny-all\nspec:\n  podSelector: {}\n  policyTypes:\n    - Ingress\n    - Egress', desc: 'Deny all' },
                                 { code: '# Allow specific\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: allow-frontend\nspec:\n  podSelector:\n    matchLabels:\n      app: api\n  ingress:\n    - from:\n        - podSelector:\n            matchLabels:\n              app: frontend\n      ports:\n        - port: 8080', desc: 'Allow specific' }
                             ],
-                            tips: ['Commencez par deny-all puis ajoutez les regles necessaires'],
-                            warnings: ['Verifiez que votre CNI supporte les Network Policies']
+                            tips: ['Commencez par deny-all puis ajoutez les règles nécessaires'],
+                            warnings: ['Vérifiez que votre CNI supporte les Network Policies']
                         }
                     },
                     {
                         cmd: 'Pod Security Standards',
                         desc: 'restricted, baseline',
                         details: {
-                            explanation: 'Enforce les standards de securite pour les pods.',
+                            explanation: 'Enforce les standards de sécurité pour les pods.',
                             syntax: 'kubectl label ns myns pod-security.kubernetes.io/enforce=restricted',
                             options: [
                                 { flag: 'privileged', desc: 'Pas de restrictions' },
@@ -772,29 +772,29 @@
                     },
                     {
                         cmd: 'RBAC et Service Accounts',
-                        desc: 'roles, bindings',
+                        desc: 'rôles, bindings',
                         details: {
-                            explanation: 'Controle les permissions avec Role-Based Access Control.',
+                            explanation: 'Contrôle les permissions avec Role-Based Access Control.',
                             syntax: 'kubectl create role --verb=get --resource=pods\nkubectl create rolebinding --role=NAME --serviceaccount=NS:SA',
                             options: [
                                 { flag: 'Role', desc: 'Permissions namespace' },
                                 { flag: 'ClusterRole', desc: 'Permissions cluster' },
-                                { flag: 'RoleBinding', desc: 'Lie role a user/sa' }
+                                { flag: 'RoleBinding', desc: 'Lie rôle à user/sa' }
                             ],
                             examples: [
-                                { code: '# Role readonly\napiVersion: rbac.authorization.k8s.io/v1\nkind: Role\nmetadata:\n  name: pod-reader\nrules:\n  - apiGroups: [""]\n    resources: ["pods"]\n    verbs: ["get", "list", "watch"]', desc: 'Role' },
+                                { code: '# Role readonly\napiVersion: rbac.authorization.k8s.io/v1\nkind: Role\nmetadata:\n  name: pod-reader\nrules:\n  - apiGroups: [""]\n    resources: ["pods"]\n    verbs: ["get", "list", "watch"]', desc: 'Rôle' },
                                 { code: '# RoleBinding\napiVersion: rbac.authorization.k8s.io/v1\nkind: RoleBinding\nmetadata:\n  name: read-pods\nsubjects:\n  - kind: ServiceAccount\n    name: myapp\n    namespace: default\nroleRef:\n  kind: Role\n  name: pod-reader\n  apiGroup: rbac.authorization.k8s.io', desc: 'RoleBinding' },
                                 { code: '# Audit RBAC\nkubectl auth can-i --list --as=system:serviceaccount:default:myapp', desc: 'Audit' }
                             ],
-                            tips: ['Principe du moindre privilege - donnez le minimum necessaire'],
-                            warnings: ['Evitez cluster-admin sauf absolument necessaire']
+                            tips: ['Principe du moindre privilège - donnez le minimum nécessaire'],
+                            warnings: ['Évitez cluster-admin sauf absolument nécessaire']
                         }
                     },
                     {
                         cmd: 'Admission Controllers',
                         desc: 'OPA Gatekeeper, Kyverno',
                         details: {
-                            explanation: 'Valide et mute les ressources avant leur creation.',
+                            explanation: 'Valide et mute les ressources avant leur création.',
                             syntax: 'kubectl apply -f constraint.yaml',
                             options: [
                                 { flag: 'Gatekeeper', desc: 'OPA pour K8s' },
@@ -812,15 +812,15 @@
             },
             {
                 id: 'secure-cicd',
-                title: '🔄 Pipeline CI/CD Securise',
+                title: '🔄 Pipeline CI/CD Sécurisé',
                 icon: 'fa-infinity',
                 color: 'border-l-4 border-pink-500',
                 commands: [
                     {
-                        cmd: 'Pipeline GitHub Actions securise',
+                        cmd: 'Pipeline GitHub Actions sécurisé',
                         desc: 'permissions, OIDC',
                         details: {
-                            explanation: 'Securise les workflows GitHub Actions avec des permissions minimales.',
+                            explanation: 'Sécurise les workflows GitHub Actions avec des permissions minimales.',
                             syntax: 'permissions:\n  contents: read',
                             options: [
                                 { flag: 'permissions', desc: 'Permissions minimales' },
@@ -837,13 +837,13 @@
                         }
                     },
                     {
-                        cmd: 'Pipeline GitLab CI securise',
+                        cmd: 'Pipeline GitLab CI sécurisé',
                         desc: 'protected, masked',
                         details: {
-                            explanation: 'Securise les pipelines GitLab CI avec variables protegees.',
+                            explanation: 'Sécurise les pipelines GitLab CI avec variables protégées.',
                             syntax: 'variables:\n  DEPLOY_TOKEN: $DEPLOY_TOKEN',
                             options: [
-                                { flag: 'Protected', desc: 'Branches protegees only' },
+                                { flag: 'Protected', desc: 'Branches protégées only' },
                                 { flag: 'Masked', desc: 'Cache dans les logs' },
                                 { flag: 'File', desc: 'Variable en fichier' }
                             ],
@@ -857,11 +857,11 @@
                         }
                     },
                     {
-                        cmd: 'Gates de qualite',
+                        cmd: 'Gates de qualité',
                         desc: 'blocking on failures',
                         details: {
-                            explanation: 'Bloque les deployments si les checks de securite echouent.',
-                            syntax: 'exit 1 si vulnerabilites critiques',
+                            explanation: 'Bloque les deployments si les checks de sécurité échouent.',
+                            syntax: 'exit 1 si vulnérabilités critiques',
                             options: [
                                 { flag: 'SAST gate', desc: 'Bloquer sur findings' },
                                 { flag: 'SCA gate', desc: 'Bloquer sur CVE critiques' },
@@ -871,12 +871,12 @@
                                 { code: '# Quality gates\njobs:\n  security-gate:\n    runs-on: ubuntu-latest\n    steps:\n      - name: SAST\n        run: semgrep scan --error --severity=ERROR .\n      \n      - name: SCA\n        run: trivy fs --exit-code 1 --severity CRITICAL .\n      \n      - name: Container scan\n        run: trivy image --exit-code 1 --severity CRITICAL $IMAGE', desc: 'Multi-gate' },
                                 { code: '# SonarQube Quality Gate\n- name: Quality Gate\n  run: |\n    STATUS=$(curl -s -u $SONAR_TOKEN: "$SONAR_URL/api/qualitygates/project_status?projectKey=$PROJECT" | jq -r .projectStatus.status)\n    if [ "$STATUS" != "OK" ]; then\n      echo "Quality Gate failed"\n      exit 1\n    fi', desc: 'SonarQube gate' }
                             ],
-                            tips: ['Configurez des seuils raisonnables pour eviter le blocage permanent'],
+                            tips: ['Configurez des seuils raisonnables pour éviter le blocage permanent'],
                             warnings: []
                         }
                     },
                     {
-                        cmd: 'Artifacts signes',
+                        cmd: 'Artifacts signés',
                         desc: 'attestations, provenance',
                         details: {
                             explanation: 'Signe les artifacts pour prouver leur provenance.',
@@ -891,7 +891,7 @@
                                 { code: '# Cosign sign + attest\ncosign sign $IMAGE\ncosign attest --predicate sbom.json --type cyclonedx $IMAGE', desc: 'Cosign attest' },
                                 { code: '# Verify provenance\ncosign verify-attestation --type slsaprovenance $IMAGE', desc: 'Verify' }
                             ],
-                            tips: ['Les attestations permettent de verifier la chaine de build'],
+                            tips: ['Les attestations permettent de vérifier la chaîne de build'],
                             warnings: []
                         }
                     },
@@ -899,12 +899,12 @@
                         cmd: 'Supply chain security',
                         desc: 'SLSA levels',
                         details: {
-                            explanation: 'SLSA (Supply chain Levels for Software Artifacts) definit des niveaux de securite.',
+                            explanation: 'SLSA (Supply chain Levels for Software Artifacts) définit des niveaux de sécurité.',
                             syntax: 'SLSA Level 1-4',
                             options: [
                                 { flag: 'Level 1', desc: 'Documentation du build' },
-                                { flag: 'Level 2', desc: 'Build service verifie' },
-                                { flag: 'Level 3', desc: 'Source verifiee' },
+                                { flag: 'Level 2', desc: 'Build service vérifie' },
+                                { flag: 'Level 3', desc: 'Source vérifiée' },
                                 { flag: 'Level 4', desc: 'Two-party review' }
                             ],
                             examples: [
@@ -925,10 +925,10 @@
                 color: 'border-l-4 border-red-500',
                 commands: [
                     {
-                        cmd: 'Dashboard securite',
+                        cmd: 'Dashboard sécurité',
                         desc: 'DefectDojo, OWASP Dependency-Track',
                         details: {
-                            explanation: 'Centralise et visualise les findings de securite.',
+                            explanation: 'Centralise et visualise les findings de sécurité.',
                             syntax: 'Import SARIF/JSON vers dashboard',
                             options: [
                                 { flag: 'DefectDojo', desc: 'Gestion des vulns' },
@@ -939,7 +939,7 @@
                                 { code: '# Dependency-Track\ncurl -X PUT "$DT_URL/api/v1/bom" \\\n  -H "X-Api-Key: $DT_API_KEY" \\\n  -H "Content-Type: application/vnd.cyclonedx+json" \\\n  -d @sbom.json', desc: 'Dependency-Track' },
                                 { code: '# GitHub Security dashboard\n# Utilise automatiquement les SARIF uploades\n# Settings > Security > Code scanning alerts', desc: 'GitHub Security' }
                             ],
-                            tips: ['DefectDojo pour aggreger tous les scans, D-Track pour les deps'],
+                            tips: ['DefectDojo pour agréger tous les scans, D-Track pour les deps'],
                             warnings: []
                         }
                     },
@@ -959,27 +959,27 @@
                                 { code: '# GitHub Actions Slack\n- uses: slackapi/slack-github-action@v1.24.0\n  with:\n    channel-id: security-alerts\n    slack-message: "Security scan found ${{ steps.scan.outputs.count }} issues"', desc: 'GHA Slack' },
                                 { code: '# PagerDuty\ncurl -X POST "https://events.pagerduty.com/v2/enqueue" \\\n  -H "Content-Type: application/json" \\\n  -d \'{\n    "routing_key": "$PD_ROUTING_KEY",\n    "event_action": "trigger",\n    "payload": {\n      "summary": "Critical CVE detected",\n      "severity": "critical",\n      "source": "security-scanner"\n    }\n  }\'', desc: 'PagerDuty' }
                             ],
-                            tips: ['Filtrez par severite pour eviter l\'alert fatigue'],
+                            tips: ['Filtrez par sévérité pour éviter l\'alert fatigue'],
                             warnings: []
                         }
                     },
                     {
-                        cmd: 'Metriques de securite',
+                        cmd: 'Métriques de sécurité',
                         desc: 'MTTR, SLA',
                         details: {
-                            explanation: 'Mesure et suit les KPIs de securite.',
+                            explanation: 'Mesure et suit les KPIs de sécurité.',
                             syntax: 'Dashboards Grafana/Datadog',
                             options: [
                                 { flag: 'MTTR', desc: 'Mean Time to Remediate' },
                                 { flag: 'MTTD', desc: 'Mean Time to Detect' },
-                                { flag: 'SLA', desc: 'Delais de remediation' }
+                                { flag: 'SLA', desc: 'Délais de remédiation' }
                             ],
                             examples: [
                                 { code: '# SLA recommandes\n# Critical: 24h\n# High: 7 jours\n# Medium: 30 jours\n# Low: 90 jours', desc: 'SLA types' },
                                 { code: '# Metriques a suivre\n# - Nombre de vulns par severite\n# - Age moyen des vulns\n# - MTTR par severite\n# - % de couverture des scans\n# - Taux de faux positifs', desc: 'KPIs' },
                                 { code: '# Query exemple (DefectDojo API)\ncurl "$DD_URL/api/v2/findings/?severity=Critical&active=true" | \\\n  jq \'[.results[] | .created] | length\'', desc: 'Query vulns' }
                             ],
-                            tips: ['Trackez MTTR pour mesurer l\'amelioration dans le temps'],
+                            tips: ['Trackez MTTR pour mesurer l\'amélioration dans le temps'],
                             warnings: []
                         }
                     },
@@ -987,7 +987,7 @@
                         cmd: 'Audit logs',
                         desc: 'CloudTrail, Audit logs',
                         details: {
-                            explanation: 'Collecte et analyse les logs d\'audit pour la securite.',
+                            explanation: 'Collecte et analyse les logs d\'audit pour la sécurité.',
                             syntax: 'CloudTrail, K8s audit, GitHub audit log',
                             options: [
                                 { flag: 'CloudTrail', desc: 'AWS API calls' },
@@ -999,7 +999,7 @@
                                 { code: '# K8s audit policy\napiVersion: audit.k8s.io/v1\nkind: Policy\nrules:\n  - level: Metadata\n    resources:\n      - group: ""\n        resources: ["secrets"]\n    verbs: ["get", "list"]', desc: 'K8s audit' },
                                 { code: '# GitHub audit log\ngh api /orgs/myorg/audit-log --paginate | \\\n  jq \'.[] | select(.action | startswith("repo."))\'', desc: 'GitHub audit' }
                             ],
-                            tips: ['Envoyez les audit logs vers un SIEM pour correlation'],
+                            tips: ['Envoyez les audit logs vers un SIEM pour corrélation'],
                             warnings: []
                         }
                     },
@@ -1007,18 +1007,18 @@
                         cmd: 'Incident response',
                         desc: 'runbooks, playbooks',
                         details: {
-                            explanation: 'Procedures documentees pour repondre aux incidents de securite.',
+                            explanation: 'Procédures documentées pour répondre aux incidents de sécurité.',
                             syntax: 'Runbooks markdown/wiki',
                             options: [
-                                { flag: 'Runbook', desc: 'Procedure step-by-step' },
-                                { flag: 'Playbook', desc: 'Procedure automatisee' },
+                                { flag: 'Runbook', desc: 'Procédure step-by-step' },
+                                { flag: 'Playbook', desc: 'Procédure automatisée' },
                                 { flag: 'Postmortem', desc: 'Analyse post-incident' }
                             ],
                             examples: [
                                 { code: '# Runbook: Secret expose\n## Detection\n- Alerte gitleaks/GitHub\n\n## Containment\n1. Revoquer le secret immediatement\n2. Verifier les logs d\'acces\n\n## Eradication\n1. Rotater le secret\n2. Mettre a jour les configs\n\n## Recovery\n1. Deployer avec nouveau secret\n2. Verifier fonctionnement\n\n## Lessons learned\n- Ajouter pre-commit hook', desc: 'Runbook' },
                                 { code: '# Playbook automatise\nname: secret-leak-response\ntrigger: gitleaks-alert\nsteps:\n  - revoke_credential:\n      provider: $PROVIDER\n      credential_id: $CRED_ID\n  - notify:\n      channel: security-incidents\n      message: "Secret revoked: $CRED_ID"\n  - create_ticket:\n      title: "Secret leak - rotation needed"', desc: 'Playbook' }
                             ],
-                            tips: ['Testez les runbooks regulierement avec des exercices'],
+                            tips: ['Testez les runbooks régulièrement avec des exercices'],
                             warnings: []
                         }
                     }
@@ -1031,10 +1031,10 @@
                 color: 'border-l-4 border-emerald-500',
                 commands: [
                     {
-                        cmd: 'Etape 1: Pre-commit hooks',
+                        cmd: 'Étape 1: Pre-commit hooks',
                         desc: 'gitleaks, semgrep',
                         details: {
-                            explanation: 'Bloque les problemes de securite avant le commit.',
+                            explanation: 'Bloque les problèmes de sécurité avant le commit.',
                             syntax: 'pre-commit install\npre-commit run --all-files',
                             options: [],
                             examples: [
@@ -1046,7 +1046,7 @@
                         }
                     },
                     {
-                        cmd: 'Etape 2: Build securise',
+                        cmd: 'Étape 2: Build sécurisé',
                         desc: 'SAST, linting',
                         details: {
                             explanation: 'Analyse statique du code pendant le build.',
@@ -1056,42 +1056,42 @@
                                 { code: '# Stage SAST\nsast:\n  stage: build\n  parallel:\n    matrix:\n      - SCANNER: [semgrep, bandit, eslint]\n  script:\n    - case $SCANNER in\n        semgrep) semgrep scan --config=auto --sarif -o sast-$SCANNER.sarif . ;;\n        bandit) bandit -r src/ -f sarif -o sast-bandit.sarif ;;\n        eslint) npx eslint --format @microsoft/sarif -o sast-eslint.sarif src/ ;;\n      esac\n  artifacts:\n    reports:\n      sast: sast-*.sarif', desc: 'GitLab SAST' },
                                 { code: '# GitHub Actions\njobs:\n  sast:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - name: Semgrep\n        uses: returntocorp/semgrep-action@v1\n      - uses: github/codeql-action/upload-sarif@v2\n        with:\n          sarif_file: semgrep.sarif', desc: 'GitHub SAST' }
                             ],
-                            tips: ['Parallelisez les scanners pour gagner du temps'],
+                            tips: ['Parallélisez les scanners pour gagner du temps'],
                             warnings: []
                         }
                     },
                     {
-                        cmd: 'Etape 3: Test',
+                        cmd: 'Étape 3: Test',
                         desc: 'SCA, container scan',
                         details: {
-                            explanation: 'Analyse des dependances et des images conteneur.',
+                            explanation: 'Analyse des dépendances et des images conteneur.',
                             syntax: 'trivy fs, trivy image',
                             options: [],
                             examples: [
                                 { code: '# Stage Test Security\ntest-security:\n  stage: test\n  script:\n    # SCA\n    - trivy fs --severity HIGH,CRITICAL --exit-code 1 .\n    \n    # Build image\n    - docker build -t $IMAGE .\n    \n    # Container scan\n    - trivy image --severity HIGH,CRITICAL --exit-code 1 $IMAGE\n    \n    # SBOM\n    - trivy image --format cyclonedx -o sbom.json $IMAGE\n  artifacts:\n    paths:\n      - sbom.json', desc: 'Security tests' },
                                 { code: '# GitHub Actions\njobs:\n  container-security:\n    steps:\n      - name: Build\n        run: docker build -t $IMAGE .\n      \n      - name: Trivy scan\n        uses: aquasecurity/trivy-action@master\n        with:\n          image-ref: ${{ env.IMAGE }}\n          exit-code: 1\n          severity: CRITICAL', desc: 'GHA container' }
                             ],
-                            tips: ['Generez un SBOM a chaque build'],
+                            tips: ['Générez un SBOM à chaque build'],
                             warnings: []
                         }
                     },
                     {
-                        cmd: 'Etape 4: Deploy',
+                        cmd: 'Étape 4: Deploy',
                         desc: 'IaC scan, admission',
                         details: {
-                            explanation: 'Validation de l\'infrastructure et controle d\'admission.',
+                            explanation: 'Validation de l\'infrastructure et contrôle d\'admission.',
                             syntax: 'checkov, kyverno/gatekeeper',
                             options: [],
                             examples: [
                                 { code: '# Pre-deploy checks\ndeploy:\n  stage: deploy\n  script:\n    # IaC scan\n    - checkov -d terraform/ --soft-fail\n    - checkov -d k8s/ --framework kubernetes\n    \n    # Sign image\n    - cosign sign --key $COSIGN_KEY $IMAGE\n    \n    # Deploy\n    - kubectl apply -f k8s/\n    \n    # Verify\n    - kubectl rollout status deployment/myapp', desc: 'Deploy stage' },
                                 { code: '# Kyverno admission (cluster)\napiVersion: kyverno.io/v1\nkind: ClusterPolicy\nmetadata:\n  name: verify-image\nspec:\n  validationFailureAction: enforce\n  rules:\n    - name: verify-signature\n      match:\n        resources:\n          kinds: ["Pod"]\n      verifyImages:\n        - imageReferences: ["myregistry/*"]\n          attestors:\n            - entries:\n                - keys:\n                    publicKeys: |-\n                      -----BEGIN PUBLIC KEY-----\n                      ...', desc: 'Admission control' }
                             ],
-                            tips: ['Utilisez admission controllers pour bloquer les images non signees'],
+                            tips: ['Utilisez admission controllers pour bloquer les images non signées'],
                             warnings: []
                         }
                     },
                     {
-                        cmd: 'Etape 5: Runtime',
+                        cmd: 'Étape 5: Runtime',
                         desc: 'monitoring, DAST',
                         details: {
                             explanation: 'Surveillance continue et tests dynamiques en production.',
@@ -1100,9 +1100,9 @@
                             examples: [
                                 { code: '# Scheduled DAST\nname: Weekly DAST\non:\n  schedule:\n    - cron: "0 3 * * 1"\njobs:\n  dast:\n    runs-on: ubuntu-latest\n    steps:\n      - name: ZAP Full Scan\n        uses: zaproxy/action-full-scan@v0.7.0\n        with:\n          target: https://staging.example.com\n      - name: Upload results\n        run: |\n          curl -X POST "$DEFECTDOJO_URL/api/v2/import-scan/" \\\n            -F "file=@zap-report.json" \\\n            -F "scan_type=ZAP Scan"', desc: 'Scheduled DAST' },
                                 { code: '# Falco runtime monitoring\n# Deploye comme DaemonSet dans K8s\nhelm install falco falcosecurity/falco \\\n  --set falcosidekick.enabled=true \\\n  --set falcosidekick.config.slack.webhookurl=$SLACK_WEBHOOK', desc: 'Runtime monitoring' },
-                                { code: '# Pipeline complet resume\n# 1. Pre-commit: gitleaks, semgrep\n# 2. Build: SAST (semgrep, bandit)\n# 3. Test: SCA (trivy fs), Container scan\n# 4. Deploy: IaC scan, Image signing, Admission\n# 5. Runtime: Falco, Scheduled DAST, Monitoring', desc: 'Resume pipeline' }
+                                { code: '# Pipeline complet resume\n# 1. Pre-commit: gitleaks, semgrep\n# 2. Build: SAST (semgrep, bandit)\n# 3. Test: SCA (trivy fs), Container scan\n# 4. Deploy: IaC scan, Image signing, Admission\n# 5. Runtime: Falco, Scheduled DAST, Monitoring', desc: 'Résumé pipeline' }
                             ],
-                            tips: ['Le monitoring runtime detecte les zero-days et comportements anormaux'],
+                            tips: ['Le monitoring runtime détecte les zero-days et comportements anormaux'],
                             warnings: ['DAST en staging, pas directement en prod']
                         }
                     }

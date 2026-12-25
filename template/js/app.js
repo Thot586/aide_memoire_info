@@ -35,6 +35,15 @@ function initFilterButtons() {
 }
 
 /**
+ * Forme de recherche : sans accents ni majuscules, apostrophe droite.
+ * À appliquer aussi au texte dans lequel on cherche.
+ */
+function normalizeSearch(text) {
+    return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/œ/gi, 'oe').replace(/’/g, "'").toLowerCase();
+}
+
+/**
  * Initialize search input with debounce
  */
 function initSearchInput() {
@@ -46,7 +55,7 @@ function initSearchInput() {
     searchInput.addEventListener('input', (e) => {
         clearTimeout(debounceTimer);
         debounceTimer = setTimeout(() => {
-            const searchTerm = e.target.value.toLowerCase().trim();
+            const searchTerm = normalizeSearch(e.target.value).trim();
             document.dispatchEvent(new CustomEvent('searchChange', { 
                 detail: { term: searchTerm } 
             }));
@@ -73,23 +82,29 @@ function initModal() {
     });
 }
 
+// Élément qui avait le focus à l'ouverture de la fenêtre
+let modalOpener = null;
+
 /**
  * Open a modal with content
  * @param {string} content - HTML content for the modal
  */
 function openModal(content) {
+    modalOpener = document.activeElement;
     const overlay = document.createElement('div');
     overlay.className = 'modal-overlay';
     overlay.innerHTML = `
-        <div class="modal-content">
-            <button class="btn-icon" style="position: absolute; top: 1rem; right: 1rem;" onclick="closeModal()">
-                <i class="fas fa-times"></i>
+        <div class="modal-content" role="dialog" aria-modal="true">
+            <button type="button" class="btn-icon" aria-label="Fermer" style="position: absolute; top: 1rem; right: 1rem;" onclick="closeModal()">
+                <i class="fas fa-times" aria-hidden="true"></i>
             </button>
             ${content}
         </div>
     `;
+    Array.from(document.body.children).forEach(element => { element.inert = true; });
     document.body.appendChild(overlay);
     document.body.style.overflow = 'hidden';
+    overlay.querySelector('button').focus();
 }
 
 /**
@@ -100,6 +115,8 @@ function closeModal() {
     if (overlay) {
         overlay.remove();
         document.body.style.overflow = '';
+        Array.from(document.body.children).forEach(element => { element.inert = false; });
+        if (modalOpener) modalOpener.focus();
     }
 }
 

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Aide-memoire Optimisation : gradient descent, metaheuristiques, algorithmes genetiques.">
+    <meta name="description" content="Aide-mémoire Optimisation : gradient descent, métaheuristiques, algorithmes génétiques.">
     <title>Optimisation - IT Cheatsheets</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
@@ -56,7 +56,7 @@
                     <i class="fas fa-bullseye text-3xl text-green-400"></i>
                 </div>
                 <h1 class="text-3xl font-bold mb-2 gradient-text">Optimisation</h1>
-                <p class="text-slate-400">Gradient descent, metaheuristiques, algorithmes genetiques</p>
+                <p class="text-slate-400">Gradient descent, métaheuristiques, algorithmes génétiques</p>
             </div>
         </div>
     </header>
@@ -64,7 +64,7 @@
     <!-- Main Content -->
     <main class="max-w-4xl mx-auto p-4 relative z-10">
         <div class="mb-8 relative">
-            <input type="text" id="searchInput" placeholder="Rechercher (ex: gradient, genetique, recuit)..."
+            <input type="text" id="searchInput" placeholder="Rechercher (ex: gradient, génétique, recuit)..."
                    class="search-dark w-full p-4 pl-12 rounded-lg outline-none transition">
             <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-500"></i>
         </div>
@@ -97,15 +97,15 @@
                 color: 'border-l-4 border-blue-500',
                 commands: [
                     {
-                        cmd: 'Probleme d\'optimisation',
+                        cmd: 'Problème d\'optimisation',
                         desc: 'Min/Max sous contraintes',
                         details: {
                             explanation: 'Trouver les valeurs des variables qui minimisent/maximisent une fonction objectif.',
                             syntax: '$$\\min_{x} f(x) \\quad \\text{s.t.} \\quad g_i(x) \\leq 0, \\quad h_j(x) = 0$$',
                             options: [
-                                { flag: 'Fonction objectif', desc: 'f(x) a minimiser/maximiser' },
-                                { flag: 'Contraintes inegalite', desc: '$$g_i(x) \\leq 0$$' },
-                                { flag: 'Contraintes egalite', desc: '$$h_j(x) = 0$$' },
+                                { flag: 'Fonction objectif', desc: 'f(x) à minimiser/maximiser' },
+                                { flag: 'Contraintes inégalité', desc: '$$g_i(x) \\leq 0$$' },
+                                { flag: 'Contraintes égalité', desc: '$$h_j(x) = 0$$' },
                                 { flag: 'Espace de recherche', desc: 'Domaine des variables' }
                             ],
                             examples: [
@@ -139,21 +139,21 @@ result = minimize(objective, [1, 1], constraints=constraints)`, desc: 'Optimisat
                             ],
                             tips: [
                                 'Maximiser f(x) = minimiser -f(x)',
-                                'Verifiez toujours si le probleme est convexe'
+                                'Vérifiez toujours si le problème est convexe'
                             ],
                             warnings: []
                         }
                     },
                     {
                         cmd: 'Optima locaux vs globaux',
-                        desc: 'Minimum local peut ne pas etre global',
+                        desc: 'Minimum local peut ne pas être global',
                         details: {
-                            explanation: 'Un minimum local est le plus bas dans un voisinage, pas forcement le plus bas partout.',
+                            explanation: 'Un minimum local est le plus bas dans un voisinage, pas forcément le plus bas partout.',
                             syntax: '$$f(x^*) \\leq f(x)$$ pour tout x voisin (local) ou tout x (global)',
                             options: [
                                 { flag: 'Local', desc: 'Meilleur dans un voisinage' },
                                 { flag: 'Global', desc: 'Meilleur partout' },
-                                { flag: 'Convexe', desc: 'Local = Global (unicite)' }
+                                { flag: 'Convexe', desc: 'Local = Global (unicité)' }
                             ],
                             examples: [
                                 { code: `import numpy as np
@@ -183,14 +183,14 @@ result = differential_evolution(f, bounds)`, desc: 'Recherche de minimum global'
                             ],
                             tips: [
                                 'Multi-start pour explorer plusieurs bassins',
-                                'Methodes globales: simulated annealing, genetic algorithms'
+                                'Méthodes globales: simulated annealing, genetic algorithms'
                             ],
                             warnings: ['Gradient descent trouve des minima locaux']
                         }
                     },
                     {
-                        cmd: 'Convexite',
-                        desc: 'Propriete garantissant l\'optimalite',
+                        cmd: 'Convexité',
+                        desc: 'Propriété garantissant l\'optimalité',
                         details: {
                             explanation: 'Une fonction convexe n\'a qu\'un seul minimum (qui est global).',
                             syntax: '$$f(\\lambda x + (1-\\lambda)y) \\leq \\lambda f(x) + (1-\\lambda)f(y)$$',
@@ -225,10 +225,10 @@ def check_convexity(f, x):
 # Fonctions convexes courantes en ML:
 # - MSE loss
 # - Regularisation L2
-# - Cross-entropy (sur les poids)`, desc: 'Convexite' }
+# - Cross-entropy (sur les poids)`, desc: 'Convexité' }
                             ],
                             tips: [
-                                'Probleme convexe = solution globale garantie',
+                                'Problème convexe = solution globale garantie',
                                 'La somme de fonctions convexes est convexe'
                             ],
                             warnings: []
@@ -249,11 +249,11 @@ def check_convexity(f, x):
                         cmd: 'Gradient Descent basique',
                         desc: 'Batch gradient descent',
                         details: {
-                            explanation: 'Mise a jour des poids dans la direction opposee au gradient.',
+                            explanation: 'Mise à jour des poids dans la direction opposée au gradient.',
                             syntax: '$$\\theta_{t+1} = \\theta_t - \\eta \\nabla f(\\theta_t)$$',
                             options: [
                                 { flag: 'Learning rate', desc: '$$\\eta$$ - taille du pas' },
-                                { flag: 'Gradient', desc: '$$\\nabla f$$ - direction de montee maximale' },
+                                { flag: 'Gradient', desc: '$$\\nabla f$$ - direction de montée maximale' },
                                 { flag: 'Batch', desc: 'Calcul sur tout le dataset' }
                             ],
                             examples: [
@@ -296,7 +296,7 @@ print(x_opt)  # proche de [0, 0]`, desc: 'Gradient Descent from scratch' }
                         cmd: 'SGD et Mini-batch',
                         desc: 'Stochastic Gradient Descent',
                         details: {
-                            explanation: 'Calcule le gradient sur un echantillon plutot que tout le dataset.',
+                            explanation: 'Calcule le gradient sur un échantillon plutôt que tout le dataset.',
                             syntax: '$$\\theta_{t+1} = \\theta_t - \\eta \\nabla f(\\theta_t; x_i)$$',
                             options: [
                                 { flag: 'Batch GD', desc: 'Tout le dataset, stable mais lent' },
@@ -326,7 +326,7 @@ for epoch in range(100):
         optimizer.step()`, desc: 'SGD en PyTorch' }
                             ],
                             tips: [
-                                'Mini-batch = meilleur compromis vitesse/stabilite',
+                                'Mini-batch = meilleur compromis vitesse/stabilité',
                                 'Batch size typique: 32, 64, 128, 256'
                             ],
                             warnings: []
@@ -334,13 +334,13 @@ for epoch in range(100):
                     },
                     {
                         cmd: 'Momentum',
-                        desc: 'Accelerer la convergence',
+                        desc: 'Accélérer la convergence',
                         details: {
-                            explanation: 'Accumule les gradients passes pour accelerer dans les directions consistantes.',
+                            explanation: 'Accumule les gradients passés pour accélérer dans les directions consistantes.',
                             syntax: '$$v_t = \\gamma v_{t-1} + \\eta \\nabla f$$\n$$\\theta_t = \\theta_{t-1} - v_t$$',
                             options: [
                                 { flag: 'gamma', desc: 'Coefficient de momentum (0.9 typique)' },
-                                { flag: 'Acceleration', desc: 'Accumule vitesse dans directions consistantes' },
+                                { flag: 'Accélération', desc: 'Accumule vitesse dans directions consistantes' },
                                 { flag: 'Nesterov', desc: 'Look-ahead momentum' }
                             ],
                             examples: [
@@ -363,8 +363,8 @@ optimizer = optim.SGD(model.parameters(), lr=0.01, momentum=0.9)
 optimizer = optim.SGD(model.parameters(), lr=0.01, momentum=0.9, nesterov=True)`, desc: 'Momentum' }
                             ],
                             tips: [
-                                'Momentum aide a sortir des minima plats',
-                                'Nesterov est souvent legerement meilleur'
+                                'Momentum aide à sortir des minima plats',
+                                'Nesterov est souvent légèrement meilleur'
                             ],
                             warnings: []
                         }
@@ -373,13 +373,13 @@ optimizer = optim.SGD(model.parameters(), lr=0.01, momentum=0.9, nesterov=True)`
                         cmd: 'Learning Rate Scheduling',
                         desc: 'Ajuster le learning rate',
                         details: {
-                            explanation: 'Reduire le learning rate au fil de l\'entrainement.',
+                            explanation: 'Réduire le learning rate au fil de l\'entraînement.',
                             syntax: 'Decay, Step, Cosine, Warmup',
                             options: [
                                 { flag: 'Step decay', desc: 'Divise par facteur tous les N epochs' },
                                 { flag: 'Exponential', desc: '$$\\eta_t = \\eta_0 \\cdot \\gamma^t$$' },
                                 { flag: 'Cosine annealing', desc: 'Decay en cosinus' },
-                                { flag: 'Warmup', desc: 'Augmente puis decroit' }
+                                { flag: 'Warmup', desc: 'Augmente puis décroît' }
                             ],
                             examples: [
                                 { code: `import torch.optim as optim
@@ -419,7 +419,7 @@ for epoch in range(100):
             // ===============================================================
             {
                 id: 'advanced-optimizers',
-                title: 'Optimiseurs Avances',
+                title: 'Optimiseurs Avancés',
                 icon: 'fa-cogs',
                 color: 'border-l-4 border-purple-500',
                 commands: [
@@ -427,12 +427,12 @@ for epoch in range(100):
                         cmd: 'Adam',
                         desc: 'Adaptive Moment Estimation',
                         details: {
-                            explanation: 'Combine momentum et learning rates adaptatifs par parametre.',
+                            explanation: 'Combine momentum et learning rates adaptatifs par paramètre.',
                             syntax: '$$m_t = \\beta_1 m_{t-1} + (1-\\beta_1)g_t$$\n$$v_t = \\beta_2 v_{t-1} + (1-\\beta_2)g_t^2$$\n$$\\theta_t = \\theta_{t-1} - \\eta \\frac{\\hat{m}_t}{\\sqrt{\\hat{v}_t} + \\epsilon}$$',
                             options: [
                                 { flag: 'beta1', desc: '0.9 - decay pour 1er moment' },
                                 { flag: 'beta2', desc: '0.999 - decay pour 2e moment' },
-                                { flag: 'epsilon', desc: '1e-8 - stabilite numerique' }
+                                { flag: 'epsilon', desc: '1e-8 - stabilité numérique' }
                             ],
                             examples: [
                                 { code: `# Adam from scratch
@@ -461,21 +461,21 @@ def adam(grad_f, x0, lr=0.001, beta1=0.9, beta2=0.999, eps=1e-8, n_iter=1000):
 optimizer = torch.optim.Adam(model.parameters(), lr=1e-3, betas=(0.9, 0.999))`, desc: 'Adam' }
                             ],
                             tips: [
-                                'Adam est un bon choix par defaut',
-                                'lr=1e-3 ou 3e-4 sont de bons points de depart'
+                                'Adam est un bon choix par défaut',
+                                'lr=1e-3 ou 3e-4 sont de bons points de départ'
                             ],
                             warnings: []
                         }
                     },
                     {
                         cmd: 'AdamW',
-                        desc: 'Adam avec weight decay decouple',
+                        desc: 'Adam avec weight decay découplé',
                         details: {
-                            explanation: 'Corrige le probleme de L2 regularization dans Adam.',
+                            explanation: 'Corrige le problème de L2 regularization dans Adam.',
                             syntax: '$$\\theta_t = \\theta_{t-1} - \\eta(\\frac{\\hat{m}_t}{\\sqrt{\\hat{v}_t} + \\epsilon} + \\lambda \\theta_{t-1})$$',
                             options: [
-                                { flag: 'Weight decay', desc: 'Regularisation L2 decouplee' },
-                                { flag: 'Transformers', desc: 'Prefere pour les Transformers' }
+                                { flag: 'Weight decay', desc: 'Régularisation L2 découplée' },
+                                { flag: 'Transformers', desc: 'Préfère pour les Transformers' }
                             ],
                             examples: [
                                 { code: `# AdamW en PyTorch
@@ -506,11 +506,11 @@ optimizer = torch.optim.AdamW(
                         cmd: 'RMSprop',
                         desc: 'Root Mean Square Propagation',
                         details: {
-                            explanation: 'Learning rate adaptatif base sur la moyenne mobile des gradients carres.',
+                            explanation: 'Learning rate adaptatif basé sur la moyenne mobile des gradients carrés.',
                             syntax: '$$v_t = \\gamma v_{t-1} + (1-\\gamma)g_t^2$$\n$$\\theta_t = \\theta_{t-1} - \\frac{\\eta}{\\sqrt{v_t + \\epsilon}}g_t$$',
                             options: [
                                 { flag: 'alpha', desc: '0.99 - decay rate' },
-                                { flag: 'eps', desc: '1e-8 - stabilite' }
+                                { flag: 'eps', desc: '1e-8 - stabilité' }
                             ],
                             examples: [
                                 { code: `# RMSprop
@@ -531,14 +531,14 @@ optimizer = torch.optim.RMSprop(
                             ],
                             tips: [
                                 'Bon pour RNN (historiquement)',
-                                'Adam est generalement prefere maintenant'
+                                'Adam est généralement préféré maintenant'
                             ],
                             warnings: []
                         }
                     },
                     {
                         cmd: 'LBFGS et Newton',
-                        desc: 'Methodes du second ordre',
+                        desc: 'Méthodes du second ordre',
                         details: {
                             explanation: 'Utilisent l\'information de courbure (Hessienne) pour converger plus vite.',
                             syntax: '$$\\theta_{t+1} = \\theta_t - H^{-1} \\nabla f$$ (Newton)',
@@ -546,7 +546,7 @@ optimizer = torch.optim.RMSprop(
                                 { flag: 'Newton', desc: 'Utilise la Hessienne (exacte)' },
                                 { flag: 'LBFGS', desc: 'Approximation de l\'inverse Hessienne' },
                                 { flag: 'Avantage', desc: 'Convergence plus rapide' },
-                                { flag: 'Inconvenient', desc: 'Cout memoire/calcul plus eleve' }
+                                { flag: 'Inconvénient', desc: 'Coût mémoire/calcul plus élevé' }
                             ],
                             examples: [
                                 { code: `from scipy.optimize import minimize
@@ -574,8 +574,8 @@ def closure():
 optimizer.step(closure)`, desc: 'Second-order methods' }
                             ],
                             tips: [
-                                'LBFGS pour petits problemes batch',
-                                'Trop couteux pour large-scale deep learning'
+                                'LBFGS pour petits problèmes batch',
+                                'Trop coûteux pour large-scale deep learning'
                             ],
                             warnings: []
                         }
@@ -587,21 +587,21 @@ optimizer.step(closure)`, desc: 'Second-order methods' }
             // ===============================================================
             {
                 id: 'genetic',
-                title: 'Algorithmes Genetiques',
+                title: 'Algorithmes Génétiques',
                 icon: 'fa-dna',
                 color: 'border-l-4 border-yellow-500',
                 commands: [
                     {
                         cmd: 'Principe GA',
-                        desc: 'Evolution inspiree de la biologie',
+                        desc: 'Évolution inspirée de la biologie',
                         details: {
-                            explanation: 'Fait evoluer une population de solutions par selection, croisement et mutation.',
+                            explanation: 'Fait évoluer une population de solutions par sélection, croisement et mutation.',
                             syntax: 'Population -> Selection -> Crossover -> Mutation -> Next gen',
                             options: [
                                 { flag: 'Individu', desc: 'Une solution candidate (chromosome)' },
-                                { flag: 'Fitness', desc: 'Qualite de la solution' },
+                                { flag: 'Fitness', desc: 'Qualité de la solution' },
                                 { flag: 'Population', desc: 'Ensemble d\'individus' },
-                                { flag: 'Generation', desc: 'Une iteration de l\'algorithme' }
+                                { flag: 'Génération', desc: 'Une itération de l\'algorithme' }
                             ],
                             examples: [
                                 { code: `import numpy as np
@@ -636,22 +636,22 @@ def genetic_algorithm(fitness_fn, n_genes, pop_size=100, n_generations=100,
                             ],
                             tips: [
                                 'Population large pour exploration',
-                                'Balance exploration (mutation) et exploitation (selection)'
+                                'Balance exploration (mutation) et exploitation (sélection)'
                             ],
                             warnings: []
                         }
                     },
                     {
-                        cmd: 'Selection',
+                        cmd: 'Sélection',
                         desc: 'Choisir les parents',
                         details: {
-                            explanation: 'Selectionne les individus les plus aptes pour la reproduction.',
+                            explanation: 'Sélectionne les individus les plus aptes pour la reproduction.',
                             syntax: 'Roulette, Tournament, Rank',
                             options: [
                                 { flag: 'Roulette', desc: 'Proba proportionnelle au fitness' },
-                                { flag: 'Tournament', desc: 'Competition entre k individus' },
-                                { flag: 'Rank', desc: 'Base sur le rang, pas la valeur' },
-                                { flag: 'Elitisme', desc: 'Garde les meilleurs directement' }
+                                { flag: 'Tournament', desc: 'Compétition entre k individus' },
+                                { flag: 'Rank', desc: 'Basé sur le rang, pas la valeur' },
+                                { flag: 'Élitisme', desc: 'Garde les meilleurs directement' }
                             ],
                             examples: [
                                 { code: `def roulette_selection(population, fitness, n_select):
@@ -674,11 +674,11 @@ def tournament_selection(population, fitness, n_select, k=3):
 def elitist_selection(population, fitness, n_elite=2):
     """Garde les n meilleurs"""
     elite_idx = np.argsort(fitness)[-n_elite:]
-    return population[elite_idx]`, desc: 'Methodes de selection' }
+    return population[elite_idx]`, desc: 'Méthodes de sélection' }
                             ],
                             tips: [
-                                'Tournament est souvent prefere (moins de pression selective)',
-                                'Elitisme empeche de perdre les meilleures solutions'
+                                'Tournament est souvent préféré (moins de pression sélective)',
+                                'Élitisme empêche de perdre les meilleures solutions'
                             ],
                             warnings: []
                         }
@@ -687,12 +687,12 @@ def elitist_selection(population, fitness, n_elite=2):
                         cmd: 'Crossover (Croisement)',
                         desc: 'Combiner deux parents',
                         details: {
-                            explanation: 'Cree des enfants en combinant le materiel genetique des parents.',
+                            explanation: 'Cree des enfants en combinant le matériel génétique des parents.',
                             syntax: 'Single-point, Two-point, Uniform',
                             options: [
                                 { flag: 'Single-point', desc: 'Coupe en un point' },
                                 { flag: 'Two-point', desc: 'Coupe en deux points' },
-                                { flag: 'Uniform', desc: 'Chaque gene vient d\'un parent au hasard' }
+                                { flag: 'Uniform', desc: 'Chaque gène vient d\'un parent au hasard' }
                             ],
                             examples: [
                                 { code: `def single_point_crossover(parent1, parent2):
@@ -718,7 +718,7 @@ def blend_crossover(parent1, parent2, alpha=0.5):
     return child`, desc: 'Types de crossover' }
                             ],
                             tips: [
-                                'Blend crossover pour problemes continus',
+                                'Blend crossover pour problèmes continus',
                                 'Crossover rate typique: 0.6-0.9'
                             ],
                             warnings: []
@@ -728,12 +728,12 @@ def blend_crossover(parent1, parent2, alpha=0.5):
                         cmd: 'Mutation',
                         desc: 'Introduire de la variation',
                         details: {
-                            explanation: 'Modifie aleatoirement des genes pour maintenir la diversite.',
+                            explanation: 'Modifie aléatoirement des gènes pour maintenir la diversité.',
                             syntax: 'Bit flip (binaire), Gaussian (continu)',
                             options: [
                                 { flag: 'Bit flip', desc: 'Inverse un bit (binaire)' },
                                 { flag: 'Gaussian', desc: 'Ajoute bruit gaussien (continu)' },
-                                { flag: 'Mutation rate', desc: 'Probabilite de mutation par gene' }
+                                { flag: 'Mutation rate', desc: 'Probabilité de mutation par gène' }
                             ],
                             examples: [
                                 { code: `def bit_flip_mutation(individual, mutation_rate=0.01):
@@ -756,7 +756,7 @@ def adaptive_mutation(individual, generation, max_gen):
                             ],
                             tips: [
                                 'Mutation rate typique: 0.01-0.1',
-                                'Trop de mutation = recherche aleatoire'
+                                'Trop de mutation = recherche aléatoire'
                             ],
                             warnings: []
                         }
@@ -780,7 +780,7 @@ def adaptive_mutation(individual, generation, max_gen):
                             syntax: '$$v_i = w \\cdot v_i + c_1 r_1 (p_i - x_i) + c_2 r_2 (g - x_i)$$\n$$x_i = x_i + v_i$$',
                             options: [
                                 { flag: 'Position (x)', desc: 'Solution candidate' },
-                                { flag: 'Velocite (v)', desc: 'Direction et vitesse' },
+                                { flag: 'Vélocité (v)', desc: 'Direction et vitesse' },
                                 { flag: 'pbest', desc: 'Meilleure position personnelle' },
                                 { flag: 'gbest', desc: 'Meilleure position globale' }
                             ],
@@ -831,11 +831,11 @@ def pso(fitness_fn, n_dims, n_particles=30, n_iter=100,
         if np.max(pbest_fitness) > fitness_fn(gbest):
             gbest = pbest[np.argmax(pbest_fitness)].copy()
 
-    return gbest, fitness_fn(gbest)`, desc: 'PSO implementation' }
+    return gbest, fitness_fn(gbest)`, desc: 'PSO implémentation' }
                             ],
                             tips: [
-                                'w decroissant: exploration -> exploitation',
-                                'c1 = c2 = 2 est une bonne valeur par defaut'
+                                'w décroissant: exploration -> exploitation',
+                                'c1 = c2 = 2 est une bonne valeur par défaut'
                             ],
                             warnings: []
                         }
@@ -844,12 +844,12 @@ def pso(fitness_fn, n_dims, n_particles=30, n_iter=100,
                         cmd: 'Ant Colony Optimization',
                         desc: 'ACO - Colonies de fourmis',
                         details: {
-                            explanation: 'Les fourmis deposent des pheromones pour guider les autres vers les bonnes solutions.',
+                            explanation: 'Les fourmis déposent des phéromones pour guider les autres vers les bonnes solutions.',
                             syntax: '$$P_{ij} = \\frac{\\tau_{ij}^\\alpha \\eta_{ij}^\\beta}{\\sum_k \\tau_{ik}^\\alpha \\eta_{ik}^\\beta}$$',
                             options: [
-                                { flag: 'Pheromones', desc: '$$\\tau$$ - trace laissee' },
+                                { flag: 'Phéromones', desc: '$$\\tau$$ - trace laissée' },
                                 { flag: 'Heuristique', desc: '$$\\eta$$ - info a priori (ex: 1/distance)' },
-                                { flag: 'Evaporation', desc: 'Les pheromones disparaissent' }
+                                { flag: 'Évaporation', desc: 'Les phéromones disparaissent' }
                             ],
                             examples: [
                                 { code: `import numpy as np
@@ -904,8 +904,8 @@ def ant_colony_tsp(distances, n_ants=20, n_iter=100,
     return best_path, best_length`, desc: 'ACO pour TSP' }
                             ],
                             tips: [
-                                'Bien adapte aux problemes combinatoires (TSP, routing)',
-                                'alpha controle l\'importance des pheromones'
+                                'Bien adapté aux problèmes combinatoires (TSP, routing)',
+                                'alpha contrôle l\'importance des phéromones'
                             ],
                             warnings: []
                         }
@@ -917,20 +917,20 @@ def ant_colony_tsp(distances, n_ants=20, n_iter=100,
             // ===============================================================
             {
                 id: 'simulated-annealing',
-                title: 'Recuit Simule',
+                title: 'Recuit Simulé',
                 icon: 'fa-fire',
                 color: 'border-l-4 border-red-500',
                 commands: [
                     {
                         cmd: 'Principe',
-                        desc: 'Accepter des solutions pires avec probabilite decroissante',
+                        desc: 'Accepter des solutions pires avec probabilité décroissante',
                         details: {
-                            explanation: 'Inspire de la metallurgie, permet d\'echapper aux minima locaux.',
+                            explanation: 'Inspiré de la métallurgie, permet d\'échapper aux minima locaux.',
                             syntax: '$$P(\\text{accept}) = \\exp\\left(-\\frac{\\Delta E}{T}\\right)$$ si $$\\Delta E > 0$$',
                             options: [
-                                { flag: 'Temperature T', desc: 'Decroit au fil du temps' },
-                                { flag: 'Delta E', desc: 'Difference d\'energie (cout)' },
-                                { flag: 'Cooling schedule', desc: 'Comment T decroit' }
+                                { flag: 'Temperature T', desc: 'Décroît au fil du temps' },
+                                { flag: 'Delta E', desc: 'Différence d\'énergie (coût)' },
+                                { flag: 'Cooling schedule', desc: 'Comment T décroît' }
                             ],
                             examples: [
                                 { code: `import numpy as np
@@ -972,7 +972,7 @@ def simulated_annealing(cost_fn, neighbor_fn, x0,
     return best_x, best_cost`, desc: 'Simulated Annealing' }
                             ],
                             tips: [
-                                'T initial eleve pour exploration',
+                                'T initial élevé pour exploration',
                                 'alpha proche de 1 pour refroidissement lent'
                             ],
                             warnings: []
@@ -980,13 +980,13 @@ def simulated_annealing(cost_fn, neighbor_fn, x0,
                     },
                     {
                         cmd: 'Cooling Schedules',
-                        desc: 'Schemas de refroidissement',
+                        desc: 'Schémas de refroidissement',
                         details: {
-                            explanation: 'Comment la temperature decroit au fil des iterations.',
-                            syntax: 'Geometrique, Lineaire, Logarithmique',
+                            explanation: 'Comment la température décroît au fil des itérations.',
+                            syntax: 'Géométrique, Linéaire, Logarithmique',
                             options: [
-                                { flag: 'Geometrique', desc: '$$T_{k+1} = \\alpha T_k$$ avec $$\\alpha \\in [0.8, 0.99]$$' },
-                                { flag: 'Lineaire', desc: '$$T_k = T_0 - k \\cdot \\Delta$$' },
+                                { flag: 'Géométrique', desc: '$$T_{k+1} = \\alpha T_k$$ avec $$\\alpha \\in [0.8, 0.99]$$' },
+                                { flag: 'Linéaire', desc: '$$T_k = T_0 - k \\cdot \\Delta$$' },
                                 { flag: 'Logarithmique', desc: '$$T_k = \\frac{T_0}{\\log(k+1)}$$' },
                                 { flag: 'Adaptatif', desc: 'Ajuste selon le taux d\'acceptation' }
                             ],
@@ -1009,8 +1009,8 @@ def adaptive_cooling(T, acceptance_rate, target_rate=0.4):
         return T * 0.99  # Refroidir plus lentement`, desc: 'Cooling schedules' }
                             ],
                             tips: [
-                                'Geometrique avec alpha=0.95 est un bon defaut',
-                                'Adaptatif ajuste selon les resultats'
+                                'Géométrique avec alpha=0.95 est un bon défaut',
+                                'Adaptatif ajusté selon les résultats'
                             ],
                             warnings: []
                         }
@@ -1030,12 +1030,12 @@ def adaptive_cooling(T, acceptance_rate, target_rate=0.4):
                         cmd: 'Hill Climbing',
                         desc: 'Monter vers le sommet',
                         details: {
-                            explanation: 'Se deplace toujours vers le voisin qui ameliore la solution.',
-                            syntax: 'Repete: choisir le meilleur voisin si meilleur que courant',
+                            explanation: 'Se déplace toujours vers le voisin qui améliore la solution.',
+                            syntax: 'Répète: choisir le meilleur voisin si meilleur que courant',
                             options: [
-                                { flag: 'Simple HC', desc: 'Premier voisin ameliorant' },
+                                { flag: 'Simple HC', desc: 'Premier voisin améliorant' },
                                 { flag: 'Steepest HC', desc: 'Meilleur voisin parmi tous' },
-                                { flag: 'Stochastic HC', desc: 'Voisin ameliorant aleatoire' }
+                                { flag: 'Stochastic HC', desc: 'Voisin améliorant aléatoire' }
                             ],
                             examples: [
                                 { code: `def hill_climbing(cost_fn, neighbor_fn, x0, n_iter=1000):
@@ -1074,7 +1074,7 @@ def steepest_hill_climbing(cost_fn, all_neighbors_fn, x0):
     return x, cost`, desc: 'Hill Climbing' }
                             ],
                             tips: [
-                                'Simple mais bloque aux optima locaux',
+                                'Simple mais bloqué aux optima locaux',
                                 'Random restart pour explorer plusieurs bassins'
                             ],
                             warnings: ['Ne trouve que des optima locaux']
@@ -1082,14 +1082,14 @@ def steepest_hill_climbing(cost_fn, all_neighbors_fn, x0):
                     },
                     {
                         cmd: 'Tabu Search',
-                        desc: 'Recherche avec memoire',
+                        desc: 'Recherche avec mémoire',
                         details: {
-                            explanation: 'Interdit de revenir aux solutions recemment visitees.',
+                            explanation: 'Interdit de revenir aux solutions récemment visitées.',
                             syntax: 'Liste tabu des mouvements interdits',
                             options: [
                                 { flag: 'Liste tabu', desc: 'Solutions ou mouvements interdits' },
-                                { flag: 'Tenure', desc: 'Duree dans la liste tabu' },
-                                { flag: 'Aspiration', desc: 'Critere pour lever le tabu' }
+                                { flag: 'Tenure', desc: 'Durée dans la liste tabu' },
+                                { flag: 'Aspiration', desc: 'Critère pour lever le tabu' }
                             ],
                             examples: [
                                 { code: `def tabu_search(cost_fn, neighbors_fn, x0,
@@ -1135,8 +1135,8 @@ def steepest_hill_climbing(cost_fn, all_neighbors_fn, x0):
     return best_x, best_cost`, desc: 'Tabu Search' }
                             ],
                             tips: [
-                                'Tabu tenure adaptatif peut etre utile',
-                                'Critere d\'aspiration evite de bloquer'
+                                'Tabu tenure adaptatif peut être utile',
+                                'Critère d\'aspiration évité de bloquer'
                             ],
                             warnings: []
                         }
@@ -1145,12 +1145,12 @@ def steepest_hill_climbing(cost_fn, all_neighbors_fn, x0):
                         cmd: 'Variable Neighborhood Search',
                         desc: 'VNS - Changer de voisinage',
                         details: {
-                            explanation: 'Explore plusieurs structures de voisinage pour echapper aux optima locaux.',
-                            syntax: 'k voisinages differents, passe au suivant si bloque',
+                            explanation: 'Explore plusieurs structures de voisinage pour échapper aux optima locaux.',
+                            syntax: 'k voisinages différents, passe au suivant si bloqué',
                             options: [
                                 { flag: 'Shaking', desc: 'Perturbation avec voisinage k' },
                                 { flag: 'Local search', desc: 'Recherche locale depuis perturbation' },
-                                { flag: 'Move/not move', desc: 'Accepter si ameliore, sinon k++' }
+                                { flag: 'Move/not move', desc: 'Accepter si améliore, sinon k++' }
                             ],
                             examples: [
                                 { code: `def vns(cost_fn, neighbor_fns, local_search, x0,
@@ -1185,7 +1185,7 @@ def steepest_hill_climbing(cost_fn, all_neighbors_fn, x0):
     return x, cost`, desc: 'VNS' }
                             ],
                             tips: [
-                                'Plusieurs voisinages complementaires',
+                                'Plusieurs voisinages complémentaires',
                                 'Combine exploration (shaking) et exploitation (local search)'
                             ],
                             warnings: []
@@ -1198,20 +1198,20 @@ def steepest_hill_climbing(cost_fn, all_neighbors_fn, x0):
             // ===============================================================
             {
                 id: 'linear-programming',
-                title: 'Programmation Lineaire',
+                title: 'Programmation Linéaire',
                 icon: 'fa-draw-polygon',
                 color: 'border-l-4 border-teal-500',
                 commands: [
                     {
                         cmd: 'Formulation',
-                        desc: 'Optimisation avec contraintes lineaires',
+                        desc: 'Optimisation avec contraintes linéaires',
                         details: {
-                            explanation: 'Maximiser/minimiser une fonction lineaire sous contraintes lineaires.',
+                            explanation: 'Maximiser/minimiser une fonction linéaire sous contraintes linéaires.',
                             syntax: '$$\\min c^T x \\quad \\text{s.t.} \\quad Ax \\leq b, \\quad x \\geq 0$$',
                             options: [
-                                { flag: 'Objectif', desc: 'Fonction lineaire a optimiser' },
-                                { flag: 'Contraintes', desc: 'Inegalites et egalites lineaires' },
-                                { flag: 'Polyedre', desc: 'Espace realisable est un polyedre' }
+                                { flag: 'Objectif', desc: 'Fonction linéaire à optimiser' },
+                                { flag: 'Contraintes', desc: 'Inégalités et égalités linéaires' },
+                                { flag: 'Polyèdre', desc: 'Espace réalisable est un polyèdre' }
                             ],
                             examples: [
                                 { code: `from scipy.optimize import linprog
@@ -1237,7 +1237,7 @@ print(f"Solution: x={result.x[0]:.2f}, y={result.x[1]:.2f}")
 print(f"Valeur optimale: {-result.fun:.2f}")  # Negation car minimisation`, desc: 'LP avec scipy' }
                             ],
                             tips: [
-                                'La solution optimale est sur un sommet du polyedre',
+                                'La solution optimale est sur un sommet du polyèdre',
                                 'Solveurs: scipy, PuLP, Gurobi, CPLEX'
                             ],
                             warnings: []
@@ -1245,14 +1245,14 @@ print(f"Valeur optimale: {-result.fun:.2f}")  # Negation car minimisation`, desc
                     },
                     {
                         cmd: 'PuLP',
-                        desc: 'Modelisation LP en Python',
+                        desc: 'Modélisation LP en Python',
                         details: {
-                            explanation: 'Librairie Python pour modeliser et resoudre des problemes LP/MILP.',
-                            syntax: 'Definir variables, objectif, contraintes',
+                            explanation: 'Librairie Python pour modéliser et résoudre des problèmes LP/MILP.',
+                            syntax: 'Définir variables, objectif, contraintes',
                             options: [
-                                { flag: 'LpVariable', desc: 'Variables de decision' },
-                                { flag: 'LpProblem', desc: 'Probleme d\'optimisation' },
-                                { flag: 'Solveurs', desc: 'CBC (defaut), GLPK, Gurobi...' }
+                                { flag: 'LpVariable', desc: 'Variables de décision' },
+                                { flag: 'LpProblem', desc: 'Problème d\'optimisation' },
+                                { flag: 'Solveurs', desc: 'CBC (défaut), GLPK, Gurobi...' }
                             ],
                             examples: [
                                 { code: `from pulp import *
@@ -1287,14 +1287,14 @@ print(f"Profit max: {value(prob.objective)}")`, desc: 'PuLP example' }
                         }
                     },
                     {
-                        cmd: 'Dualite',
-                        desc: 'Probleme dual et interpretation',
+                        cmd: 'Dualité',
+                        desc: 'Problème dual et interprétation',
                         details: {
-                            explanation: 'Chaque probleme LP (primal) a un probleme dual equivalent.',
+                            explanation: 'Chaque problème LP (primal) a un problème dual équivalent.',
                             syntax: 'Primal min -> Dual max',
                             options: [
                                 { flag: 'Weak duality', desc: 'Dual <= Primal' },
-                                { flag: 'Strong duality', desc: 'Dual = Primal a l\'optimum' },
+                                { flag: 'Strong duality', desc: 'Dual = Primal à l\'optimum' },
                                 { flag: 'Shadow prices', desc: 'Variables duales = valeur marginale des contraintes' }
                             ],
                             examples: [
@@ -1314,11 +1314,11 @@ print(f"Profit max: {value(prob.objective)}")`, desc: 'PuLP example' }
 
 # En PuLP, acces aux shadow prices:
 for name, constraint in prob.constraints.items():
-    print(f"{name}: {constraint.pi}")  # Shadow price`, desc: 'Dualite et shadow prices' }
+    print(f"{name}: {constraint.pi}")  # Shadow price`, desc: 'Dualité et shadow prices' }
                             ],
                             tips: [
-                                'Shadow prices utiles pour analyse de sensibilite',
-                                'Si contrainte non saturee, son shadow price = 0'
+                                'Shadow prices utiles pour analyse de sensibilité',
+                                'Si contrainte non saturée, son shadow price = 0'
                             ],
                             warnings: []
                         }
@@ -1327,12 +1327,12 @@ for name, constraint in prob.constraints.items():
                         cmd: 'MILP',
                         desc: 'Programmation en nombres entiers',
                         details: {
-                            explanation: 'Certaines variables doivent etre entieres.',
-                            syntax: 'LP + contraintes d\'integralite',
+                            explanation: 'Certaines variables doivent être entières.',
+                            syntax: 'LP + contraintes d\'intégralité',
                             options: [
-                                { flag: 'Integer', desc: 'Variables entieres' },
+                                { flag: 'Integer', desc: 'Variables entières' },
                                 { flag: 'Binary', desc: 'Variables 0/1' },
-                                { flag: 'Branch & Bound', desc: 'Algorithme de resolution' }
+                                { flag: 'Branch & Bound', desc: 'Algorithme de résolution' }
                             ],
                             examples: [
                                 { code: `from pulp import *
@@ -1362,10 +1362,10 @@ for i in items:
         print(f"  {i}: valeur={values[i]}, poids={weights[i]}")`, desc: 'MILP: Knapsack' }
                             ],
                             tips: [
-                                'MILP est NP-hard mais solveurs modernes tres efficaces',
-                                'Gurobi/CPLEX pour problemes industriels'
+                                'MILP est NP-hard mais solveurs modernes très efficaces',
+                                'Gurobi/CPLEX pour problèmes industriels'
                             ],
-                            warnings: ['Peut etre beaucoup plus lent que LP pur']
+                            warnings: ['Peut être beaucoup plus lent que LP pur']
                         }
                     }
                 ]

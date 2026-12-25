@@ -15,6 +15,42 @@ function escapeHtml(text) {
 }
 
 /**
+ * Texte d'une fiche : un « <T> » ou un « <nom> » s'affiche au lieu d'être lu comme une balise.
+ * Les entités déjà écrites dans les données (&lt;) restent valables.
+ */
+function texteSur(texte) {
+    return String(texte).replace(/<(?=[a-zA-Z\/!?])/g, '&lt;');
+}
+
+/** Coupe entre les mots : un mot trop long défile dans son cadre. */
+function motsEntiers(texteEchappe) {
+    return texteEchappe.replace(/\S+/g, '<span class="mot">$&</span>');
+}
+
+/** Forme de recherche : sans accents ni majuscules, apostrophe droite. */
+function pourRecherche(texte) {
+    return String(texte).normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/œ/gi, 'oe').replace(/’/g, "'").toLowerCase();
+}
+
+/** Syntaxe : bloc de code, ou formule quand la page charge KaTeX. */
+function blocSyntaxe(syntaxe) {
+    const formule = typeof renderMathInElement !== 'undefined' && /\$\$[\s\S]+?\$\$|\$[^$\n]+\$/.test(syntaxe);
+    return formule
+        ? `<div class="bloc-formule" tabindex="0">${escapeHtml(syntaxe)}</div>`
+        : `<pre class="bloc-code"><code>${escapeHtml(syntaxe)}</code></pre>`;
+}
+
+// Entrée de la liste d'où la fenêtre a été ouverte : le focus y revient.
+let entreeOuverte = null;
+
+/** Rend le reste de la page inactif tant que la fenêtre est ouverte. */
+function pageInactive(inactive) {
+    document.querySelectorAll('body > header, body > main, body > footer')
+        .forEach(element => { element.inert = inactive; });
+}
+
+/**
  * Affiche les détails d'une commande dans la modale (Dark Theme)
  * @param {string} categoryId - ID de la catégorie
  * @param {number} cmdIndex - Index de la commande dans la catégorie
@@ -40,15 +76,15 @@ function showDetails(categoryId, cmdIndex) {
         optionsHtml = `
             <div class="mb-6">
                 <h4 class="font-semibold text-slate-200 mb-3 flex items-center">
-                    <i class="fas fa-sliders-h mr-2 text-sky-400"></i>Options / Paramètres
+                    <i class="fas fa-sliders-h mr-2 text-sky-400"></i>${typeof titreOptions !== 'undefined' ? titreOptions : 'Options / Paramètres'}
                 </h4>
                 <div class="bg-slate-800/50 rounded-lg overflow-hidden border border-white/5">
-                    <table class="w-full text-sm">
+                    <table class="w-full table-options">
                         <tbody>
                             ${command.details.options.map(opt => `
                                 <tr class="border-b border-white/5 last:border-0">
-                                    <td class="p-3 font-mono text-sky-400 whitespace-nowrap font-semibold">${escapeHtml(opt.flag)}</td>
-                                    <td class="p-3 text-slate-400">${opt.desc}</td>
+                                    <td class="p-3 font-mono text-sky-400 font-semibold option-nom">${motsEntiers(escapeHtml(opt.flag))}</td>
+                                    <td class="p-3 text-slate-300">${texteSur(opt.desc)}</td>
                                 </tr>
                             `).join('')}
                         </tbody>
@@ -69,8 +105,8 @@ function showDetails(categoryId, cmdIndex) {
                 <div class="space-y-2">
                     ${command.details.examples.map(ex => `
                         <div class="bg-slate-950 rounded-lg p-3 border border-white/5">
-                            <code class="text-emerald-400 text-sm block mb-1">${escapeHtml(ex.code)}</code>
-                            <span class="text-slate-500 text-xs">${ex.desc}</span>
+                            <pre class="bloc-code text-emerald-400"><code>${escapeHtml(ex.code)}</code></pre>
+                            <span class="texte-fiche text-slate-300">${texteSur(ex.desc)}</span>
                         </div>
                     `).join('')}
                 </div>
@@ -88,9 +124,9 @@ function showDetails(categoryId, cmdIndex) {
                 </h4>
                 <ul class="space-y-2">
                     ${command.details.tips.map(tip => `
-                        <li class="flex items-start text-sm text-slate-400">
+                        <li class="flex items-start texte-fiche text-slate-300">
                             <span class="text-yellow-400 mr-2 mt-0.5">💡</span>
-                            ${tip}
+                            <span class="min-w-0 flex-1 defile">${texteSur(tip)}</span>
                         </li>
                     `).join('')}
                 </ul>
@@ -108,9 +144,9 @@ function showDetails(categoryId, cmdIndex) {
                 </h4>
                 <ul class="space-y-2">
                     ${command.details.warnings.map(warn => `
-                        <li class="flex items-start text-sm text-red-300">
+                        <li class="flex items-start texte-fiche text-red-300">
                             <span class="mr-2 mt-0.5">⚠️</span>
-                            ${warn}
+                            <span class="min-w-0 flex-1 defile">${texteSur(warn)}</span>
                         </li>
                     `).join('')}
                 </ul>
@@ -128,9 +164,9 @@ function showDetails(categoryId, cmdIndex) {
                 </h4>
                 <ul class="space-y-2">
                     ${command.details.notes.map(note => `
-                        <li class="flex items-start text-sm text-blue-300">
+                        <li class="flex items-start texte-fiche text-blue-300">
                             <span class="mr-2 mt-0.5">📝</span>
-                            ${note}
+                            <span class="min-w-0 flex-1 defile">${texteSur(note)}</span>
                         </li>
                     `).join('')}
                 </ul>
@@ -140,20 +176,20 @@ function showDetails(categoryId, cmdIndex) {
 
     content.innerHTML = `
         <div class="sticky top-0 z-10 bg-slate-800 border-b border-white/10 p-4 flex items-center justify-between">
-            <h3 class="font-bold text-lg text-slate-100 flex items-center">
-                <i class="fas ${category.icon} mr-2 text-sky-400"></i>
+            <h3 id="modalTitre" class="font-bold text-lg text-slate-100 flex items-center">
+                <i class="fas ${category.icon} mr-2 text-sky-400" aria-hidden="true"></i>
                 Détails de la commande
             </h3>
-            <button type="button" onclick="closeModal()" class="btn-icon-dark w-10 h-10 rounded-full">
-                <i class="fas fa-times text-lg"></i>
+            <button type="button" onclick="closeModal()" class="btn-icon-dark btn-44 rounded-full" aria-label="Fermer">
+                <i class="fas fa-times text-lg" aria-hidden="true"></i>
             </button>
         </div>
 
-        <div class="p-6">
+        <div class="corps-fiche">
             <!-- Commande principale -->
             <div class="bg-slate-950 rounded-lg p-4 mb-6 border border-white/10">
-                <code class="text-orange-400 text-lg font-mono">${escapeHtml(command.cmd)}</code>
-                <p class="text-slate-500 text-sm mt-2">${command.desc}</p>
+                <code id="modalCommande" class="titre-entree text-orange-400 text-lg font-mono">${motsEntiers(escapeHtml(command.cmd))}</code>
+                <p class="texte-fiche text-slate-300 mt-2">${texteSur(command.desc)}</p>
             </div>
 
             <!-- Explication -->
@@ -161,7 +197,7 @@ function showDetails(categoryId, cmdIndex) {
                 <h4 class="font-semibold text-slate-200 mb-3 flex items-center">
                     <i class="fas fa-book-open mr-2 text-sky-400"></i>Explication
                 </h4>
-                <p class="text-slate-400 leading-relaxed">${command.details.explanation}</p>
+                <p class="texte-fiche text-slate-300 leading-relaxed defile">${texteSur(command.details.explanation)}</p>
             </div>
 
             <!-- Syntaxe -->
@@ -169,8 +205,8 @@ function showDetails(categoryId, cmdIndex) {
                 <h4 class="font-semibold text-slate-200 mb-3 flex items-center">
                     <i class="fas fa-terminal mr-2 text-sky-400"></i>Syntaxe
                 </h4>
-                <div class="bg-slate-800/50 rounded-lg p-3 border border-white/5 syntax-content">
-                    <div class="text-slate-300 text-sm">${command.details.syntax.includes('$') ? command.details.syntax : escapeHtml(command.details.syntax)}</div>
+                <div class="bg-slate-800/50 rounded-lg p-3 border border-white/5 syntax-content text-slate-200">
+                    ${blocSyntaxe(command.details.syntax)}
                 </div>
             </div>
 
@@ -182,7 +218,7 @@ function showDetails(categoryId, cmdIndex) {
 
             <!-- Bouton copier -->
             <div class="mt-6 pt-4 border-t border-white/10">
-                <button type="button" onclick="copyModalCommand(this, '${escapeHtml(command.cmd).replace(/'/g, "\\'")}')"
+                <button type="button" onclick="copyModalCommand(this)" data-cmd="${escapeHtml(command.cmd)}"
                         class="btn-primary-dark w-full py-3 flex items-center justify-center">
                     <i class="far fa-copy mr-2"></i>Copier la commande
                 </button>
@@ -190,9 +226,22 @@ function showDetails(categoryId, cmdIndex) {
         </div>
     `;
 
+    const fenetre = modal.firstElementChild;
+    fenetre.setAttribute('role', 'dialog');
+    fenetre.setAttribute('aria-modal', 'true');
+    fenetre.setAttribute('aria-labelledby', 'modalTitre modalCommande');
+
+    entreeOuverte = document.querySelector(`[data-entree="${categoryId}:${cmdIndex}"]`);
     modal.classList.remove('hidden');
     modal.classList.add('flex');
     document.body.style.overflow = 'hidden';
+    pageInactive(true);
+    fenetre.scrollTop = 0;
+    content.querySelector('button[aria-label="Fermer"]').focus();
+    // Un bloc qui dépasse se fait défiler au clavier
+    content.querySelectorAll('pre').forEach(bloc => {
+        if (bloc.scrollWidth > bloc.clientWidth) bloc.tabIndex = 0;
+    });
 }
 
 /**
@@ -201,80 +250,87 @@ function showDetails(categoryId, cmdIndex) {
 function closeModal(event) {
     if (event && event.target !== event.currentTarget) return;
     const modal = document.getElementById('detailModal');
+    if (modal.classList.contains('hidden')) return;
     modal.classList.add('hidden');
     modal.classList.remove('flex');
     document.body.style.overflow = '';
+    pageInactive(false);
+    if (entreeOuverte) entreeOuverte.focus({ preventScroll: true });
 }
 
 /**
- * Copie une commande dans le presse-papier
+ * Copie une commande dans le presse-papier, telle quelle
  */
-function copyToClipboard(text, buttonElement) {
-    const textarea = document.createElement('textarea');
-    textarea.innerHTML = text;
-    const decodedText = textarea.value;
-
+function copyText(texte, apres) {
+    const secours = () => { fallbackCopy(texte); apres(); };
     if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(decodedText).then(() => {
-            showCopyFeedback(buttonElement);
-        }).catch(() => {
-            fallbackCopy(decodedText, buttonElement);
-        });
+        navigator.clipboard.writeText(texte).then(apres).catch(secours);
     } else {
-        fallbackCopy(decodedText, buttonElement);
+        secours();
     }
+}
+
+function copyToClipboard(texte, bouton) {
+    copyText(texte, () => showCopyFeedback(bouton));
 }
 
 /**
  * Méthode de copie de secours
  */
-function fallbackCopy(text, buttonElement) {
-    const tempInput = document.createElement("input");
-    tempInput.style.position = 'absolute';
-    tempInput.style.left = '-9999px';
-    tempInput.value = text;
-    document.body.appendChild(tempInput);
-    tempInput.select();
-    document.execCommand("copy");
-    document.body.removeChild(tempInput);
-    showCopyFeedback(buttonElement);
+function fallbackCopy(texte) {
+    const actif = document.activeElement;
+    const zone = document.createElement('textarea');
+    zone.style.position = 'fixed';
+    zone.style.left = '-9999px';
+    zone.value = texte;
+    // Dans la fenêtre quand elle est ouverte : le reste de la page est inactif
+    const modal = document.getElementById('detailModal');
+    (modal && !modal.classList.contains('hidden') ? modal : document.body).appendChild(zone);
+    zone.select();
+    document.execCommand('copy');
+    zone.remove();
+    if (actif) actif.focus({ preventScroll: true });
+}
+
+/** Annonce la copie aux lecteurs d'écran. */
+function annonce(message) {
+    let zone = document.getElementById('annonce');
+    if (!zone) {
+        zone = document.createElement('div');
+        zone.id = 'annonce';
+        zone.className = 'hors-ecran';
+        zone.setAttribute('role', 'status');
+        document.body.appendChild(zone);
+    }
+    // La fenêtre ouverte ne laisse lire que son contenu
+    const modal = document.getElementById('detailModal');
+    (modal && !modal.classList.contains('hidden') ? modal.firstElementChild : document.body).appendChild(zone);
+    zone.textContent = '';
+    setTimeout(() => { zone.textContent = message; }, 50);
 }
 
 /**
- * Affiche le feedback visuel après copie
+ * Affiche le retour visuel après copie
  */
-function showCopyFeedback(buttonElement) {
-    if (!buttonElement) return;
-    buttonElement.innerHTML = '<i class="fas fa-check text-emerald-400"></i>';
+function showCopyFeedback(bouton) {
+    annonce('Commande copiée');
+    bouton.innerHTML = '<i class="fas fa-check text-emerald-400" aria-hidden="true"></i>';
     setTimeout(() => {
-        buttonElement.innerHTML = '<i class="far fa-copy"></i>';
+        bouton.innerHTML = '<i class="far fa-copy" aria-hidden="true"></i>';
     }, 1000);
 }
 
 /**
- * Copie depuis le bouton de la modale
+ * Copie depuis le bouton de la fenêtre
  */
-function copyModalCommand(buttonElement, text) {
-    const textarea = document.createElement('textarea');
-    textarea.innerHTML = text;
-    const decodedText = textarea.value;
-
-    const showSuccess = () => {
-        buttonElement.innerHTML = '<i class="fas fa-check mr-2"></i>Copié !';
+function copyModalCommand(bouton) {
+    copyText(bouton.dataset.cmd, () => {
+        annonce('Commande copiée');
+        bouton.innerHTML = '<i class="fas fa-check mr-2" aria-hidden="true"></i>Copié !';
         setTimeout(() => {
-            buttonElement.innerHTML = '<i class="far fa-copy mr-2"></i>Copier la commande';
+            bouton.innerHTML = '<i class="far fa-copy mr-2" aria-hidden="true"></i>Copier la commande';
         }, 1500);
-    };
-
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(decodedText).then(showSuccess).catch(() => {
-            fallbackCopy(decodedText, null);
-            showSuccess();
-        });
-    } else {
-        fallbackCopy(decodedText, null);
-        showSuccess();
-    }
+    });
 }
 
 /**
@@ -290,12 +346,16 @@ function renderCategories(filter = '') {
     const grid = document.getElementById('categoriesGrid');
     grid.innerHTML = '';
 
+    const cherche = pourRecherche(filter);
+
     cheatsheetData.forEach(category => {
+        const categorieTrouvee = pourRecherche(category.title).includes(cherche);
         const filteredCommands = category.commands
             .map((c, idx) => ({ ...c, originalIndex: idx }))
             .filter(c =>
-                c.cmd.toLowerCase().includes(filter.toLowerCase()) ||
-                c.desc.toLowerCase().includes(filter.toLowerCase())
+                categorieTrouvee ||
+                pourRecherche(c.cmd).includes(cherche) ||
+                pourRecherche(c.desc).includes(cherche)
             );
 
         if (filteredCommands.length > 0) {
@@ -305,27 +365,22 @@ function renderCategories(filter = '') {
             let commandsHtml = filteredCommands.map(c => {
                 const safeCmd = escapeHtml(c.cmd);
                 return `
-                <div class="command-row group flex items-center justify-between p-3 hover:bg-white/5 rounded-lg border-b border-white/5 last:border-0 cursor-pointer transition-all"
-                     onclick="showDetails('${category.id}', ${c.originalIndex})">
-                    <div class="flex-1 min-w-0 mr-4">
-                        <code class="block text-sm font-mono text-slate-300 bg-slate-800/50 p-1.5 rounded px-2 break-all group-hover:text-sky-400 transition-colors border border-white/5">${safeCmd}</code>
-                        <span class="text-xs text-slate-500 mt-1.5 block truncate">${c.desc}</span>
-                    </div>
-                    <div class="flex items-center gap-1">
-                        <span class="text-slate-600 group-hover:text-sky-400 transition">
-                            <i class="fas fa-chevron-right text-xs"></i>
-                        </span>
-                        <button type="button" onclick="event.stopPropagation(); copyToClipboard(this.getAttribute('data-cmd'), this)" data-cmd="${safeCmd}" class="btn-icon-dark" title="Copier">
-                            <i class="far fa-copy"></i>
-                        </button>
-                    </div>
+                <div class="command-row group flex items-center gap-2 p-2 hover:bg-white/5 rounded-lg border-b border-white/5 last:border-0 transition-all">
+                    <button type="button" class="entree" data-entree="${category.id}:${c.originalIndex}" aria-haspopup="dialog"
+                            onclick="showDetails('${category.id}', ${c.originalIndex})">
+                        <code class="titre-entree font-mono text-slate-200 bg-slate-800/50 p-1.5 rounded px-2 group-hover:text-sky-400 transition-colors border border-white/5">${motsEntiers(safeCmd)}</code>
+                        <span class="desc-entree">${texteSur(c.desc)}</span>
+                    </button>
+                    <button type="button" onclick="copyToClipboard(this.getAttribute('data-cmd'), this)" data-cmd="${safeCmd}" class="btn-icon-dark btn-44" title="Copier" aria-label="Copier : ${safeCmd}">
+                        <i class="far fa-copy" aria-hidden="true"></i>
+                    </button>
                 </div>
             ` }).join('');
 
             card.innerHTML = `
                 <div class="p-4 bg-slate-800/50 border-b border-white/5 flex items-center justify-between">
                     <h2 class="font-semibold text-slate-200 flex items-center">
-                        <i class="fas ${category.icon} w-6 text-center mr-2 text-sky-400"></i>
+                        <i class="fas ${category.icon} w-6 text-center mr-2 text-sky-400" aria-hidden="true"></i>
                         ${category.title}
                     </h2>
                 </div>
@@ -336,6 +391,16 @@ function renderCategories(filter = '') {
             grid.appendChild(card);
         }
     });
+
+    if (typeof renderMathInElement !== 'undefined') {
+        renderMathInElement(grid, {
+            delimiters: [
+                { left: '$$', right: '$$', display: true },
+                { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+        });
+    }
 
     // Message si aucun résultat
     if (grid.children.length === 0) {
@@ -360,6 +425,7 @@ document.addEventListener('keydown', (e) => {
 document.addEventListener('DOMContentLoaded', () => {
     const searchInput = document.getElementById('searchInput');
     if (searchInput) {
+        searchInput.setAttribute('aria-label', 'Rechercher une commande');
         searchInput.addEventListener('input', (e) => {
             renderCategories(e.target.value);
         });

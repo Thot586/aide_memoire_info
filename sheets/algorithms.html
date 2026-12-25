@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Aide-memoire Algorithmie : structures de donnees, algorithmes de tri, graphes et complexite.">
+    <meta name="description" content="Aide-mémoire Algorithmie : structures de données, algorithmes de tri, graphes et complexité.">
     <title>Algorithmie - IT Cheatsheets</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
@@ -56,7 +56,7 @@
                     <i class="fas fa-sitemap text-3xl text-amber-400"></i>
                 </div>
                 <h1 class="text-3xl font-bold mb-2 gradient-text">Algorithmie</h1>
-                <p class="text-slate-400">Structures de donnees, algorithmes de tri, graphes et complexite</p>
+                <p class="text-slate-400">Structures de données, algorithmes de tri, graphes et complexité</p>
             </div>
         </div>
     </header>
@@ -92,20 +92,20 @@
             // ===============================================================
             {
                 id: 'data-structures',
-                title: 'Structures de Donnees',
+                title: 'Structures de Données',
                 icon: 'fa-cubes',
                 color: 'border-l-4 border-blue-500',
                 commands: [
                     {
                         cmd: 'Arrays et Listes',
-                        desc: 'Stockage sequentiel',
+                        desc: 'Stockage séquentiel',
                         details: {
-                            explanation: 'Structures de base pour stocker des collections d\'elements.',
-                            syntax: 'Array: acces O(1), insertion O(n) | Liste chainee: acces O(n), insertion O(1)',
+                            explanation: 'Structures de base pour stocker des collections d\'éléments.',
+                            syntax: 'Array: accès O(1), insertion O(n) | Liste chaînée: accès O(n), insertion O(1)',
                             options: [
-                                { flag: 'Array', desc: 'Acces O(1), insertion/suppression O(n)' },
+                                { flag: 'Array', desc: 'Accès O(1), insertion/suppression O(n)' },
                                 { flag: 'Dynamic Array', desc: 'Amortized O(1) pour append (Python list)' },
-                                { flag: 'Linked List', desc: 'Insertion O(1), acces O(n)' },
+                                { flag: 'Linked List', desc: 'Insertion O(1), accès O(n)' },
                                 { flag: 'Doubly Linked', desc: 'Parcours bidirectionnel' }
                             ],
                             examples: [
@@ -125,7 +125,7 @@ dll.append(4)      # O(1)
 dll.popleft()      # O(1)`, desc: 'Arrays et Listes en Python' }
                             ],
                             tips: [
-                                'Utilisez deque si insertions frequentes aux deux extremites',
+                                'Utilisez deque si insertions fréquentes aux deux extrémités',
                                 'list.insert(0, x) est O(n), evitez-le'
                             ],
                             warnings: []
@@ -135,12 +135,12 @@ dll.popleft()      # O(1)`, desc: 'Arrays et Listes en Python' }
                         cmd: 'Piles et Files',
                         desc: 'LIFO et FIFO',
                         details: {
-                            explanation: 'Structures avec politique d\'acces specifique.',
+                            explanation: 'Structures avec politique d\'accès spécifique.',
                             syntax: 'Stack: LIFO | Queue: FIFO',
                             options: [
                                 { flag: 'Stack (Pile)', desc: 'Last In First Out - push/pop O(1)' },
                                 { flag: 'Queue (File)', desc: 'First In First Out - enqueue/dequeue O(1)' },
-                                { flag: 'Priority Queue', desc: 'Element prioritaire sort en premier' },
+                                { flag: 'Priority Queue', desc: 'Élément prioritaire sort en premier' },
                                 { flag: 'Deque', desc: 'Double-ended queue' }
                             ],
                             examples: [
@@ -174,12 +174,12 @@ heapq.heappop(pq)  # -> 1 (minimum)`, desc: 'Piles et Files' }
                     },
                     {
                         cmd: 'Hash Tables',
-                        desc: 'Dictionnaires, acces O(1)',
+                        desc: 'Dictionnaires, accès O(1)',
                         details: {
-                            explanation: 'Stockage cle-valeur avec acces quasi-constant.',
-                            syntax: '$$h(k) \\mod m$$ determine l\'index',
+                            explanation: 'Stockage clé-valeur avec accès quasi-constant.',
+                            syntax: '$$h(k) \\mod m$$ détermine l\'index',
                             options: [
-                                { flag: 'Acces', desc: 'O(1) moyen, O(n) pire cas' },
+                                { flag: 'Accès', desc: 'O(1) moyen, O(n) pire cas' },
                                 { flag: 'Collision', desc: 'Chaining ou open addressing' },
                                 { flag: 'Load factor', desc: 'n/m, rehash si > 0.7' }
                             ],
@@ -204,8 +204,8 @@ c = Counter(['a', 'b', 'a', 'c', 'a'])
 c.most_common(2)  # [('a', 3), ('b', 1)]`, desc: 'Hash Tables en Python' }
                             ],
                             tips: [
-                                'Les cles doivent etre hashables (immutables)',
-                                'defaultdict evite les KeyError'
+                                'Les clés doivent être hashables (immutables)',
+                                'defaultdict évite les KeyError'
                             ],
                             warnings: ['Pire cas O(n) si beaucoup de collisions']
                         }
@@ -214,13 +214,13 @@ c.most_common(2)  # [('a', 3), ('b', 1)]`, desc: 'Hash Tables en Python' }
                         cmd: 'Arbres',
                         desc: 'Arbre binaire, BST, Heap',
                         details: {
-                            explanation: 'Structures hierarchiques avec noeuds et aretes.',
-                            syntax: 'BST: recherche/insertion O(log n) si equilibre',
+                            explanation: 'Structures hiérarchiques avec nœuds et arêtes.',
+                            syntax: 'BST: recherche/insertion O(log n) si équilibré',
                             options: [
-                                { flag: 'Binary Tree', desc: 'Chaque noeud a 0-2 enfants' },
+                                { flag: 'Binary Tree', desc: 'Chaque nœud a 0-2 enfants' },
                                 { flag: 'BST', desc: 'Gauche < Parent < Droite' },
                                 { flag: 'Heap', desc: 'Parent >= enfants (max) ou <= (min)' },
-                                { flag: 'AVL/Red-Black', desc: 'BST auto-equilibres' }
+                                { flag: 'AVL/Red-Black', desc: 'BST auto-équilibrés' }
                             ],
                             examples: [
                                 { code: `# BST simple
@@ -252,7 +252,7 @@ heapq.heapify(heap)  # O(n)
 heapq.heappop(heap)  # O(log n) -> 1`, desc: 'BST et Heap' }
                             ],
                             tips: [
-                                'BST degenere en liste si non equilibre',
+                                'BST dégénéré en liste si non équilibré',
                                 'heapq en Python est un min-heap'
                             ],
                             warnings: []
@@ -260,15 +260,15 @@ heapq.heappop(heap)  # O(log n) -> 1`, desc: 'BST et Heap' }
                     },
                     {
                         cmd: 'Graphes',
-                        desc: 'Representations',
+                        desc: 'Représentations',
                         details: {
-                            explanation: 'Ensemble de noeuds connectes par des aretes.',
-                            syntax: 'G = (V, E) ou V = sommets, E = aretes',
+                            explanation: 'Ensemble de nœuds connectés par des arêtes.',
+                            syntax: 'G = (V, E) où V = sommets, E = arêtes',
                             options: [
                                 { flag: 'Matrice adjacence', desc: 'Espace O(V^2), edge check O(1)' },
                                 { flag: 'Liste adjacence', desc: 'Espace O(V+E), meilleur si sparse' },
-                                { flag: 'Oriente/Non oriente', desc: 'Aretes a sens unique ou bidirectionnelles' },
-                                { flag: 'Pondere', desc: 'Aretes avec poids' }
+                                { flag: 'Orienté/Non orienté', desc: 'Arêtes à sens unique ou bidirectionnelles' },
+                                { flag: 'Pondéré', desc: 'Arêtes avec poids' }
                             ],
                             examples: [
                                 { code: `# Liste d'adjacence (dict)
@@ -291,11 +291,11 @@ weighted = {
 import networkx as nx
 G = nx.Graph()
 G.add_edge('A', 'B', weight=4)
-G.add_edge('A', 'C', weight=2)`, desc: 'Representations de graphes' }
+G.add_edge('A', 'C', weight=2)`, desc: 'Représentations de graphes' }
                             ],
                             tips: [
                                 'Liste adjacence pour graphes peu denses',
-                                'Matrice pour graphes tres denses ou acces frequent'
+                                'Matrice pour graphes très denses ou accès fréquent'
                             ],
                             warnings: []
                         }
@@ -307,22 +307,22 @@ G.add_edge('A', 'C', weight=2)`, desc: 'Representations de graphes' }
             // ===============================================================
             {
                 id: 'complexity',
-                title: 'Complexite Algorithmique',
+                title: 'Complexité Algorithmique',
                 icon: 'fa-tachometer-alt',
                 color: 'border-l-4 border-green-500',
                 commands: [
                     {
                         cmd: 'Notation Big O',
-                        desc: 'Borne superieure asymptotique',
+                        desc: 'Borne supérieure asymptotique',
                         details: {
-                            explanation: 'Decrit le comportement au pire cas quand n tend vers l\'infini.',
+                            explanation: 'Décrit le comportement au pire cas quand n tend vers l\'infini.',
                             syntax: '$$O(g(n))$$: $$f(n) \\leq c \\cdot g(n)$$ pour n assez grand',
                             options: [
-                                { flag: 'O(1)', desc: 'Constant - independant de n' },
-                                { flag: 'O(log n)', desc: 'Logarithmique - diviser pour regner' },
-                                { flag: 'O(n)', desc: 'Lineaire - parcours simple' },
-                                { flag: 'O(n log n)', desc: 'Quasi-lineaire - tris efficaces' },
-                                { flag: 'O(n^2)', desc: 'Quadratique - boucles imbriquees' },
+                                { flag: 'O(1)', desc: 'Constant - indépendant de n' },
+                                { flag: 'O(log n)', desc: 'Logarithmique - diviser pour régner' },
+                                { flag: 'O(n)', desc: 'Linéaire - parcours simple' },
+                                { flag: 'O(n log n)', desc: 'Quasi-linéaire - tris efficaces' },
+                                { flag: 'O(n^2)', desc: 'Quadratique - boucles imbriquées' },
                                 { flag: 'O(2^n)', desc: 'Exponentiel - sous-ensembles' },
                                 { flag: 'O(n!)', desc: 'Factoriel - permutations' }
                             ],
@@ -353,7 +353,7 @@ def bubble_sort(arr):
     for i in range(len(arr)):
         for j in range(len(arr) - 1):
             if arr[j] > arr[j+1]:
-                arr[j], arr[j+1] = arr[j+1], arr[j]`, desc: 'Exemples de complexite' }
+                arr[j], arr[j+1] = arr[j+1], arr[j]`, desc: 'Exemples de complexité' }
                             ],
                             tips: [
                                 'On ignore les constantes: O(2n) = O(n)',
@@ -363,11 +363,11 @@ def bubble_sort(arr):
                         }
                     },
                     {
-                        cmd: 'Complexite spatiale',
-                        desc: 'Memoire utilisee',
+                        cmd: 'Complexité spatiale',
+                        desc: 'Mémoire utilisée',
                         details: {
-                            explanation: 'Quantite de memoire supplementaire utilisee par l\'algorithme.',
-                            syntax: 'Espace = entree + espace auxiliaire',
+                            explanation: 'Quantité de mémoire supplémentaire utilisée par l\'algorithme.',
+                            syntax: 'Espace = entrée + espace auxiliaire',
                             options: [
                                 { flag: 'In-place', desc: 'O(1) espace auxiliaire' },
                                 { flag: 'Recursion', desc: 'Pile d\'appels = O(profondeur)' }
@@ -395,26 +395,26 @@ def binary_search_recursive(arr, target, left, right):
     elif arr[mid] < target:
         return binary_search_recursive(arr, target, mid + 1, right)
     else:
-        return binary_search_recursive(arr, target, left, mid - 1)`, desc: 'Complexite spatiale' }
+        return binary_search_recursive(arr, target, left, mid - 1)`, desc: 'Complexité spatiale' }
                             ],
                             tips: [
-                                'La recursion utilise de l\'espace sur la pile',
-                                'Convertir en iteratif reduit souvent l\'espace'
+                                'La récursion utilise de l\'espace sur la pile',
+                                'Convertir en itératif réduit souvent l\'espace'
                             ],
                             warnings: []
                         }
                     },
                     {
-                        cmd: 'Analyse de complexite',
+                        cmd: 'Analyse de complexité',
                         desc: 'Pire, moyen, meilleur cas',
                         details: {
-                            explanation: 'Differentes facons d\'analyser un algorithme.',
+                            explanation: 'Différentes façons d\'analyser un algorithme.',
                             syntax: 'Big O (pire), Theta (moyen), Omega (meilleur)',
                             options: [
-                                { flag: 'Pire cas (O)', desc: 'Borne superieure - garantie' },
-                                { flag: 'Meilleur cas (Omega)', desc: 'Borne inferieure' },
+                                { flag: 'Pire cas (O)', desc: 'Borne supérieure - garantie' },
+                                { flag: 'Meilleur cas (Omega)', desc: 'Borne inférieure' },
                                 { flag: 'Cas moyen (Theta)', desc: 'Comportement typique' },
-                                { flag: 'Amortized', desc: 'Cout moyen sur une sequence d\'operations' }
+                                { flag: 'Amortized', desc: 'Coût moyen sur une séquence d\'opérations' }
                             ],
                             examples: [
                                 { code: `# QuickSort
@@ -435,8 +435,8 @@ def binary_search_recursive(arr, target, left, right):
 # Pire cas single op: O(n)`, desc: 'Analyse de cas' }
                             ],
                             tips: [
-                                'En pratique, on utilise souvent O (pire cas) par securite',
-                                'Le cas moyen peut etre difficile a calculer'
+                                'En pratique, on utilise souvent O (pire cas) par sécurité',
+                                'Le cas moyen peut être difficile à calculer'
                             ],
                             warnings: []
                         }
@@ -453,15 +453,15 @@ def binary_search_recursive(arr, target, left, right):
                 color: 'border-l-4 border-purple-500',
                 commands: [
                     {
-                        cmd: 'Recherche lineaire',
-                        desc: 'Parcours sequentiel O(n)',
+                        cmd: 'Recherche linéaire',
+                        desc: 'Parcours séquentiel O(n)',
                         details: {
-                            explanation: 'Parcourt tous les elements jusqu\'a trouver la cible.',
+                            explanation: 'Parcourt tous les éléments jusqu\'à trouver la cible.',
                             syntax: 'for i in range(n): if arr[i] == target: return i',
                             options: [
                                 { flag: 'Temps', desc: 'O(n) pire/moyen, O(1) meilleur' },
                                 { flag: 'Espace', desc: 'O(1)' },
-                                { flag: 'Prerequis', desc: 'Aucun (fonctionne sur tout)' }
+                                { flag: 'Prérequis', desc: 'Aucun (fonctionne sur tout)' }
                             ],
                             examples: [
                                 { code: `def linear_search(arr, target):
@@ -476,25 +476,25 @@ idx = linear_search(arr, 7)  # 2
 
 # En Python
 arr.index(7)  # 2 (leve ValueError si absent)
-7 in arr      # True - O(n)`, desc: 'Recherche lineaire' }
+7 in arr      # True - O(n)`, desc: 'Recherche linéaire' }
                             ],
                             tips: [
                                 'Simple mais inefficace pour grands datasets',
-                                'Necessaire si donnees non triees'
+                                'Nécessaire si données non triées'
                             ],
                             warnings: []
                         }
                     },
                     {
                         cmd: 'Recherche binaire',
-                        desc: 'Diviser pour regner O(log n)',
+                        desc: 'Diviser pour régner O(log n)',
                         details: {
-                            explanation: 'Divise l\'espace de recherche par 2 a chaque etape.',
-                            syntax: 'Prerequis: tableau trie',
+                            explanation: 'Divise l\'espace de recherche par 2 à chaque étape.',
+                            syntax: 'Prérequis: tableau trié',
                             options: [
                                 { flag: 'Temps', desc: 'O(log n)' },
-                                { flag: 'Espace', desc: 'O(1) iteratif, O(log n) recursif' },
-                                { flag: 'Prerequis', desc: 'Donnees TRIEES' }
+                                { flag: 'Espace', desc: 'O(1) itératif, O(log n) récursif' },
+                                { flag: 'Prérequis', desc: 'Données TRIÉES' }
                             ],
                             examples: [
                                 { code: `def binary_search(arr, target):
@@ -520,10 +520,10 @@ bisect.bisect_right(arr, 5)  # 3
 bisect.insort(arr, 4)        # [1, 3, 4, 5, 7, 9]`, desc: 'Recherche binaire' }
                             ],
                             tips: [
-                                'left + (right-left)//2 evite l\'overflow',
-                                'bisect pour insertion dans liste triee'
+                                'left + (right-left)//2 évite l\'overflow',
+                                'bisect pour insertion dans liste triée'
                             ],
-                            warnings: ['Ne fonctionne que sur donnees TRIEES!']
+                            warnings: ['Ne fonctionne que sur données TRIÉES!']
                         }
                     },
                     {
@@ -535,7 +535,7 @@ bisect.insort(arr, 4)        # [1, 3, 4, 5, 7, 9]`, desc: 'Recherche binaire' }
                             options: [
                                 { flag: 'Temps', desc: 'O(V + E)' },
                                 { flag: 'Espace', desc: 'O(V)' },
-                                { flag: 'Usage', desc: 'Plus court chemin (non pondere)' }
+                                { flag: 'Usage', desc: 'Plus court chemin (non pondéré)' }
                             ],
                             examples: [
                                 { code: `from collections import deque
@@ -573,8 +573,8 @@ def shortest_path(graph, start, end):
     return None`, desc: 'BFS' }
                             ],
                             tips: [
-                                'BFS trouve le plus court chemin en nombre d\'aretes',
-                                'Ideal pour graphes non ponderes'
+                                'BFS trouve le plus court chemin en nombre d\'arêtes',
+                                'Idéal pour graphes non pondérés'
                             ],
                             warnings: []
                         }
@@ -588,7 +588,7 @@ def shortest_path(graph, start, end):
                             options: [
                                 { flag: 'Temps', desc: 'O(V + E)' },
                                 { flag: 'Espace', desc: 'O(V) pour la pile' },
-                                { flag: 'Usage', desc: 'Detection de cycles, tri topologique' }
+                                { flag: 'Usage', desc: 'Détection de cycles, tri topologique' }
                             ],
                             examples: [
                                 { code: `# DFS recursif
@@ -621,8 +621,8 @@ def dfs_iterative(graph, start):
     return result`, desc: 'DFS' }
                             ],
                             tips: [
-                                'Recursif est plus elegant mais limite par la pile',
-                                'Iteratif pour eviter stack overflow'
+                                'Récursif est plus élégant mais limité par la pile',
+                                'Itératif pour éviter stack overflow'
                             ],
                             warnings: []
                         }
@@ -631,11 +631,11 @@ def dfs_iterative(graph, start):
                         cmd: 'A* Search',
                         desc: 'Recherche heuristique',
                         details: {
-                            explanation: 'Combine cout reel et heuristique pour chemin optimal.',
+                            explanation: 'Combine coût réel et heuristique pour chemin optimal.',
                             syntax: '$$f(n) = g(n) + h(n)$$',
                             options: [
-                                { flag: 'g(n)', desc: 'Cout du chemin depuis le depart' },
-                                { flag: 'h(n)', desc: 'Heuristique estimant le cout restant' },
+                                { flag: 'g(n)', desc: 'Coût du chemin depuis le départ' },
+                                { flag: 'h(n)', desc: 'Heuristique estimant le coût restant' },
                                 { flag: 'Admissible', desc: 'h ne surestime jamais' }
                             ],
                             examples: [
@@ -672,7 +672,7 @@ def manhattan(a, b):
     return abs(a[0] - b[0]) + abs(a[1] - b[1])`, desc: 'A* Search' }
                             ],
                             tips: [
-                                'Heuristique admissible garantit l\'optimalite',
+                                'Heuristique admissible garantit l\'optimalité',
                                 'Manhattan pour grilles, Euclidienne pour plans'
                             ],
                             warnings: []
@@ -691,14 +691,14 @@ def manhattan(a, b):
                 commands: [
                     {
                         cmd: 'Tris quadratiques',
-                        desc: 'Bubble, Selection, Insertion O(n^2)',
+                        desc: 'Bubble, Sélection, Insertion O(n^2)',
                         details: {
-                            explanation: 'Tris simples mais inefficaces pour grandes donnees.',
+                            explanation: 'Tris simples mais inefficaces pour grandes données.',
                             syntax: 'Temps O(n^2), Espace O(1)',
                             options: [
-                                { flag: 'Bubble Sort', desc: 'Compare et echange elements adjacents' },
-                                { flag: 'Selection Sort', desc: 'Selectionne le min, le place au debut' },
-                                { flag: 'Insertion Sort', desc: 'Insere chaque element a sa place' }
+                                { flag: 'Bubble Sort', desc: 'Compare et échange éléments adjacents' },
+                                { flag: 'Selection Sort', desc: 'Sélectionne le min, le place au début' },
+                                { flag: 'Insertion Sort', desc: 'Insère chaque élément à sa place' }
                             ],
                             examples: [
                                 { code: `# Bubble Sort
@@ -730,20 +730,20 @@ def insertion_sort(arr):
         arr[j + 1] = key`, desc: 'Tris O(n^2)' }
                             ],
                             tips: [
-                                'Insertion sort est bon pour petites listes ou presque triees',
-                                'Selection sort fait moins d\'echanges que Bubble'
+                                'Insertion sort est bon pour petites listes ou presque triées',
+                                'Sélection sort fait moins d\'échanges que Bubble'
                             ],
                             warnings: ['Trop lents pour n > 1000']
                         }
                     },
                     {
                         cmd: 'Merge Sort',
-                        desc: 'Diviser pour regner O(n log n)',
+                        desc: 'Diviser pour régner O(n log n)',
                         details: {
-                            explanation: 'Divise, trie recursivement, fusionne.',
+                            explanation: 'Divise, trie récursivement, fusionne.',
                             syntax: 'Temps O(n log n), Espace O(n)',
                             options: [
-                                { flag: 'Stable', desc: 'Preserve l\'ordre des egaux' },
+                                { flag: 'Stable', desc: 'Préserve l\'ordre des égaux' },
                                 { flag: 'Espace', desc: 'O(n) pour la fusion' },
                                 { flag: 'Temps garanti', desc: 'O(n log n) dans tous les cas' }
                             ],
@@ -775,8 +775,8 @@ def merge(left, right):
     return result`, desc: 'Merge Sort' }
                             ],
                             tips: [
-                                'Stable et previsible (toujours O(n log n))',
-                                'Utilise O(n) espace supplementaire'
+                                'Stable et prévisible (toujours O(n log n))',
+                                'Utilise O(n) espace supplémentaire'
                             ],
                             warnings: []
                         }
@@ -785,11 +785,11 @@ def merge(left, right):
                         cmd: 'Quick Sort',
                         desc: 'Tri rapide O(n log n) moyen',
                         details: {
-                            explanation: 'Choisit un pivot, partitionne autour, recurse.',
+                            explanation: 'Choisit un pivot, partitionné autour, recurse.',
                             syntax: 'Temps O(n log n) moyen, O(n^2) pire | Espace O(log n)',
                             options: [
-                                { flag: 'In-place', desc: 'Ne necessite pas d\'espace supplementaire' },
-                                { flag: 'Non stable', desc: 'Ne preserve pas l\'ordre des egaux' },
+                                { flag: 'In-place', desc: 'Ne nécessite pas d\'espace supplémentaire' },
+                                { flag: 'Non stable', desc: 'Ne préserve pas l\'ordre des égaux' },
                                 { flag: 'Choix pivot', desc: 'Random ou median-of-three' }
                             ],
                             examples: [
@@ -822,7 +822,7 @@ def partition_random(arr, low, high):
     return partition(arr, low, high)`, desc: 'Quick Sort' }
                             ],
                             tips: [
-                                'Pivot aleatoire evite le pire cas',
+                                'Pivot aléatoire évite le pire cas',
                                 'En pratique souvent plus rapide que Merge Sort'
                             ],
                             warnings: ['Pire cas O(n^2) si pivot mal choisi']
@@ -832,11 +832,11 @@ def partition_random(arr, low, high):
                         cmd: 'Heap Sort',
                         desc: 'Tri par tas O(n log n)',
                         details: {
-                            explanation: 'Construit un heap puis extrait le max iterativement.',
+                            explanation: 'Construit un heap puis extrait le max itérativement.',
                             syntax: 'Temps O(n log n) garanti, Espace O(1)',
                             options: [
                                 { flag: 'In-place', desc: 'Espace O(1)' },
-                                { flag: 'Non stable', desc: 'Ne preserve pas l\'ordre' },
+                                { flag: 'Non stable', desc: 'Ne préserve pas l\'ordre' },
                                 { flag: 'Temps garanti', desc: 'O(n log n) toujours' }
                             ],
                             examples: [
@@ -880,9 +880,9 @@ def heapify(arr, n, i):
                             explanation: 'Combine Merge Sort et Insertion Sort.',
                             syntax: 'sorted() et list.sort()',
                             options: [
-                                { flag: 'Timsort', desc: 'Hybride adaptatif, tres efficace' },
-                                { flag: 'Stable', desc: 'Preserve l\'ordre des egaux' },
-                                { flag: 'key', desc: 'Fonction de tri personnalisee' }
+                                { flag: 'Timsort', desc: 'Hybride adaptatif, très efficace' },
+                                { flag: 'Stable', desc: 'Préserve l\'ordre des égaux' },
+                                { flag: 'key', desc: 'Fonction de tri personnalisée' }
                             ],
                             examples: [
                                 { code: `# sorted() - retourne nouvelle liste
@@ -909,7 +909,7 @@ data.sort(key=itemgetter(1, 0))`, desc: 'Tri Python' }
                             ],
                             tips: [
                                 'Utilisez toujours sorted() ou .sort() en Python',
-                                'Timsort est O(n) si deja partiellement trie'
+                                'Timsort est O(n) si déjà partiellement trié'
                             ],
                             warnings: []
                         }
@@ -921,7 +921,7 @@ data.sort(key=itemgetter(1, 0))`, desc: 'Tri Python' }
             // ===============================================================
             {
                 id: 'divide-conquer',
-                title: 'Diviser pour Regner',
+                title: 'Diviser pour Régner',
                 icon: 'fa-code-branch',
                 color: 'border-l-4 border-indigo-500',
                 commands: [
@@ -929,11 +929,11 @@ data.sort(key=itemgetter(1, 0))`, desc: 'Tri Python' }
                         cmd: 'Principe',
                         desc: 'Divide and Conquer',
                         details: {
-                            explanation: 'Divise le probleme, resout les sous-problemes, combine les solutions.',
+                            explanation: 'Divise le problème, résout les sous-problèmes, combine les solutions.',
                             syntax: '$$T(n) = aT(n/b) + f(n)$$ (Master theorem)',
                             options: [
-                                { flag: 'Diviser', desc: 'Decouper en sous-problemes' },
-                                { flag: 'Regner', desc: 'Resoudre recursivement' },
+                                { flag: 'Diviser', desc: 'Découper en sous-problèmes' },
+                                { flag: 'Régner', desc: 'Résoudre récursivement' },
                                 { flag: 'Combiner', desc: 'Fusionner les solutions' }
                             ],
                             examples: [
@@ -954,8 +954,8 @@ data.sort(key=itemgetter(1, 0))`, desc: 'Tri Python' }
 # Cas 2: T(n) = Theta(log n)`, desc: 'Master Theorem' }
                             ],
                             tips: [
-                                'Master Theorem pour calculer la complexite',
-                                'Sous-problemes independants = parallelisable'
+                                'Master Theorem pour calculer la complexité',
+                                'Sous-problèmes indépendants = parallelisable'
                             ],
                             warnings: []
                         }
@@ -964,10 +964,10 @@ data.sort(key=itemgetter(1, 0))`, desc: 'Tri Python' }
                         cmd: 'Recherche binaire',
                         desc: 'Division par 2',
                         details: {
-                            explanation: 'Elimine la moitie de l\'espace de recherche a chaque etape.',
+                            explanation: 'Élimine la moitié de l\'espace de recherche à chaque étape.',
                             syntax: 'T(n) = T(n/2) + O(1) = O(log n)',
                             options: [
-                                { flag: 'Prerequis', desc: 'Donnees triees' },
+                                { flag: 'Prérequis', desc: 'Données triées' },
                                 { flag: 'Variantes', desc: 'Lower bound, upper bound, rotated array' }
                             ],
                             examples: [
@@ -1013,7 +1013,7 @@ def search_rotated(arr, target):
     return -1`, desc: 'Variantes de binary search' }
                             ],
                             tips: [
-                                'Pensez binary search pour problemes de recherche',
+                                'Pensez binary search pour problèmes de recherche',
                                 'Fonctionne si condition monotone'
                             ],
                             warnings: []
@@ -1026,8 +1026,8 @@ def search_rotated(arr, target):
                             explanation: 'Calcule x^n en log(n) multiplications.',
                             syntax: '$$x^n = (x^{n/2})^2$$ si n pair',
                             options: [
-                                { flag: 'Recursif', desc: 'x^n = x^(n/2) * x^(n/2)' },
-                                { flag: 'Iteratif', desc: 'Utilise representation binaire de n' }
+                                { flag: 'Récursif', desc: 'x^n = x^(n/2) * x^(n/2)' },
+                                { flag: 'Itératif', desc: 'Utilise représentation binaire de n' }
                             ],
                             examples: [
                                 { code: `# Recursif
@@ -1091,11 +1091,11 @@ def mod_pow(base, exp, mod):
                         cmd: 'Principe',
                         desc: 'Memoization et Tabulation',
                         details: {
-                            explanation: 'Evite de recalculer les sous-problemes identiques.',
+                            explanation: 'Évite de recalculer les sous-problèmes identiques.',
                             syntax: 'Optimal substructure + Overlapping subproblems',
                             options: [
-                                { flag: 'Top-down (Memo)', desc: 'Recursion + cache des resultats' },
-                                { flag: 'Bottom-up (Tab)', desc: 'Iteratif, remplit un tableau' }
+                                { flag: 'Top-down (Memo)', desc: 'Récursion + cache des résultats' },
+                                { flag: 'Bottom-up (Tab)', desc: 'Itératif, remplit un tableau' }
                             ],
                             examples: [
                                 { code: `# Fibonacci - Exemple classique
@@ -1135,20 +1135,20 @@ def fib_opt(n):
                             ],
                             tips: [
                                 '@lru_cache pour memoization rapide',
-                                'Bottom-up souvent plus efficace en memoire'
+                                'Bottom-up souvent plus efficace en mémoire'
                             ],
                             warnings: []
                         }
                     },
                     {
-                        cmd: 'Knapsack (Sac a dos)',
+                        cmd: 'Knapsack (Sac à dos)',
                         desc: '0/1 Knapsack Problem',
                         details: {
                             explanation: 'Maximiser la valeur avec une contrainte de poids.',
                             syntax: '$$dp[i][w] = max(dp[i-1][w], dp[i-1][w-w_i] + v_i)$$',
                             options: [
                                 { flag: '0/1 Knapsack', desc: 'Prendre ou pas chaque objet' },
-                                { flag: 'Unbounded', desc: 'Quantite illimitee de chaque objet' }
+                                { flag: 'Unbounded', desc: 'Quantité illimitée de chaque objet' }
                             ],
                             examples: [
                                 { code: `def knapsack_01(weights, values, capacity):
@@ -1177,7 +1177,7 @@ def knapsack_optimized(weights, values, capacity):
     return dp[capacity]`, desc: 'Knapsack' }
                             ],
                             tips: [
-                                'Parcours inverse pour 0/1, normal pour unbounded',
+                                'Parcours inversé pour 0/1, normal pour unbounded',
                                 'Espace O(W) au lieu de O(nW)'
                             ],
                             warnings: []
@@ -1185,9 +1185,9 @@ def knapsack_optimized(weights, values, capacity):
                     },
                     {
                         cmd: 'Longest Common Subsequence',
-                        desc: 'LCS - Plus longue sous-sequence commune',
+                        desc: 'LCS - Plus longue sous-séquence commune',
                         details: {
-                            explanation: 'Trouver la plus longue sous-sequence commune a deux strings.',
+                            explanation: 'Trouver la plus longue sous-séquence commune à deux strings.',
                             syntax: '$$dp[i][j] = \\begin{cases} dp[i-1][j-1] + 1 & \\text{si } s1[i] = s2[j] \\\\ max(dp[i-1][j], dp[i][j-1]) & \\text{sinon} \\end{cases}$$',
                             options: [
                                 { flag: 'Temps', desc: 'O(mn)' },
@@ -1235,7 +1235,7 @@ def lcs_string(s1, s2):
     return ''.join(reversed(result))`, desc: 'LCS' }
                             ],
                             tips: [
-                                'Similaire a edit distance',
+                                'Similaire à edit distance',
                                 'Utile pour diff d\'algorithmes'
                             ],
                             warnings: []
@@ -1245,12 +1245,12 @@ def lcs_string(s1, s2):
                         cmd: 'Edit Distance',
                         desc: 'Levenshtein Distance',
                         details: {
-                            explanation: 'Nombre minimum d\'operations pour transformer s1 en s2.',
-                            syntax: 'Operations: insert, delete, replace',
+                            explanation: 'Nombre minimum d\'opérations pour transformer s1 en s2.',
+                            syntax: 'Opérations: insert, delete, replace',
                             options: [
-                                { flag: 'Insert', desc: 'Ajouter un caractere' },
-                                { flag: 'Delete', desc: 'Supprimer un caractere' },
-                                { flag: 'Replace', desc: 'Remplacer un caractere' }
+                                { flag: 'Insert', desc: 'Ajouter un caractère' },
+                                { flag: 'Delete', desc: 'Supprimer un caractère' },
+                                { flag: 'Replace', desc: 'Remplacer un caractère' }
                             ],
                             examples: [
                                 { code: `def edit_distance(s1, s2):
@@ -1284,7 +1284,7 @@ edit_distance("kitten", "sitting")  # 3
                             ],
                             tips: [
                                 'Utile pour spell checking, DNA sequencing',
-                                'Peut etre optimise en espace O(min(m,n))'
+                                'Peut être optimisé en espace O(min(m,n))'
                             ],
                             warnings: []
                         }
@@ -1304,11 +1304,11 @@ edit_distance("kitten", "sitting")  # 3
                         cmd: 'Dijkstra',
                         desc: 'Plus court chemin (poids positifs)',
                         details: {
-                            explanation: 'Trouve le plus court chemin depuis une source vers tous les noeuds.',
+                            explanation: 'Trouve le plus court chemin depuis une source vers tous les nœuds.',
                             syntax: 'O((V + E) log V) avec heap',
                             options: [
-                                { flag: 'Prerequis', desc: 'Poids non negatifs' },
-                                { flag: 'Output', desc: 'Distance minimale vers chaque noeud' }
+                                { flag: 'Prérequis', desc: 'Poids non négatifs' },
+                                { flag: 'Output', desc: 'Distance minimale vers chaque nœud' }
                             ],
                             examples: [
                                 { code: `import heapq
@@ -1365,21 +1365,21 @@ def dijkstra_path(graph, start, end):
     return path[::-1], distances[end]`, desc: 'Dijkstra' }
                             ],
                             tips: [
-                                'Ne fonctionne pas avec poids negatifs',
-                                'Utilisez Bellman-Ford pour poids negatifs'
+                                'Ne fonctionne pas avec poids négatifs',
+                                'Utilisez Bellman-Ford pour poids négatifs'
                             ],
-                            warnings: ['Poids negatifs -> resultat incorrect!']
+                            warnings: ['Poids négatifs -> résultat incorrect!']
                         }
                     },
                     {
                         cmd: 'Bellman-Ford',
-                        desc: 'Plus court chemin (poids negatifs)',
+                        desc: 'Plus court chemin (poids négatifs)',
                         details: {
-                            explanation: 'Fonctionne avec poids negatifs, detecte les cycles negatifs.',
+                            explanation: 'Fonctionne avec poids négatifs, détecte les cycles négatifs.',
                             syntax: 'O(VE)',
                             options: [
-                                { flag: 'Poids negatifs', desc: 'Supporte, contrairement a Dijkstra' },
-                                { flag: 'Cycles negatifs', desc: 'Peut les detecter' }
+                                { flag: 'Poids négatifs', desc: 'Supporte, contrairement à Dijkstra' },
+                                { flag: 'Cycles négatifs', desc: 'Peut les détecter' }
                             ],
                             examples: [
                                 { code: `def bellman_ford(graph, V, start):
@@ -1404,8 +1404,8 @@ def dijkstra_path(graph, start, end):
     return distances`, desc: 'Bellman-Ford' }
                             ],
                             tips: [
-                                'Plus lent que Dijkstra mais plus general',
-                                'Utile pour detecter arbitrage (finance)'
+                                'Plus lent que Dijkstra mais plus général',
+                                'Utile pour détecter arbitrage (finance)'
                             ],
                             warnings: []
                         }
@@ -1448,8 +1448,8 @@ result = floyd_warshall(graph)
 # result[i][j] = distance de i a j`, desc: 'Floyd-Warshall' }
                             ],
                             tips: [
-                                'Simple a implementer',
-                                'Meilleur que Dijkstra repete si graphe dense'
+                                'Simple à implémenter',
+                                'Meilleur que Dijkstra répète si graphe dense'
                             ],
                             warnings: []
                         }
@@ -1458,11 +1458,11 @@ result = floyd_warshall(graph)
                         cmd: 'Kruskal & Prim',
                         desc: 'Arbre couvrant minimum (MST)',
                         details: {
-                            explanation: 'Trouve l\'arbre connectant tous les noeuds avec poids minimum.',
+                            explanation: 'Trouve l\'arbre connectant tous les nœuds avec poids minimum.',
                             syntax: 'Kruskal O(E log E), Prim O((V+E) log V)',
                             options: [
-                                { flag: 'Kruskal', desc: 'Trie aretes, Union-Find' },
-                                { flag: 'Prim', desc: 'Similaire a Dijkstra avec heap' }
+                                { flag: 'Kruskal', desc: 'Trie arêtes, Union-Find' },
+                                { flag: 'Prim', desc: 'Similaire à Dijkstra avec heap' }
                             ],
                             examples: [
                                 { code: `# Kruskal avec Union-Find
@@ -1517,20 +1517,20 @@ def kruskal(n, edges):
             // ===============================================================
             {
                 id: 'recursion',
-                title: 'Recursivite & Backtracking',
+                title: 'Récursivité & Backtracking',
                 icon: 'fa-redo',
                 color: 'border-l-4 border-teal-500',
                 commands: [
                     {
-                        cmd: 'Recursivite',
-                        desc: 'Appel de fonction a elle-meme',
+                        cmd: 'Récursivité',
+                        desc: 'Appel de fonction à elle-même',
                         details: {
-                            explanation: 'Resout un probleme en le decomposant en sous-problemes similaires.',
-                            syntax: 'Cas de base + Cas recursif',
+                            explanation: 'Résout un problème en le décomposant en sous-problèmes similaires.',
+                            syntax: 'Cas de base + Cas récursif',
                             options: [
-                                { flag: 'Cas de base', desc: 'Condition d\'arret' },
-                                { flag: 'Cas recursif', desc: 'Appel avec sous-probleme' },
-                                { flag: 'Tail recursion', desc: 'Optimisable en iteratif' }
+                                { flag: 'Cas de base', desc: 'Condition d\'arrêt' },
+                                { flag: 'Cas récursif', desc: 'Appel avec sous-problème' },
+                                { flag: 'Tail recursion', desc: 'Optimisable en itératif' }
                             ],
                             examples: [
                                 { code: `# Factorielle
@@ -1560,11 +1560,11 @@ def is_even(n):
 def is_odd(n):
     if n == 0:
         return False
-    return is_even(n - 1)`, desc: 'Recursivite' }
+    return is_even(n - 1)`, desc: 'Récursivité' }
                             ],
                             tips: [
-                                'Toujours definir un cas de base',
-                                'Verifier que chaque appel progresse vers le cas de base'
+                                'Toujours définir un cas de base',
+                                'Vérifier que chaque appel progresse vers le cas de base'
                             ],
                             warnings: ['Attention au stack overflow pour n grand']
                         }
@@ -1577,8 +1577,8 @@ def is_odd(n):
                             syntax: 'Construire solution incrementalement, revenir si invalide',
                             options: [
                                 { flag: 'Choice', desc: 'Faire un choix' },
-                                { flag: 'Constraint', desc: 'Verifier validite' },
-                                { flag: 'Goal', desc: 'Solution trouvee?' }
+                                { flag: 'Constraint', desc: 'Vérifier validité' },
+                                { flag: 'Goal', desc: 'Solution trouvée?' }
                             ],
                             examples: [
                                 { code: `# N-Queens
@@ -1612,21 +1612,21 @@ def solve_n_queens(n):
                             ],
                             tips: [
                                 'Pattern: make choice, recurse, undo choice',
-                                'Le pruning early reduit l\'espace de recherche'
+                                'Le pruning early réduit l\'espace de recherche'
                             ],
                             warnings: []
                         }
                     },
                     {
                         cmd: 'Subsets et Permutations',
-                        desc: 'Generation de combinaisons',
+                        desc: 'Génération de combinaisons',
                         details: {
-                            explanation: 'Generer tous les sous-ensembles ou permutations.',
+                            explanation: 'Générer tous les sous-ensembles ou permutations.',
                             syntax: 'Subsets: 2^n | Permutations: n!',
                             options: [
                                 { flag: 'Subsets', desc: 'Tous les sous-ensembles' },
                                 { flag: 'Permutations', desc: 'Tous les arrangements' },
-                                { flag: 'Combinations', desc: 'k elements parmi n' }
+                                { flag: 'Combinations', desc: 'k éléments parmi n' }
                             ],
                             examples: [
                                 { code: `# Tous les sous-ensembles
@@ -1665,8 +1665,8 @@ list(permutations([1,2,3]))     # 6 permutations
 list(combinations([1,2,3], 2))  # 3 combinaisons de 2`, desc: 'Subsets et Permutations' }
                             ],
                             tips: [
-                                'itertools pour generation efficace',
-                                'Attention a l\'explosion combinatoire'
+                                'itertools pour génération efficace',
+                                'Attention à l\'explosion combinatoire'
                             ],
                             warnings: ['2^n ou n! explose rapidement!']
                         }

@@ -22,7 +22,7 @@
     --color-text-primary: #f8fafc;
     --color-text-secondary: #e2e8f0;
     --color-text-muted: #94a3b8;
-    --color-text-dimmed: #64748b;
+    --color-text-dimmed: #94a3b8;
     
     /* Bordures */
     --color-border: rgba(255, 255, 255, 0.08);
@@ -249,8 +249,8 @@ a:hover {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 2.25rem;
-    height: 2.25rem;
+    width: 44px;
+    height: 44px;
     border-radius: var(--radius-md);
     color: var(--color-text-dimmed);
     background: transparent;

@@ -417,18 +417,24 @@ function restoreFilterState() {
     });
 }
 
+/** Forme de recherche : sans accents ni majuscules, apostrophe droite. */
+function pourRecherche(texte) {
+    return texte.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/œ/gi, 'oe').replace(/’/g, "'").toLowerCase();
+}
+
 /**
  * Rendu de la grille de fiches (Dark Theme)
  */
 function render() {
     const grid = document.getElementById('categoriesGrid');
-    const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+    const searchTerm = pourRecherche(document.getElementById('searchInput').value);
     grid.innerHTML = '';
 
     // Filtrage des données
     const filtered = appData.filter(item => {
-        const matchesSearch = item.title.toLowerCase().includes(searchTerm) ||
-            item.desc.toLowerCase().includes(searchTerm);
+        const matchesSearch = pourRecherche(item.title).includes(searchTerm) ||
+            pourRecherche(item.desc).includes(searchTerm);
         const matchesType = currentFilter === 'all' || item.type === currentFilter;
 
         return matchesSearch && matchesType;
@@ -447,11 +453,11 @@ function render() {
                 </div>
                 <div>
                     <h3 class="font-bold text-slate-100 group-hover:text-sky-400 transition-colors">${item.title}</h3>
-                    <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider bg-white/5 border border-white/10 px-2 py-0.5 rounded-full">${item.type}</span>
+                    <span class="text-xs font-semibold text-slate-300 uppercase tracking-wider bg-white/5 border border-white/10 px-2 py-0.5 rounded-full">${item.type}</span>
                 </div>
             </div>
 
-            <p class="text-slate-400 text-sm mb-6 leading-relaxed line-clamp-2 relative z-10">${item.desc}</p>
+            <p class="desc-fiche mb-6 leading-relaxed relative z-10">${item.desc}</p>
 
             <div class="mt-auto flex items-center text-sm font-semibold text-sky-400 transition-all relative z-10 group-hover:translate-x-1">
                 <span>Voir la fiche</span>

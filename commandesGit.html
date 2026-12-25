@@ -6,19 +6,51 @@
     <title>Aide-mémoire Git Interactif</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
     <style>
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
         .command-card:hover { transform: translateY(-2px); transition: all 0.2s ease; }
-        .command-row { cursor: pointer; }
         .modal-overlay { backdrop-filter: blur(4px); }
         .modal-content { animation: modalSlideIn 0.2s ease-out; }
         @keyframes modalSlideIn {
             from { opacity: 0; transform: scale(0.95) translateY(-10px); }
             to { opacity: 1; transform: scale(1) translateY(0); }
         }
+
+        /* Thème clair de cette page, par-dessus les styles communs */
+        body.clair .glass-card { background: #fff; border-color: #e2e8f0; box-shadow: 0 4px 6px rgba(15, 23, 42, 0.08); }
+        body.clair .glass-card.border-l-4 { border-left-width: 4px; }
+        body.clair .glass-card.border-blue-500 { border-left-color: #3b82f6; }
+        body.clair .glass-card.border-green-500 { border-left-color: #22c55e; }
+        body.clair .glass-card.border-purple-500 { border-left-color: #a855f7; }
+        body.clair .glass-card.border-orange-500 { border-left-color: #f97316; }
+        body.clair .glass-card.border-red-500 { border-left-color: #ef4444; }
+        body.clair .glass-card.border-yellow-500 { border-left-color: #eab308; }
+        body.clair .command-row:hover { background: #f8fafc; }
+        body.clair #categoriesGrid h2,
+        body.clair #modalContent h3,
+        body.clair #modalContent h4 { color: #334155; }
+        body.clair .bg-slate-800,
+        body.clair .bg-slate-800\/50 { background: #f1f5f9; border-color: #e2e8f0; }
+        body.clair .titre-entree:not(#modalCommande),
+        body.clair .syntax-content { color: #334155; border-color: #e2e8f0; }
+        body.clair #modalContent .texte-fiche.text-slate-300:not(.bg-slate-950 *),
+        body.clair #modalContent .table-options td,
+        body.clair .desc-entree { color: #334155; }
+        body.clair #categoriesGrid i.text-sky-400,
+        body.clair #modalContent i.text-sky-400,
+        body.clair .option-nom.text-sky-400 { color: #c2410c; }
+        body.clair #modalContent .text-red-400,
+        body.clair #modalContent .text-red-300 { color: #b91c1c; }
+        body.clair #modalContent .text-blue-400,
+        body.clair #modalContent .text-blue-300 { color: #1d4ed8; }
+        body.clair .btn-44 { color: #475569; }
+        body.clair .modal-content-dark { background: #fff; border-color: #e2e8f0; }
+        body.clair .btn-primary-dark { background: #c2410c; box-shadow: none; }
+        body.clair .btn-link-dark { color: #c2410c; }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800">
+<body class="clair bg-slate-50 text-slate-800">
 
     <!-- Header -->
     <header class="bg-slate-900 text-white py-8 px-4 shadow-lg">
@@ -47,7 +79,7 @@
 
     <!-- Modal Détails -->
     <div id="detailModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4 modal-overlay" onclick="closeModal(event)">
-        <div class="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl modal-content" onclick="event.stopPropagation()">
+        <div class="modal-content-dark rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl modal-content" onclick="event.stopPropagation()">
             <div id="modalContent">
                 <!-- Contenu injecté dynamiquement -->
             </div>
@@ -618,318 +650,12 @@
             }
         ];
 
-        function escapeHtml(text) {
-            return text
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;")
-                .replace(/'/g, "&#039;");
-        }
-
-        function showDetails(categoryId, cmdIndex) {
-            const category = gitData.find(c => c.id === categoryId);
-            const command = category.commands[cmdIndex];
-            const modal = document.getElementById('detailModal');
-            const content = document.getElementById('modalContent');
-
-            // Génération du contenu de la modale
-            let optionsHtml = '';
-            if (command.details.options && command.details.options.length > 0) {
-                optionsHtml = `
-                    <div class="mb-6">
-                        <h4 class="font-semibold text-slate-700 mb-2 flex items-center">
-                            <i class="fas fa-sliders-h mr-2 text-slate-400"></i>Options / Flags
-                        </h4>
-                        <div class="bg-slate-50 rounded-lg overflow-hidden">
-                            <table class="w-full text-sm">
-                                <tbody>
-                                    ${command.details.options.map(opt => `
-                                        <tr class="border-b border-slate-200 last:border-0">
-                                            <td class="p-2 font-mono text-orange-600 whitespace-nowrap font-semibold">${escapeHtml(opt.flag)}</td>
-                                            <td class="p-2 text-slate-600">${opt.desc}</td>
-                                        </tr>
-                                    `).join('')}
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                `;
-            }
-
-            let examplesHtml = '';
-            if (command.details.examples && command.details.examples.length > 0) {
-                examplesHtml = `
-                    <div class="mb-6">
-                        <h4 class="font-semibold text-slate-700 mb-2 flex items-center">
-                            <i class="fas fa-code mr-2 text-slate-400"></i>Exemples pratiques
-                        </h4>
-                        <div class="space-y-2">
-                            ${command.details.examples.map(ex => `
-                                <div class="bg-slate-800 rounded-lg p-3">
-                                    <code class="text-green-400 text-sm block mb-1">${escapeHtml(ex.code)}</code>
-                                    <span class="text-slate-400 text-xs">${ex.desc}</span>
-                                </div>
-                            `).join('')}
-                        </div>
-                    </div>
-                `;
-            }
-
-            let tipsHtml = '';
-            if (command.details.tips && command.details.tips.length > 0) {
-                tipsHtml = `
-                    <div class="mb-4">
-                        <h4 class="font-semibold text-slate-700 mb-2 flex items-center">
-                            <i class="fas fa-lightbulb mr-2 text-yellow-500"></i>Conseils
-                        </h4>
-                        <ul class="space-y-1">
-                            ${command.details.tips.map(tip => `
-                                <li class="flex items-start text-sm text-slate-600">
-                                    <span class="text-yellow-500 mr-2">💡</span>
-                                    ${tip}
-                                </li>
-                            `).join('')}
-                        </ul>
-                    </div>
-                `;
-            }
-
-            let warningsHtml = '';
-            if (command.details.warnings && command.details.warnings.length > 0) {
-                warningsHtml = `
-                    <div class="mb-4 bg-red-50 border border-red-200 rounded-lg p-3">
-                        <h4 class="font-semibold text-red-700 mb-2 flex items-center">
-                            <i class="fas fa-exclamation-triangle mr-2"></i>Attention
-                        </h4>
-                        <ul class="space-y-1">
-                            ${command.details.warnings.map(warn => `
-                                <li class="flex items-start text-sm text-red-600">
-                                    <span class="mr-2">⚠️</span>
-                                    ${warn}
-                                </li>
-                            `).join('')}
-                        </ul>
-                    </div>
-                `;
-            }
-
-            let notesHtml = '';
-            if (command.details.notes && command.details.notes.length > 0) {
-                notesHtml = `
-                    <div class="mb-4 bg-blue-50 border border-blue-200 rounded-lg p-3">
-                        <h4 class="font-semibold text-blue-700 mb-2 flex items-center">
-                            <i class="fas fa-info-circle mr-2"></i>Note importante
-                        </h4>
-                        <ul class="space-y-1">
-                            ${command.details.notes.map(note => `
-                                <li class="flex items-start text-sm text-blue-700">
-                                    <span class="mr-2">📝</span>
-                                    ${note}
-                                </li>
-                            `).join('')}
-                        </ul>
-                    </div>
-                `;
-            }
-
-            content.innerHTML = `
-                <div class="sticky top-0 bg-slate-100 border-b border-slate-200 p-4 flex items-center justify-between">
-                    <h3 class="font-bold text-lg text-slate-800 flex items-center">
-                        <i class="fas ${category.icon} mr-2 text-slate-500"></i>
-                        Détails de la commande
-                    </h3>
-                    <button type="button" onclick="closeModal()" class="text-slate-400 hover:text-slate-600 p-2 hover:bg-slate-200 rounded-full transition">
-                        <i class="fas fa-times text-xl"></i>
-                    </button>
-                </div>
-
-                <div class="p-6">
-                    <!-- Commande principale -->
-                    <div class="bg-slate-900 rounded-lg p-4 mb-6">
-                        <code class="text-orange-400 text-lg font-mono">${escapeHtml(command.cmd)}</code>
-                        <p class="text-slate-400 text-sm mt-2">${command.desc}</p>
-                    </div>
-
-                    <!-- Explication -->
-                    <div class="mb-6">
-                        <h4 class="font-semibold text-slate-700 mb-2 flex items-center">
-                            <i class="fas fa-book-open mr-2 text-slate-400"></i>Explication
-                        </h4>
-                        <p class="text-slate-600 leading-relaxed">${command.details.explanation}</p>
-                    </div>
-
-                    <!-- Syntaxe -->
-                    <div class="mb-6">
-                        <h4 class="font-semibold text-slate-700 mb-2 flex items-center">
-                            <i class="fas fa-terminal mr-2 text-slate-400"></i>Syntaxe
-                        </h4>
-                        <div class="bg-slate-100 rounded-lg p-3">
-                            <code class="text-slate-700 font-mono text-sm">${escapeHtml(command.details.syntax)}</code>
-                        </div>
-                    </div>
-
-                    ${optionsHtml}
-                    ${examplesHtml}
-                    ${notesHtml}
-                    ${tipsHtml}
-                    ${warningsHtml}
-
-                    <!-- Bouton copier -->
-                    <div class="mt-6 pt-4 border-t border-slate-200">
-                        <button type="button" onclick="copyModalCommand(this, '${escapeHtml(command.cmd).replace(/'/g, "\\'")}')"
-                                class="w-full bg-orange-500 hover:bg-orange-600 text-white py-3 px-4 rounded-lg font-medium transition flex items-center justify-center">
-                            <i class="far fa-copy mr-2"></i>Copier la commande
-                        </button>
-                    </div>
-                </div>
-            `;
-
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeModal(event) {
-            if (event && event.target !== event.currentTarget) return;
-            const modal = document.getElementById('detailModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            document.body.style.overflow = '';
-        }
-
-        // Fermer avec Escape
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeModal();
-        });
-
-        function renderCategories(filter = '') {
-            const grid = document.getElementById('categoriesGrid');
-            grid.innerHTML = '';
-
-            gitData.forEach(category => {
-                // Filter commands based on search
-                const filteredCommands = category.commands.map((c, idx) => ({...c, originalIndex: idx})).filter(c =>
-                    c.cmd.toLowerCase().includes(filter.toLowerCase()) ||
-                    c.desc.toLowerCase().includes(filter.toLowerCase())
-                );
-
-                if (filteredCommands.length > 0) {
-                    const card = document.createElement('div');
-                    card.className = `bg-white rounded-xl shadow-md overflow-hidden ${category.color} command-card`;
-
-                    let commandsHtml = filteredCommands.map(c => {
-                        const safeCmd = escapeHtml(c.cmd);
-                        return `
-                        <div class="command-row group flex items-center justify-between p-2 hover:bg-slate-50 rounded border-b border-slate-100 last:border-0"
-                             onclick="showDetails('${category.id}', ${c.originalIndex})">
-                            <div class="flex-1 min-w-0 mr-4">
-                                <code class="block text-sm font-mono text-slate-700 bg-slate-100 p-1 rounded px-2 break-all group-hover:text-orange-600 transition-colors">${safeCmd}</code>
-                                <span class="text-xs text-slate-500 mt-1 block truncate">${c.desc}</span>
-                            </div>
-                            <div class="flex items-center gap-1">
-                                <span class="text-slate-300 group-hover:text-orange-400 transition">
-                                    <i class="fas fa-chevron-right text-xs"></i>
-                                </span>
-                                <button type="button" onclick="event.stopPropagation(); copyToClipboard(this.getAttribute('data-cmd'), this)" data-cmd="${safeCmd}" class="text-slate-300 hover:text-slate-600 transition p-2" title="Copier">
-                                    <i class="far fa-copy"></i>
-                                </button>
-                            </div>
-                        </div>
-                    `}).join('');
-
-                    card.innerHTML = `
-                        <div class="p-4 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
-                            <h2 class="font-semibold text-slate-700 flex items-center">
-                                <i class="fas ${category.icon} w-6 text-center mr-2 text-slate-400"></i>
-                                ${category.title}
-                            </h2>
-                        </div>
-                        <div class="p-3">
-                            ${commandsHtml}
-                        </div>
-                    `;
-                    grid.appendChild(card);
-                }
-            });
-        }
-
-        function copyToClipboard(text, buttonElement) {
-            // Décoder les entités HTML pour copier le texte original
-            const textarea = document.createElement('textarea');
-            textarea.innerHTML = text;
-            const decodedText = textarea.value;
-
-            // Utiliser l'API moderne du presse-papier
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(decodedText).then(() => {
-                    showCopyFeedback(buttonElement);
-                }).catch(() => {
-                    // Fallback si l'API échoue
-                    fallbackCopy(decodedText, buttonElement);
-                });
-            } else {
-                fallbackCopy(decodedText, buttonElement);
-            }
-        }
-
-        function fallbackCopy(text, buttonElement) {
-            const tempInput = document.createElement("input");
-            tempInput.style.position = 'absolute';
-            tempInput.style.left = '-9999px';
-            tempInput.value = text;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand("copy");
-            document.body.removeChild(tempInput);
-            showCopyFeedback(buttonElement);
-        }
-
-        function showCopyFeedback(buttonElement) {
-            if (!buttonElement) return;
-            const originalIcon = buttonElement.innerHTML;
-            buttonElement.innerHTML = '<i class="fas fa-check text-green-500"></i>';
-            setTimeout(() => {
-                buttonElement.innerHTML = '<i class="far fa-copy"></i>';
-            }, 1000);
-        }
-
-        function copyModalCommand(buttonElement, text) {
-            // Décoder les entités HTML
-            const textarea = document.createElement('textarea');
-            textarea.innerHTML = text;
-            const decodedText = textarea.value;
-
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(decodedText).then(() => {
-                    buttonElement.innerHTML = '<i class="fas fa-check mr-2"></i>Copié !';
-                    setTimeout(() => {
-                        buttonElement.innerHTML = '<i class="far fa-copy mr-2"></i>Copier la commande';
-                    }, 1500);
-                }).catch(() => {
-                    fallbackCopy(decodedText, null);
-                    buttonElement.innerHTML = '<i class="fas fa-check mr-2"></i>Copié !';
-                    setTimeout(() => {
-                        buttonElement.innerHTML = '<i class="far fa-copy mr-2"></i>Copier la commande';
-                    }, 1500);
-                });
-            } else {
-                fallbackCopy(decodedText, null);
-                buttonElement.innerHTML = '<i class="fas fa-check mr-2"></i>Copié !';
-                setTimeout(() => {
-                    buttonElement.innerHTML = '<i class="far fa-copy mr-2"></i>Copier la commande';
-                }, 1500);
-            }
-        }
-
-        // Initial render
-        renderCategories();
-
-        // Search listener
-        document.getElementById('searchInput').addEventListener('input', (e) => {
-            renderCategories(e.target.value);
-        });
-
+        // La logique commune (js/cheatsheet.js) lit ces deux noms
+        const cheatsheetData = gitData;
+        const titreOptions = 'Options / Flags';
     </script>
+
+    <!-- Logique commune -->
+    <script src="js/cheatsheet.js"></script>
 </body>
 </html>
