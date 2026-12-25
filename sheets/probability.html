@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Aide-memoire Probabilites : distributions, Bayes, theoremes fondamentaux et inference.">
-    <title>Probabilites - IT Cheatsheets</title>
+    <meta name="description" content="Aide-mémoire Probabilités : distributions, Bayes, théorèmes fondamentaux et inférence.">
+    <title>Probabilités - IT Cheatsheets</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/styles.css">
@@ -55,8 +55,8 @@
                 <div class="inline-flex items-center justify-center w-16 h-16 rounded-xl bg-rose-500/20 mb-4 icon-glow">
                     <i class="fas fa-dice text-3xl text-rose-400"></i>
                 </div>
-                <h1 class="text-3xl font-bold mb-2 gradient-text">Probabilites</h1>
-                <p class="text-slate-400">Distributions, Bayes, theoremes fondamentaux et inference</p>
+                <h1 class="text-3xl font-bold mb-2 gradient-text">Probabilités</h1>
+                <p class="text-slate-400">Distributions, Bayes, théorèmes fondamentaux et inférence</p>
             </div>
         </div>
     </header>
@@ -64,7 +64,7 @@
     <!-- Main Content -->
     <main class="max-w-4xl mx-auto p-4 relative z-10">
         <div class="mb-8 relative">
-            <input type="text" id="searchInput" placeholder="Rechercher (ex: bayes, normale, esperance)..."
+            <input type="text" id="searchInput" placeholder="Rechercher (ex: bayes, normale, espérance)..."
                    class="search-dark w-full p-4 pl-12 rounded-lg outline-none transition">
             <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-500"></i>
         </div>
@@ -98,12 +98,12 @@
                 commands: [
                     {
                         cmd: 'Axiomes de Kolmogorov',
-                        desc: 'Definition formelle des probabilites',
+                        desc: 'Définition formelle des probabilités',
                         details: {
-                            explanation: 'Les trois axiomes fondamentaux qui definissent une mesure de probabilite.',
+                            explanation: 'Les trois axiomes fondamentaux qui définissent une mesure de probabilité.',
                             syntax: '$$P: \\mathcal{F} \\to [0, 1]$$',
                             options: [
-                                { flag: 'Axiome 1', desc: '$$P(A) \\geq 0$$ pour tout evenement A' },
+                                { flag: 'Axiome 1', desc: '$$P(A) \\geq 0$$ pour tout événement A' },
                                 { flag: 'Axiome 2', desc: '$$P(\\Omega) = 1$$ (certitude)' },
                                 { flag: 'Axiome 3', desc: '$$P(A \\cup B) = P(A) + P(B)$$ si A et B disjoints' }
                             ],
@@ -115,25 +115,25 @@
 
 # Exemple: lancer de de
 omega = {1, 2, 3, 4, 5, 6}
-P_pair = 3/6  # P({2,4,6}) = 0.5`, desc: 'Proprietes de base' }
+P_pair = 3/6  # P({2,4,6}) = 0.5`, desc: 'Propriétés de base' }
                             ],
                             tips: [
-                                'Omega est l\'espace des possibles (univers)',
-                                'L\'axiome 3 s\'etend a une union denombrable'
+                                'Oméga est l\'espace des possibles (univers)',
+                                'L\'axiome 3 s\'étend à une union dénombrable'
                             ],
                             warnings: []
                         }
                     },
                     {
-                        cmd: 'Operations ensemblistes',
-                        desc: 'Union, intersection, complementaire',
+                        cmd: 'Opérations ensemblistes',
+                        desc: 'Union, intersection, complémentaire',
                         details: {
-                            explanation: 'Operations de base sur les evenements.',
+                            explanation: 'Opérations de base sur les événements.',
                             syntax: '$$P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$$',
                             options: [
                                 { flag: 'Union', desc: '$$A \\cup B$$ - A ou B (au moins un)' },
                                 { flag: 'Intersection', desc: '$$A \\cap B$$ - A et B (les deux)' },
-                                { flag: 'Complementaire', desc: '$$\\bar{A}$$ ou $$A^c$$ - non A' },
+                                { flag: 'Complémentaire', desc: '$$\\bar{A}$$ ou $$A^c$$ - non A' },
                                 { flag: 'Difference', desc: '$$A \\setminus B = A \\cap \\bar{B}$$' }
                             ],
                             examples: [
@@ -149,22 +149,22 @@ P_A_et_B = 1/52  # roi de coeur
 P_A_ou_B = P_A + P_B - P_A_et_B  # 16/52`, desc: 'Inclusion-exclusion' }
                             ],
                             tips: [
-                                'Toujours soustraire l\'intersection pour eviter le double comptage',
-                                'Pour 3 evenements: P(A+B+C) = P(A)+P(B)+P(C)-P(AB)-P(AC)-P(BC)+P(ABC)'
+                                'Toujours soustraire l\'intersection pour éviter le double comptage',
+                                'Pour 3 événements: P(A+B+C) = P(A)+P(B)+P(C)-P(AB)-P(AC)-P(BC)+P(ABC)'
                             ],
                             warnings: []
                         }
                     },
                     {
-                        cmd: 'Independance',
-                        desc: 'Evenements independants',
+                        cmd: 'Indépendance',
+                        desc: 'Événements indépendants',
                         details: {
-                            explanation: 'Deux evenements sont independants si l\'occurrence de l\'un n\'affecte pas l\'autre.',
+                            explanation: 'Deux événements sont indépendants si l\'occurrence de l\'un n\'affecte pas l\'autre.',
                             syntax: '$$P(A \\cap B) = P(A) \\cdot P(B)$$',
                             options: [
-                                { flag: 'Definition', desc: '$$P(A \\cap B) = P(A) \\cdot P(B)$$' },
+                                { flag: 'Définition', desc: '$$P(A \\cap B) = P(A) \\cdot P(B)$$' },
                                 { flag: 'Consequence', desc: '$$P(A|B) = P(A)$$' },
-                                { flag: 'Attention', desc: 'Independance != Disjoints' }
+                                { flag: 'Attention', desc: 'Indépendance != Disjoints' }
                             ],
                             examples: [
                                 { code: `# Deux lancers de pieces
@@ -177,13 +177,13 @@ P_deux_faces = P_face_1 * P_face_2  # 0.25
 # Attention: disjoints implique NON independants
 # Si A et B disjoints: P(A et B) = 0
 # Mais P(A)*P(B) > 0 (si P(A), P(B) > 0)
-# Donc P(A et B) != P(A)*P(B)`, desc: 'Independance vs disjoints' }
+# Donc P(A et B) != P(A)*P(B)`, desc: 'Indépendance vs disjoints' }
                             ],
                             tips: [
                                 'Disjoints = ne peuvent pas arriver ensemble',
-                                'Independants = l\'un n\'influence pas l\'autre'
+                                'Indépendants = l\'un n\'influence pas l\'autre'
                             ],
-                            warnings: ['Independance et disjonction sont des concepts differents!']
+                            warnings: ['Indépendance et disjonction sont des concepts différents!']
                         }
                     }
                 ]
@@ -193,19 +193,19 @@ P_deux_faces = P_face_1 * P_face_2  # 0.25
             // ===============================================================
             {
                 id: 'conditional',
-                title: 'Probabilites Conditionnelles',
+                title: 'Probabilités Conditionnelles',
                 icon: 'fa-code-branch',
                 color: 'border-l-4 border-green-500',
                 commands: [
                     {
-                        cmd: 'Probabilite conditionnelle',
+                        cmd: 'Probabilité conditionnelle',
                         desc: 'P(A|B) - A sachant B',
                         details: {
-                            explanation: 'Probabilite d\'un evenement sachant qu\'un autre s\'est produit.',
+                            explanation: 'Probabilité d\'un événement sachant qu\'un autre s\'est produit.',
                             syntax: '$$P(A|B) = \\frac{P(A \\cap B)}{P(B)}$$',
                             options: [
-                                { flag: 'Definition', desc: '$$P(A|B) = \\frac{P(A \\cap B)}{P(B)}$$ si $$P(B) > 0$$' },
-                                { flag: 'Regle du produit', desc: '$$P(A \\cap B) = P(A|B) \\cdot P(B)$$' },
+                                { flag: 'Définition', desc: '$$P(A|B) = \\frac{P(A \\cap B)}{P(B)}$$ si $$P(B) > 0$$' },
+                                { flag: 'Règle du produit', desc: '$$P(A \\cap B) = P(A|B) \\cdot P(B)$$' },
                                 { flag: 'Chaine', desc: '$$P(A \\cap B \\cap C) = P(A) \\cdot P(B|A) \\cdot P(C|A,B)$$' }
                             ],
                             examples: [
@@ -220,20 +220,20 @@ P_test_pos_si_sain = 0.05
 
 # P(malade ET test+)
 P_malade_et_test_pos = P_malade * P_test_pos_si_malade
-# = 0.01 * 0.99 = 0.0099`, desc: 'Probabilite conditionnelle' }
+# = 0.01 * 0.99 = 0.0099`, desc: 'Probabilité conditionnelle' }
                             ],
                             tips: [
-                                'P(A|B) != P(B|A) en general',
-                                'La regle du produit s\'enchaine pour plusieurs evenements'
+                                'P(A|B) != P(B|A) en général',
+                                'La règle du produit s\'enchaîne pour plusieurs événements'
                             ],
                             warnings: []
                         }
                     },
                     {
-                        cmd: 'Formule des probabilites totales',
+                        cmd: 'Formule des probabilités totales',
                         desc: 'Partition de l\'espace',
                         details: {
-                            explanation: 'Decompose une probabilite selon une partition de l\'espace.',
+                            explanation: 'Décompose une probabilité selon une partition de l\'espace.',
                             syntax: '$$P(A) = \\sum_i P(A|B_i) \\cdot P(B_i)$$',
                             options: [
                                 { flag: 'Partition', desc: '$$B_1, B_2, ...,$$ disjoints et couvrent $$\\Omega$$' },
@@ -249,11 +249,11 @@ P_malade_et_test_pos = P_malade * P_test_pos_si_malade
 P_defaut = (0.50 * 0.03 +
             0.30 * 0.04 +
             0.20 * 0.05)
-# = 0.015 + 0.012 + 0.010 = 0.037 = 3.7%`, desc: 'Probabilites totales' }
+# = 0.015 + 0.012 + 0.010 = 0.037 = 3.7%`, desc: 'Probabilités totales' }
                             ],
                             tips: [
-                                'Utile pour calculer P(A) quand on connait P(A|conditions)',
-                                'La partition doit etre exhaustive et mutuellement exclusive'
+                                'Utile pour calculer P(A) quand on connaît P(A|conditions)',
+                                'La partition doit être exhaustive et mutuellement exclusive'
                             ],
                             warnings: []
                         }
@@ -265,7 +265,7 @@ P_defaut = (0.50 * 0.03 +
             // ===============================================================
             {
                 id: 'bayes',
-                title: 'Theoreme de Bayes',
+                title: 'Théorème de Bayes',
                 icon: 'fa-exchange-alt',
                 color: 'border-l-4 border-purple-500',
                 commands: [
@@ -273,13 +273,13 @@ P_defaut = (0.50 * 0.03 +
                         cmd: 'Formule de Bayes',
                         desc: 'Inverser les conditionnelles',
                         details: {
-                            explanation: 'Permet de calculer P(cause|effet) a partir de P(effet|cause).',
+                            explanation: 'Permet de calculer P(cause|effet) à partir de P(effet|cause).',
                             syntax: '$$P(A|B) = \\frac{P(B|A) \\cdot P(A)}{P(B)}$$',
                             options: [
                                 { flag: 'Prior', desc: '$$P(A)$$ - croyance initiale' },
                                 { flag: 'Likelihood', desc: '$$P(B|A)$$ - vraisemblance' },
                                 { flag: 'Evidence', desc: '$$P(B)$$ - normalisation' },
-                                { flag: 'Posterior', desc: '$$P(A|B)$$ - croyance mise a jour' }
+                                { flag: 'Posterior', desc: '$$P(A|B)$$ - croyance mise à jour' }
                             ],
                             examples: [
                                 { code: `# Test medical (suite de l'exemple)
@@ -296,24 +296,24 @@ P_test_pos = (P_malade * P_test_pos_si_malade +
 P_malade_si_test_pos = (P_test_pos_si_malade * P_malade) / P_test_pos
 # = 0.0099 / 0.0594 = 0.167 = 16.7%
 
-# Meme avec un test a 99%, seulement 16.7% de chance d'etre malade!`, desc: 'Bayes applique au diagnostic' }
+# Meme avec un test a 99%, seulement 16.7% de chance d'etre malade!`, desc: 'Bayes appliqué au diagnostic' }
                             ],
                             tips: [
                                 'Le paradoxe du test: un bon test peut donner beaucoup de faux positifs si la maladie est rare',
-                                'Posterior est proportionnel a Prior x Likelihood'
+                                'Posterior est proportionnel à Prior x Likelihood'
                             ],
                             warnings: []
                         }
                     },
                     {
-                        cmd: 'Inference bayesienne',
-                        desc: 'Mise a jour des croyances',
+                        cmd: 'Inférence bayésienne',
+                        desc: 'Mise à jour des croyances',
                         details: {
-                            explanation: 'Processus iteratif de mise a jour des probabilites avec de nouvelles donnees.',
+                            explanation: 'Processus itératif de mise à jour des probabilités avec de nouvelles données.',
                             syntax: '$$P(\\theta|D) \\propto P(D|\\theta) \\cdot P(\\theta)$$',
                             options: [
-                                { flag: 'Mise a jour sequentielle', desc: 'Le posterior devient le prior pour la prochaine observation' },
-                                { flag: 'Prior conjugue', desc: 'Prior et posterior de meme famille' }
+                                { flag: 'Mise à jour séquentielle', desc: 'Le posterior devient le prior pour la prochaine observation' },
+                                { flag: 'Prior conjugué', desc: 'Prior et posterior de même famille' }
                             ],
                             examples: [
                                 { code: `# Estimation de la probabilite d'une piece
@@ -336,11 +336,11 @@ beta_post = beta_prior + (lancers - faces)
 # Posterior: Beta(8, 4)
 posterior = stats.beta(alpha_post, beta_post)
 print(f"E[p] = {posterior.mean():.3f}")  # 0.667
-print(f"IC 95% = {posterior.interval(0.95)}")`, desc: 'Inference bayesienne Beta-Binomial' }
+print(f"IC 95% = {posterior.interval(0.95)}")`, desc: 'Inférence bayésienne Beta-Binomial' }
                             ],
                             tips: [
-                                'Beta est le prior conjugue pour la binomiale',
-                                'Normale est le prior conjugue pour la normale (variance connue)'
+                                'Beta est le prior conjugué pour la binomiale',
+                                'Normale est le prior conjugué pour la normale (variance connue)'
                             ],
                             warnings: []
                         }
@@ -349,7 +349,7 @@ print(f"IC 95% = {posterior.interval(0.95)}")`, desc: 'Inference bayesienne Beta
                         cmd: 'Odds et Bayes Factor',
                         desc: 'Forme multiplicative de Bayes',
                         details: {
-                            explanation: 'Forme alternative utilisant les odds (cotes) au lieu des probabilites.',
+                            explanation: 'Forme alternative utilisant les odds (cotes) au lieu des probabilités.',
                             syntax: '$$\\frac{P(H|D)}{P(\\neg H|D)} = \\frac{P(D|H)}{P(D|\\neg H)} \\cdot \\frac{P(H)}{P(\\neg H)}$$',
                             options: [
                                 { flag: 'Prior odds', desc: '$$\\frac{P(H)}{P(\\neg H)}$$' },
@@ -375,8 +375,8 @@ P_spam_posterior = posterior_odds / (1 + posterior_odds)
 # = 0.842 = 84.2%`, desc: 'Odds et Bayes Factor' }
                             ],
                             tips: [
-                                'Bayes factor > 10: forte evidence',
-                                'Bayes factor 3-10: evidence moderee'
+                                'Bayes factor > 10: forte évidence',
+                                'Bayes factor 3-10: évidence modérée'
                             ],
                             warnings: []
                         }
@@ -388,20 +388,20 @@ P_spam_posterior = posterior_odds / (1 + posterior_odds)
             // ===============================================================
             {
                 id: 'random-variables',
-                title: 'Variables Aleatoires',
+                title: 'Variables Aléatoires',
                 icon: 'fa-random',
                 color: 'border-l-4 border-yellow-500',
                 commands: [
                     {
-                        cmd: 'Esperance',
+                        cmd: 'Espérance',
                         desc: 'E[X] - Valeur moyenne',
                         details: {
-                            explanation: 'L\'esperance est la moyenne ponderee par les probabilites.',
+                            explanation: 'L\'espérance est la moyenne pondérée par les probabilités.',
                             syntax: '$$E[X] = \\sum_x x \\cdot P(X=x) \\quad \\text{ou} \\quad E[X] = \\int x \\cdot f(x) dx$$',
                             options: [
-                                { flag: 'Linearite', desc: '$$E[aX + b] = a \\cdot E[X] + b$$' },
+                                { flag: 'Linéarité', desc: '$$E[aX + b] = a \\cdot E[X] + b$$' },
                                 { flag: 'Somme', desc: '$$E[X + Y] = E[X] + E[Y]$$ (toujours)' },
-                                { flag: 'Produit', desc: '$$E[XY] = E[X] \\cdot E[Y]$$ (si independants)' }
+                                { flag: 'Produit', desc: '$$E[XY] = E[X] \\cdot E[Y]$$ (si indépendants)' }
                             ],
                             examples: [
                                 { code: `import numpy as np
@@ -419,26 +419,26 @@ E_X = normal.mean()  # 5
 # Loi des grands nombres
 n = 10000
 samples = normal.rvs(n)
-print(np.mean(samples))  # ~5`, desc: 'Calcul d\'esperance' }
+print(np.mean(samples))  # ~5`, desc: 'Calcul d\'espérance' }
                             ],
                             tips: [
-                                'L\'esperance peut ne pas exister (ex: Cauchy)',
+                                'L\'espérance peut ne pas exister (ex: Cauchy)',
                                 'E[X] n\'est pas forcement une valeur possible de X'
                             ],
                             warnings: []
                         }
                     },
                     {
-                        cmd: 'Variance et ecart-type',
+                        cmd: 'Variance et écart-type',
                         desc: 'Var(X), dispersion',
                         details: {
-                            explanation: 'La variance mesure la dispersion autour de l\'esperance.',
+                            explanation: 'La variance mesure la dispersion autour de l\'espérance.',
                             syntax: '$$\\text{Var}(X) = E[(X - \\mu)^2] = E[X^2] - E[X]^2$$',
                             options: [
-                                { flag: 'Definition', desc: '$$\\text{Var}(X) = E[(X - E[X])^2]$$' },
+                                { flag: 'Définition', desc: '$$\\text{Var}(X) = E[(X - E[X])^2]$$' },
                                 { flag: 'Formule de Konig', desc: '$$\\text{Var}(X) = E[X^2] - (E[X])^2$$' },
                                 { flag: 'Transformation', desc: '$$\\text{Var}(aX + b) = a^2 \\cdot \\text{Var}(X)$$' },
-                                { flag: 'Somme independants', desc: '$$\\text{Var}(X + Y) = \\text{Var}(X) + \\text{Var}(Y)$$' }
+                                { flag: 'Somme indépendants', desc: '$$\\text{Var}(X + Y) = \\text{Var}(X) + \\text{Var}(Y)$$' }
                             ],
                             examples: [
                                 { code: `import numpy as np
@@ -461,7 +461,7 @@ print(normal.std())  # 2`, desc: 'Calcul de variance' }
                             ],
                             tips: [
                                 'La variance de constante est 0',
-                                'Var(X+Y) = Var(X) + Var(Y) + 2Cov(X,Y) en general'
+                                'Var(X+Y) = Var(X) + Var(Y) + 2Cov(X,Y) en général'
                             ],
                             warnings: []
                         }
@@ -470,10 +470,10 @@ print(normal.std())  # 2`, desc: 'Calcul de variance' }
                         cmd: 'Fonctions de distribution',
                         desc: 'PDF, CDF, PMF',
                         details: {
-                            explanation: 'Differentes facons de decrire une distribution de probabilite.',
+                            explanation: 'Différentes façons de décrire une distribution de probabilité.',
                             syntax: '$$F(x) = P(X \\leq x) = \\int_{-\\infty}^{x} f(t) dt$$',
                             options: [
-                                { flag: 'PMF (discrete)', desc: '$$p(x) = P(X = x)$$' },
+                                { flag: 'PMF (discrète)', desc: '$$p(x) = P(X = x)$$' },
                                 { flag: 'PDF (continue)', desc: '$$f(x)$$ telle que $$P(a \\leq X \\leq b) = \\int_a^b f(x)dx$$' },
                                 { flag: 'CDF', desc: '$$F(x) = P(X \\leq x)$$' },
                                 { flag: 'Quantile', desc: '$$F^{-1}(p) = x$$ tel que $$F(x) = p$$' }
@@ -497,8 +497,8 @@ quantile = normal.ppf(0.975)  # 1.96
 prob = normal.cdf(1) - normal.cdf(-1)  # 0.683 (68%)`, desc: 'PDF, CDF, Quantiles' }
                             ],
                             tips: [
-                                'PDF n\'est pas une probabilite (peut etre > 1)',
-                                'CDF est toujours croissante de 0 a 1'
+                                'PDF n\'est pas une probabilité (peut être > 1)',
+                                'CDF est toujours croissante de 0 à 1'
                             ],
                             warnings: []
                         }
@@ -510,18 +510,18 @@ prob = normal.cdf(1) - normal.cdf(-1)  # 0.683 (68%)`, desc: 'PDF, CDF, Quantile
             // ===============================================================
             {
                 id: 'discrete',
-                title: 'Lois Discretes',
+                title: 'Lois Discrètes',
                 icon: 'fa-dice',
                 color: 'border-l-4 border-indigo-500',
                 commands: [
                     {
                         cmd: 'Bernoulli',
-                        desc: 'Succes/Echec',
+                        desc: 'Succès/Échec',
                         details: {
-                            explanation: 'Experience avec deux issues possibles (succes avec probabilite p).',
+                            explanation: 'Expérience avec deux issues possibles (succès avec probabilité p).',
                             syntax: '$$P(X = k) = p^k (1-p)^{1-k}$$ pour $$k \\in \\{0, 1\\}$$',
                             options: [
-                                { flag: 'Esperance', desc: '$$E[X] = p$$' },
+                                { flag: 'Espérance', desc: '$$E[X] = p$$' },
                                 { flag: 'Variance', desc: '$$\\text{Var}(X) = p(1-p)$$' }
                             ],
                             examples: [
@@ -547,12 +547,12 @@ print(samples.mean())  # ~0.6`, desc: 'Bernoulli' }
                     },
                     {
                         cmd: 'Binomiale',
-                        desc: 'Nombre de succes sur n essais',
+                        desc: 'Nombre de succès sur n essais',
                         details: {
-                            explanation: 'Nombre de succes parmi n essais independants de Bernoulli.',
+                            explanation: 'Nombre de succès parmi n essais indépendants de Bernoulli.',
                             syntax: '$$P(X = k) = \\binom{n}{k} p^k (1-p)^{n-k}$$',
                             options: [
-                                { flag: 'Esperance', desc: '$$E[X] = np$$' },
+                                { flag: 'Espérance', desc: '$$E[X] = np$$' },
                                 { flag: 'Variance', desc: '$$\\text{Var}(X) = np(1-p)$$' }
                             ],
                             examples: [
@@ -580,14 +580,14 @@ Var_X = binom.var()  # 5`, desc: 'Binomiale' }
                     },
                     {
                         cmd: 'Poisson',
-                        desc: 'Evenements rares',
+                        desc: 'Événements rares',
                         details: {
-                            explanation: 'Nombre d\'evenements dans un intervalle quand le taux moyen est lambda.',
+                            explanation: 'Nombre d\'événements dans un intervalle quand le taux moyen est lambda.',
                             syntax: '$$P(X = k) = \\frac{\\lambda^k e^{-\\lambda}}{k!}$$',
                             options: [
-                                { flag: 'Esperance', desc: '$$E[X] = \\lambda$$' },
+                                { flag: 'Espérance', desc: '$$E[X] = \\lambda$$' },
                                 { flag: 'Variance', desc: '$$\\text{Var}(X) = \\lambda$$' },
-                                { flag: 'Additivite', desc: '$$X_1 + X_2 \\sim \\text{Poisson}(\\lambda_1 + \\lambda_2)$$' }
+                                { flag: 'Additivité', desc: '$$X_1 + X_2 \\sim \\text{Poisson}(\\lambda_1 + \\lambda_2)$$' }
                             ],
                             examples: [
                                 { code: `from scipy import stats
@@ -606,22 +606,22 @@ P_8_plus = 1 - poisson.cdf(8)  # 0.068
 print(poisson.mean(), poisson.var())  # 5, 5`, desc: 'Poisson' }
                             ],
                             tips: [
-                                'E[X] = Var(X) est caracteristique de Poisson',
-                                'Modele les evenements rares: arrivees, defauts, etc.'
+                                'E[X] = Var(X) est caractéristique de Poisson',
+                                'Modèle les événements rares: arrivées, défauts, etc.'
                             ],
                             warnings: []
                         }
                     },
                     {
-                        cmd: 'Geometrique',
-                        desc: 'Attente du premier succes',
+                        cmd: 'Géométrique',
+                        desc: 'Attente du premier succès',
                         details: {
-                            explanation: 'Nombre d\'essais jusqu\'au premier succes.',
+                            explanation: 'Nombre d\'essais jusqu\'au premier succès.',
                             syntax: '$$P(X = k) = (1-p)^{k-1} p$$',
                             options: [
-                                { flag: 'Esperance', desc: '$$E[X] = \\frac{1}{p}$$' },
+                                { flag: 'Espérance', desc: '$$E[X] = \\frac{1}{p}$$' },
                                 { flag: 'Variance', desc: '$$\\text{Var}(X) = \\frac{1-p}{p^2}$$' },
-                                { flag: 'Sans memoire', desc: '$$P(X > m+n | X > m) = P(X > n)$$' }
+                                { flag: 'Sans mémoire', desc: '$$P(X > m+n | X > m) = P(X > n)$$' }
                             ],
                             examples: [
                                 { code: `from scipy import stats
@@ -638,11 +638,11 @@ E_X = geom.mean()  # 5
 Var_X = geom.var()  # 20
 
 # P(plus de 10 essais necessaires)
-P_plus_10 = 1 - geom.cdf(10)  # 0.107`, desc: 'Geometrique' }
+P_plus_10 = 1 - geom.cdf(10)  # 0.107`, desc: 'Géométrique' }
                             ],
                             tips: [
-                                'La propriete sans memoire: le passe n\'influence pas le futur',
-                                'Scipy utilise la convention k = nombre d\'essais (pas d\'echecs)'
+                                'La propriété sans mémoire: le passé n\'influence pas le futur',
+                                'Scipy utilise la convention k = nombre d\'essais (pas d\'échecs)'
                             ],
                             warnings: []
                         }
@@ -662,10 +662,10 @@ P_plus_10 = 1 - geom.cdf(10)  # 0.107`, desc: 'Geometrique' }
                         cmd: 'Uniforme',
                         desc: 'Equiprobable sur [a, b]',
                         details: {
-                            explanation: 'Toutes les valeurs dans l\'intervalle ont la meme densite.',
+                            explanation: 'Toutes les valeurs dans l\'intervalle ont la même densité.',
                             syntax: '$$f(x) = \\frac{1}{b-a}$$ pour $$x \\in [a, b]$$',
                             options: [
-                                { flag: 'Esperance', desc: '$$E[X] = \\frac{a+b}{2}$$' },
+                                { flag: 'Espérance', desc: '$$E[X] = \\frac{a+b}{2}$$' },
                                 { flag: 'Variance', desc: '$$\\text{Var}(X) = \\frac{(b-a)^2}{12}$$' }
                             ],
                             examples: [
@@ -684,7 +684,7 @@ prob = uniform.cdf(7) - uniform.cdf(3)  # 0.4
 samples = uniform.rvs(1000)`, desc: 'Uniforme continue' }
                             ],
                             tips: [
-                                'Utile pour generer des nombres aleatoires',
+                                'Utile pour générer des nombres aléatoires',
                                 'Transformation: si U ~ Uniform(0,1), F^-1(U) ~ F'
                             ],
                             warnings: []
@@ -694,12 +694,12 @@ samples = uniform.rvs(1000)`, desc: 'Uniforme continue' }
                         cmd: 'Normale (Gaussienne)',
                         desc: 'La distribution la plus importante',
                         details: {
-                            explanation: 'Distribution en cloche, caracterisee par sa moyenne et son ecart-type.',
+                            explanation: 'Distribution en cloche, caractérisée par sa moyenne et son écart-type.',
                             syntax: '$$f(x) = \\frac{1}{\\sigma\\sqrt{2\\pi}} e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}$$',
                             options: [
-                                { flag: 'Esperance', desc: '$$E[X] = \\mu$$' },
+                                { flag: 'Espérance', desc: '$$E[X] = \\mu$$' },
                                 { flag: 'Variance', desc: '$$\\text{Var}(X) = \\sigma^2$$' },
-                                { flag: 'Regle 68-95-99.7', desc: '68% dans $$\\mu \\pm \\sigma$$, 95% dans $$\\mu \\pm 2\\sigma$$' },
+                                { flag: 'Règle 68-95-99.7', desc: '68% dans $$\\mu \\pm \\sigma$$, 95% dans $$\\mu \\pm 2\\sigma$$' },
                                 { flag: 'Standardisation', desc: '$$Z = \\frac{X - \\mu}{\\sigma} \\sim N(0,1)$$' }
                             ],
                             examples: [
@@ -724,7 +724,7 @@ print(f"68%: [{normal.ppf(0.16):.1f}, {normal.ppf(0.84):.1f}]")
                             ],
                             tips: [
                                 'La somme de normales est normale',
-                                'TCL: la moyenne d\'echantillon tend vers normale'
+                                'TCL: la moyenne d\'échantillon tend vers normale'
                             ],
                             warnings: []
                         }
@@ -733,12 +733,12 @@ print(f"68%: [{normal.ppf(0.16):.1f}, {normal.ppf(0.84):.1f}]")
                         cmd: 'Exponentielle',
                         desc: 'Temps d\'attente',
                         details: {
-                            explanation: 'Temps jusqu\'au prochain evenement dans un processus de Poisson.',
+                            explanation: 'Temps jusqu\'au prochain événement dans un processus de Poisson.',
                             syntax: '$$f(x) = \\lambda e^{-\\lambda x}$$ pour $$x \\geq 0$$',
                             options: [
-                                { flag: 'Esperance', desc: '$$E[X] = \\frac{1}{\\lambda}$$' },
+                                { flag: 'Espérance', desc: '$$E[X] = \\frac{1}{\\lambda}$$' },
                                 { flag: 'Variance', desc: '$$\\text{Var}(X) = \\frac{1}{\\lambda^2}$$' },
-                                { flag: 'Sans memoire', desc: '$$P(X > s+t | X > s) = P(X > t)$$' }
+                                { flag: 'Sans mémoire', desc: '$$P(X > s+t | X > s) = P(X > t)$$' }
                             ],
                             examples: [
                                 { code: `from scipy import stats
@@ -759,8 +759,8 @@ P_plus_1 = 1 - exp.cdf(1)  # 0.135 = e^(-2)
 # attendre encore 30 min`, desc: 'Exponentielle' }
                             ],
                             tips: [
-                                'Liee au processus de Poisson: si arrivees ~ Poisson, inter-arrivees ~ Exp',
-                                'Seule distribution continue sans memoire'
+                                'Liée au processus de Poisson: si arrivées ~ Poisson, inter-arrivées ~ Exp',
+                                'Seule distribution continue sans mémoire'
                             ],
                             warnings: ['Attention: scipy utilise scale=1/lambda']
                         }
@@ -769,12 +769,12 @@ P_plus_1 = 1 - exp.cdf(1)  # 0.135 = e^(-2)
                         cmd: 'Beta',
                         desc: 'Distribution sur [0, 1]',
                         details: {
-                            explanation: 'Distribution flexible sur [0, 1], souvent utilisee comme prior en bayesien.',
+                            explanation: 'Distribution flexible sur [0, 1], souvent utilisée comme prior en bayésien.',
                             syntax: '$$f(x) = \\frac{x^{\\alpha-1}(1-x)^{\\beta-1}}{B(\\alpha, \\beta)}$$',
                             options: [
-                                { flag: 'Esperance', desc: '$$E[X] = \\frac{\\alpha}{\\alpha + \\beta}$$' },
+                                { flag: 'Espérance', desc: '$$E[X] = \\frac{\\alpha}{\\alpha + \\beta}$$' },
                                 { flag: 'Variance', desc: '$$\\text{Var}(X) = \\frac{\\alpha\\beta}{(\\alpha+\\beta)^2(\\alpha+\\beta+1)}$$' },
-                                { flag: 'Cas speciaux', desc: 'Beta(1,1) = Uniforme' }
+                                { flag: 'Cas spéciaux', desc: 'Beta(1,1) = Uniforme' }
                             ],
                             examples: [
                                 { code: `from scipy import stats
@@ -793,7 +793,7 @@ print(f"E[p] = {posterior.mean():.3f}")  # 0.692
 print(f"IC 95% = {posterior.interval(0.95)}")`, desc: 'Beta' }
                             ],
                             tips: [
-                                'Prior conjugue de la binomiale',
+                                'Prior conjugué de la binomiale',
                                 'alpha et beta sont des "pseudo-observations"'
                             ],
                             warnings: []
@@ -801,12 +801,12 @@ print(f"IC 95% = {posterior.interval(0.95)}")`, desc: 'Beta' }
                     },
                     {
                         cmd: 'Gamma',
-                        desc: 'Generalisation de l\'exponentielle',
+                        desc: 'Généralisation de l\'exponentielle',
                         details: {
-                            explanation: 'Temps d\'attente pour k evenements dans un processus de Poisson.',
+                            explanation: 'Temps d\'attente pour k événements dans un processus de Poisson.',
                             syntax: '$$f(x) = \\frac{\\lambda^k x^{k-1} e^{-\\lambda x}}{\\Gamma(k)}$$',
                             options: [
-                                { flag: 'Esperance', desc: '$$E[X] = \\frac{k}{\\lambda} = k \\cdot \\theta$$' },
+                                { flag: 'Espérance', desc: '$$E[X] = \\frac{k}{\\lambda} = k \\cdot \\theta$$' },
                                 { flag: 'Variance', desc: '$$\\text{Var}(X) = \\frac{k}{\\lambda^2} = k \\cdot \\theta^2$$' },
                                 { flag: 'Cas special', desc: 'Gamma(1, lambda) = Exponentielle(lambda)' }
                             ],
@@ -827,7 +827,7 @@ Var_X = gamma.var()  # 0.75
 P_plus_2 = 1 - gamma.cdf(2)  # 0.323`, desc: 'Gamma' }
                             ],
                             tips: [
-                                'Prior conjugue de Poisson',
+                                'Prior conjugué de Poisson',
                                 'Chi2(n) = Gamma(n/2, 2)'
                             ],
                             warnings: []
@@ -840,18 +840,18 @@ P_plus_2 = 1 - gamma.cdf(2)  # 0.323`, desc: 'Gamma' }
             // ===============================================================
             {
                 id: 'inference-dist',
-                title: 'Distributions d\'Inference',
+                title: 'Distributions d\'Inférence',
                 icon: 'fa-superscript',
                 color: 'border-l-4 border-red-500',
                 commands: [
                     {
                         cmd: 'Student t',
-                        desc: 'Inference sur la moyenne',
+                        desc: 'Inférence sur la moyenne',
                         details: {
-                            explanation: 'Utilisee quand la variance est estimee a partir de l\'echantillon.',
+                            explanation: 'Utilisée quand la variance est estimée à partir de l\'échantillon.',
                             syntax: '$$t = \\frac{\\bar{X} - \\mu}{s/\\sqrt{n}} \\sim t_{n-1}$$',
                             options: [
-                                { flag: 'df', desc: 'Degres de liberte = n - 1' },
+                                { flag: 'df', desc: 'Degrés de liberté = n - 1' },
                                 { flag: 'Convergence', desc: 'Tend vers N(0,1) quand df -> infini' },
                                 { flag: 'Queues lourdes', desc: 'Plus de variance que la normale' }
                             ],
@@ -873,7 +873,7 @@ print(f"t(10) 97.5%: {t_dist.ppf(0.975):.3f}")  # 2.228
 print(f"N(0,1) 97.5%: {stats.norm.ppf(0.975):.3f}")  # 1.960`, desc: 'Distribution t' }
                             ],
                             tips: [
-                                'Utilisez t pour petits echantillons (n < 30)',
+                                'Utilisez t pour petits échantillons (n < 30)',
                                 'Avec df > 30, t ~ normale'
                             ],
                             warnings: []
@@ -881,14 +881,14 @@ print(f"N(0,1) 97.5%: {stats.norm.ppf(0.975):.3f}")  # 1.960`, desc: 'Distributi
                     },
                     {
                         cmd: 'Chi-deux',
-                        desc: 'Inference sur la variance',
+                        desc: 'Inférence sur la variance',
                         details: {
-                            explanation: 'Somme de carres de normales standard independantes.',
+                            explanation: 'Somme de carrés de normales standard indépendantes.',
                             syntax: '$$\\chi^2_n = Z_1^2 + Z_2^2 + ... + Z_n^2$$',
                             options: [
-                                { flag: 'Esperance', desc: '$$E[\\chi^2_n] = n$$' },
+                                { flag: 'Espérance', desc: '$$E[\\chi^2_n] = n$$' },
                                 { flag: 'Variance', desc: '$$\\text{Var}(\\chi^2_n) = 2n$$' },
-                                { flag: 'Variance echantillon', desc: '$$\\frac{(n-1)s^2}{\\sigma^2} \\sim \\chi^2_{n-1}$$' }
+                                { flag: 'Variance échantillon', desc: '$$\\frac{(n-1)s^2}{\\sigma^2} \\sim \\chi^2_{n-1}$$' }
                             ],
                             examples: [
                                 { code: `from scipy import stats
@@ -909,7 +909,7 @@ expected = [15, 15, 15, 15, 15, 15]
 chi2_stat, p_value = stats.chisquare(observed, expected)`, desc: 'Chi-deux' }
                             ],
                             tips: [
-                                'Toujours positive (somme de carres)',
+                                'Toujours positive (somme de carrés)',
                                 'Chi2_1 = Z^2 ou Z ~ N(0,1)'
                             ],
                             warnings: []
@@ -919,11 +919,11 @@ chi2_stat, p_value = stats.chisquare(observed, expected)`, desc: 'Chi-deux' }
                         cmd: 'Fisher F',
                         desc: 'Rapport de variances',
                         details: {
-                            explanation: 'Rapport de deux Chi-deux independantes.',
+                            explanation: 'Rapport de deux Chi-deux indépendantes.',
                             syntax: '$$F_{d_1, d_2} = \\frac{\\chi^2_{d_1}/d_1}{\\chi^2_{d_2}/d_2}$$',
                             options: [
                                 { flag: 'ANOVA', desc: 'Comparer variances inter/intra groupes' },
-                                { flag: 'Regression', desc: 'Test F global du modele' },
+                                { flag: 'Régression', desc: 'Test F global du modèle' },
                                 { flag: 'Relation', desc: '$$t^2_{n} = F_{1,n}$$' }
                             ],
                             examples: [
@@ -945,7 +945,7 @@ f_stat, p_value = stats.f_oneway(group1, group2, group3)`, desc: 'Distribution F
                             ],
                             tips: [
                                 'F toujours positive',
-                                'df1 = numerateur, df2 = denominateur'
+                                'df1 = numérateur, df2 = dénominateur'
                             ],
                             warnings: []
                         }
@@ -957,20 +957,20 @@ f_stat, p_value = stats.f_oneway(group1, group2, group3)`, desc: 'Distribution F
             // ===============================================================
             {
                 id: 'theorems',
-                title: 'Theoremes Fondamentaux',
+                title: 'Théorèmes Fondamentaux',
                 icon: 'fa-scroll',
                 color: 'border-l-4 border-teal-500',
                 commands: [
                     {
-                        cmd: 'Theoreme Central Limite',
+                        cmd: 'Théorème Central Limite',
                         desc: 'Convergence vers la normale',
                         details: {
-                            explanation: 'La moyenne d\'echantillon tend vers une normale quand n augmente.',
+                            explanation: 'La moyenne d\'échantillon tend vers une normale quand n augmente.',
                             syntax: '$$\\frac{\\bar{X}_n - \\mu}{\\sigma/\\sqrt{n}} \\xrightarrow{d} N(0, 1)$$',
                             options: [
                                 { flag: 'Conditions', desc: 'Variables iid avec variance finie' },
                                 { flag: 'Approximation', desc: '$$\\bar{X}_n \\approx N(\\mu, \\sigma^2/n)$$' },
-                                { flag: 'Regle pratique', desc: 'n >= 30 souvent suffisant' }
+                                { flag: 'Règle pratique', desc: 'n >= 30 souvent suffisant' }
                             ],
                             examples: [
                                 { code: `import numpy as np
@@ -986,11 +986,11 @@ for n in sample_sizes:
              for _ in range(n_samples)]
     plt.hist(means, bins=30, alpha=0.5, label=f'n={n}')
 
-# Les moyennes deviennent normales quand n augmente`, desc: 'Demonstration du TCL' }
+# Les moyennes deviennent normales quand n augmente`, desc: 'Démonstration du TCL' }
                             ],
                             tips: [
-                                'Le TCL justifie l\'utilisation de la normale en inference',
-                                'Meme pour distributions tres asymetriques, n=30 suffit souvent'
+                                'Le TCL justifie l\'utilisation de la normale en inférence',
+                                'Même pour distributions très asymétriques, n=30 suffit souvent'
                             ],
                             warnings: []
                         }
@@ -999,12 +999,12 @@ for n in sample_sizes:
                         cmd: 'Loi des Grands Nombres',
                         desc: 'Convergence de la moyenne',
                         details: {
-                            explanation: 'La moyenne empirique converge vers l\'esperance quand n tend vers l\'infini.',
+                            explanation: 'La moyenne empirique converge vers l\'espérance quand n tend vers l\'infini.',
                             syntax: '$$\\bar{X}_n \\xrightarrow{p} \\mu$$',
                             options: [
-                                { flag: 'LGN faible', desc: 'Convergence en probabilite' },
-                                { flag: 'LGN forte', desc: 'Convergence presque sure' },
-                                { flag: 'Conditions', desc: 'Variables iid avec esperance finie' }
+                                { flag: 'LGN faible', desc: 'Convergence en probabilité' },
+                                { flag: 'LGN forte', desc: 'Convergence presque sûre' },
+                                { flag: 'Conditions', desc: 'Variables iid avec espérance finie' }
                             ],
                             examples: [
                                 { code: `import numpy as np
@@ -1024,17 +1024,17 @@ print(f"Moyenne apres 100: {cumulative_mean[99]:.2f}")
 print(f"Moyenne apres 10000: {cumulative_mean[-1]:.4f}")`, desc: 'LGN en action' }
                             ],
                             tips: [
-                                'Fondement de la methode Monte Carlo',
-                                'Justifie l\'estimation de probabilites par frequences'
+                                'Fondement de la méthode Monte Carlo',
+                                'Justifie l\'estimation de probabilités par fréquences'
                             ],
                             warnings: []
                         }
                     },
                     {
-                        cmd: 'Inegalites de concentration',
+                        cmd: 'Inégalités de concentration',
                         desc: 'Markov, Chebyshev, Hoeffding',
                         details: {
-                            explanation: 'Bornes sur les probabilites de deviation.',
+                            explanation: 'Bornes sur les probabilités de déviation.',
                             syntax: '$$P(|X - \\mu| \\geq k\\sigma) \\leq \\frac{1}{k^2} \\quad \\text{(Chebyshev)}$$',
                             options: [
                                 { flag: 'Markov', desc: '$$P(X \\geq a) \\leq \\frac{E[X]}{a}$$ (X >= 0)' },
@@ -1055,11 +1055,11 @@ n = 100  # echantillon
 t = 0.1  # deviation
 
 bound = 2 * np.exp(-2 * n * t**2)
-print(f"P(|Xbar - mu| >= {t}) <= {bound:.4f}")  # 0.27`, desc: 'Inegalites' }
+print(f"P(|Xbar - mu| >= {t}) <= {bound:.4f}")  # 0.27`, desc: 'Inégalités' }
                             ],
                             tips: [
-                                'Chebyshev est faible mais general',
-                                'Hoeffding est plus precis pour variables bornees'
+                                'Chebyshev est faible mais général',
+                                'Hoeffding est plus précis pour variables bornées'
                             ],
                             warnings: []
                         }
@@ -1068,10 +1068,10 @@ print(f"P(|Xbar - mu| >= {t}) <= {bound:.4f}")  # 0.27`, desc: 'Inegalites' }
                         cmd: 'Convergence',
                         desc: 'Types de convergence',
                         details: {
-                            explanation: 'Differentes notions de convergence pour les suites de variables aleatoires.',
+                            explanation: 'Différentes notions de convergence pour les suites de variables aléatoires.',
                             syntax: '$$X_n \\to X$$ (en quel sens?)',
                             options: [
-                                { flag: 'En probabilite', desc: '$$P(|X_n - X| > \\epsilon) \\to 0$$' },
+                                { flag: 'En probabilité', desc: '$$P(|X_n - X| > \\epsilon) \\to 0$$' },
                                 { flag: 'Presque sure', desc: '$$P(\\lim X_n = X) = 1$$' },
                                 { flag: 'En loi (distribution)', desc: '$$F_{X_n}(x) \\to F_X(x)$$' },
                                 { flag: 'En moyenne (L2)', desc: '$$E[(X_n - X)^2] \\to 0$$' }
@@ -1093,7 +1093,7 @@ print(f"P(|Xbar - mu| >= {t}) <= {bound:.4f}")  # 0.27`, desc: 'Inegalites' }
                             ],
                             tips: [
                                 'Convergence en loi est la plus faible',
-                                'Pour les estimateurs, on cherche la convergence en probabilite'
+                                'Pour les estimateurs, on cherche la convergence en probabilité'
                             ],
                             warnings: []
                         }

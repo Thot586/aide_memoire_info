@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Aide-memoire Statistiques : statistiques descriptives, tests d'hypotheses, regression et metriques.">
+    <meta name="description" content="Aide-mémoire Statistiques : statistiques descriptives, tests d'hypothèses, régression et métriques.">
     <title>Statistiques - IT Cheatsheets</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
@@ -56,7 +56,7 @@
                     <i class="fas fa-chart-bar text-3xl text-cyan-400"></i>
                 </div>
                 <h1 class="text-3xl font-bold mb-2 gradient-text">Statistiques</h1>
-                <p class="text-slate-400">Stats descriptives, tests d'hypotheses, regression et metriques</p>
+                <p class="text-slate-400">Stats descriptives, tests d'hypothèses, régression et métriques</p>
             </div>
         </div>
     </header>
@@ -98,16 +98,16 @@
                 commands: [
                     {
                         cmd: 'Mesures de tendance centrale',
-                        desc: 'Moyenne, mediane, mode',
+                        desc: 'Moyenne, médiane, mode',
                         details: {
-                            explanation: 'Les mesures de tendance centrale decrivent la valeur "typique" d\'un ensemble de donnees.',
+                            explanation: 'Les mesures de tendance centrale décrivent la valeur "typique" d\'un ensemble de données.',
                             syntax: '$$\\bar{x} = \\frac{1}{n}\\sum_{i=1}^{n} x_i$$',
                             options: [
-                                { flag: 'Moyenne arithmetique', desc: '$$\\bar{x} = \\frac{x_1 + x_2 + ... + x_n}{n}$$' },
-                                { flag: 'Moyenne ponderee', desc: '$$\\bar{x}_w = \\frac{\\sum w_i x_i}{\\sum w_i}$$' },
-                                { flag: 'Moyenne geometrique', desc: '$$\\bar{x}_g = \\sqrt[n]{x_1 \\cdot x_2 \\cdot ... \\cdot x_n}$$' },
-                                { flag: 'Mediane', desc: 'Valeur centrale quand les donnees sont ordonnees' },
-                                { flag: 'Mode', desc: 'Valeur la plus frequente' }
+                                { flag: 'Moyenne arithmétique', desc: '$$\\bar{x} = \\frac{x_1 + x_2 + ... + x_n}{n}$$' },
+                                { flag: 'Moyenne pondérée', desc: '$$\\bar{x}_w = \\frac{\\sum w_i x_i}{\\sum w_i}$$' },
+                                { flag: 'Moyenne géométrique', desc: '$$\\bar{x}_g = \\sqrt[n]{x_1 \\cdot x_2 \\cdot ... \\cdot x_n}$$' },
+                                { flag: 'Médiane', desc: 'Valeur centrale quand les données sont ordonnées' },
+                                { flag: 'Mode', desc: 'Valeur la plus fréquente' }
                             ],
                             examples: [
                                 { code: `import numpy as np
@@ -126,8 +126,8 @@ geo_mean = stats.gmean(data)      # 21.76
 harm_mean = stats.hmean(data)     # 20.37`, desc: 'Calcul en Python' }
                             ],
                             tips: [
-                                'La mediane est robuste aux valeurs extremes',
-                                'Utilisez la moyenne geometrique pour les taux de croissance',
+                                'La médiane est robuste aux valeurs extrêmes',
+                                'Utilisez la moyenne géométrique pour les taux de croissance',
                                 'La moyenne harmonique est utile pour les vitesses moyennes'
                             ],
                             warnings: []
@@ -135,16 +135,16 @@ harm_mean = stats.hmean(data)     # 20.37`, desc: 'Calcul en Python' }
                     },
                     {
                         cmd: 'Mesures de dispersion',
-                        desc: 'Variance, ecart-type, etendue',
+                        desc: 'Variance, écart-type, étendue',
                         details: {
-                            explanation: 'Les mesures de dispersion indiquent comment les donnees sont reparties autour de la moyenne.',
+                            explanation: 'Les mesures de dispersion indiquent comment les données sont réparties autour de la moyenne.',
                             syntax: '$$\\sigma^2 = \\frac{1}{n}\\sum_{i=1}^{n}(x_i - \\bar{x})^2$$',
                             options: [
                                 { flag: 'Variance population', desc: '$$\\sigma^2 = \\frac{1}{N}\\sum_{i=1}^{N}(x_i - \\mu)^2$$' },
-                                { flag: 'Variance echantillon', desc: '$$s^2 = \\frac{1}{n-1}\\sum_{i=1}^{n}(x_i - \\bar{x})^2$$' },
-                                { flag: 'Ecart-type', desc: '$$\\sigma = \\sqrt{\\sigma^2}$$ ou $$s = \\sqrt{s^2}$$' },
+                                { flag: 'Variance échantillon', desc: '$$s^2 = \\frac{1}{n-1}\\sum_{i=1}^{n}(x_i - \\bar{x})^2$$' },
+                                { flag: 'Écart-type', desc: '$$\\sigma = \\sqrt{\\sigma^2}$$ ou $$s = \\sqrt{s^2}$$' },
                                 { flag: 'Coefficient de variation', desc: '$$CV = \\frac{\\sigma}{\\mu} \\times 100\\%$$' },
-                                { flag: 'Etendue', desc: '$$R = x_{max} - x_{min}$$' }
+                                { flag: 'Étendue', desc: '$$R = x_{max} - x_{min}$$' }
                             ],
                             examples: [
                                 { code: `import numpy as np
@@ -165,8 +165,8 @@ cv = (ecart_type / np.mean(data)) * 100  # 34.4%
 etendue = np.ptp(data)  # 23`, desc: 'Calcul en Python' }
                             ],
                             tips: [
-                                'ddof=1 pour echantillon, ddof=0 pour population',
-                                'Le CV permet de comparer la dispersion entre variables d\'echelles differentes'
+                                'ddof=1 pour échantillon, ddof=0 pour population',
+                                'Le CV permet de comparer la dispersion entre variables d\'échelles différentes'
                             ],
                             warnings: []
                         }
@@ -175,13 +175,13 @@ etendue = np.ptp(data)  # 23`, desc: 'Calcul en Python' }
                         cmd: 'Quartiles et percentiles',
                         desc: 'Q1, Q2, Q3, IQR',
                         details: {
-                            explanation: 'Les quartiles divisent les donnees en 4 parties egales, utiles pour detecter les outliers.',
+                            explanation: 'Les quartiles divisent les données en 4 parties égales, utiles pour détecter les outliers.',
                             syntax: '$$IQR = Q_3 - Q_1$$',
                             options: [
-                                { flag: 'Q1 (25e percentile)', desc: '25% des donnees sont inferieures' },
-                                { flag: 'Q2 (Mediane)', desc: '50% des donnees sont inferieures' },
-                                { flag: 'Q3 (75e percentile)', desc: '75% des donnees sont inferieures' },
-                                { flag: 'IQR', desc: 'Ecart interquartile = Q3 - Q1' },
+                                { flag: 'Q1 (25e percentile)', desc: '25% des données sont inférieures' },
+                                { flag: 'Q2 (Médiane)', desc: '50% des données sont inférieures' },
+                                { flag: 'Q3 (75e percentile)', desc: '75% des données sont inférieures' },
+                                { flag: 'IQR', desc: 'Écart interquartile = Q3 - Q1' },
                                 { flag: 'Outliers', desc: 'x < Q1 - 1.5*IQR ou x > Q3 + 1.5*IQR' }
                             ],
                             examples: [
@@ -202,8 +202,8 @@ outliers = [x for x in data if x < lower_bound or x > upper_bound]
 # [100]`, desc: 'Quartiles et outliers' }
                             ],
                             tips: [
-                                'IQR est robuste aux valeurs extremes',
-                                'La regle 1.5*IQR detecte les outliers moderes'
+                                'IQR est robuste aux valeurs extrêmes',
+                                'La règle 1.5*IQR détecte les outliers modérés'
                             ],
                             warnings: []
                         }
@@ -212,15 +212,15 @@ outliers = [x for x in data if x < lower_bound or x > upper_bound]
                         cmd: 'Forme de la distribution',
                         desc: 'Skewness, Kurtosis',
                         details: {
-                            explanation: 'Skewness mesure l\'asymetrie, kurtosis mesure l\'aplatissement par rapport a une normale.',
+                            explanation: 'Skewness mesure l\'asymétrie, kurtosis mesure l\'aplatissement par rapport à une normale.',
                             syntax: '$$\\text{Skewness} = \\frac{E[(X-\\mu)^3]}{\\sigma^3}$$',
                             options: [
-                                { flag: 'Skewness = 0', desc: 'Distribution symetrique' },
-                                { flag: 'Skewness > 0', desc: 'Queue a droite (right-skewed)' },
-                                { flag: 'Skewness < 0', desc: 'Queue a gauche (left-skewed)' },
+                                { flag: 'Skewness = 0', desc: 'Distribution symétrique' },
+                                { flag: 'Skewness > 0', desc: 'Queue à droite (right-skewed)' },
+                                { flag: 'Skewness < 0', desc: 'Queue à gauche (left-skewed)' },
                                 { flag: 'Kurtosis = 3', desc: 'Normale (mesokurtic)' },
                                 { flag: 'Kurtosis > 3', desc: 'Queues lourdes (leptokurtic)' },
-                                { flag: 'Kurtosis < 3', desc: 'Queues legeres (platykurtic)' }
+                                { flag: 'Kurtosis < 3', desc: 'Queues légères (platykurtic)' }
                             ],
                             examples: [
                                 { code: `from scipy import stats
@@ -239,7 +239,7 @@ stat, p_value = stats.normaltest(data)`, desc: 'Skewness et Kurtosis' }
                             ],
                             tips: [
                                 'scipy.stats.kurtosis renvoie l\'excess kurtosis (normale = 0)',
-                                'Skewness et kurtosis proches de 0 suggerent une distribution normale'
+                                'Skewness et kurtosis proches de 0 suggèrent une distribution normale'
                             ],
                             warnings: []
                         }
@@ -251,7 +251,7 @@ stat, p_value = stats.normaltest(data)`, desc: 'Skewness et Kurtosis' }
             // ===============================================================
             {
                 id: 'hypothesis-tests',
-                title: 'Tests d\'Hypotheses',
+                title: 'Tests d\'Hypothèses',
                 icon: 'fa-vials',
                 color: 'border-l-4 border-green-500',
                 commands: [
@@ -259,12 +259,12 @@ stat, p_value = stats.normaltest(data)`, desc: 'Skewness et Kurtosis' }
                         cmd: 'Concepts fondamentaux',
                         desc: 'H0, H1, p-value, erreurs',
                         details: {
-                            explanation: 'Un test d\'hypothese permet de prendre une decision statistique basee sur les donnees.',
+                            explanation: 'Un test d\'hypothèse permet de prendre une décision statistique basée sur les données.',
                             syntax: 'Rejeter $$H_0$$ si p-value < $$\\alpha$$',
                             options: [
-                                { flag: 'H0 (Null)', desc: 'Hypothese nulle - pas d\'effet' },
-                                { flag: 'H1 (Alternative)', desc: 'Hypothese alternative - effet existe' },
-                                { flag: 'p-value', desc: 'Probabilite d\'observer les donnees si H0 vraie' },
+                                { flag: 'H0 (Null)', desc: 'Hypothèse nulle - pas d\'effet' },
+                                { flag: 'H1 (Alternative)', desc: 'Hypothèse alternative - effet existe' },
+                                { flag: 'p-value', desc: 'Probabilité d\'observer les données si H0 vraie' },
                                 { flag: 'alpha', desc: 'Seuil de signification (souvent 0.05)' },
                                 { flag: 'Erreur Type I', desc: 'Rejeter H0 alors qu\'elle est vraie ($$\\alpha$$)' },
                                 { flag: 'Erreur Type II', desc: 'Ne pas rejeter H0 alors qu\'elle est fausse ($$\\beta$$)' },
@@ -280,10 +280,10 @@ else:
     print("Pas de rejet de H0 - Pas assez d'evidence")
 
 # Attention: p < 0.05 ne signifie PAS que l'effet est important
-# Regardez aussi la taille de l'effet (effect size)`, desc: 'Interpretation' }
+# Regardez aussi la taille de l'effet (effect size)`, desc: 'Interprétation' }
                             ],
                             tips: [
-                                'p-value n\'est PAS la probabilite que H0 soit vraie',
+                                'p-value n\'est PAS la probabilité que H0 soit vraie',
                                 'Significatif statistiquement != significatif pratiquement',
                                 'Rapportez toujours la taille d\'effet avec la p-value'
                             ],
@@ -297,10 +297,10 @@ else:
                             explanation: 'Le test t compare les moyennes de groupes quand la variance est inconnue.',
                             syntax: '$$t = \\frac{\\bar{x}_1 - \\bar{x}_2}{s_p\\sqrt{\\frac{1}{n_1} + \\frac{1}{n_2}}}$$',
                             options: [
-                                { flag: 'One-sample', desc: 'Compare une moyenne a une valeur theorique' },
-                                { flag: 'Two-sample independant', desc: 'Compare les moyennes de 2 groupes' },
-                                { flag: 'Paired (apparie)', desc: 'Compare avant/apres sur memes sujets' },
-                                { flag: 'Welch', desc: 'Variances inegales (par defaut recommande)' }
+                                { flag: 'One-sample', desc: 'Compare une moyenne à une valeur théorique' },
+                                { flag: 'Two-sample indépendant', desc: 'Compare les moyennes de 2 groupes' },
+                                { flag: 'Paired (apparié)', desc: 'Compare avant/après sur mêmes sujets' },
+                                { flag: 'Welch', desc: 'Variances inégales (par défaut recommandé)' }
                             ],
                             examples: [
                                 { code: `from scipy import stats
@@ -318,22 +318,22 @@ t_stat, p_value = stats.ttest_ind(group1, group2, equal_var=False)
 t_stat, p_value = stats.ttest_rel(before, after)`, desc: 'Tests t en Python' }
                             ],
                             tips: [
-                                'Utilisez Welch par defaut (equal_var=False)',
-                                'Verifiez la normalite pour petits echantillons'
+                                'Utilisez Welch par défaut (equal_var=False)',
+                                'Vérifiez la normalité pour petits échantillons'
                             ],
-                            warnings: ['Sensible aux outliers et a la non-normalite']
+                            warnings: ['Sensible aux outliers et à la non-normalité']
                         }
                     },
                     {
                         cmd: 'Test du Chi-deux',
-                        desc: 'Variables categoriques',
+                        desc: 'Variables catégoriques',
                         details: {
-                            explanation: 'Le test Chi-deux teste l\'independance entre variables categoriques ou l\'adequation a une distribution.',
+                            explanation: 'Le test Chi-deux teste l\'indépendance entre variables catégoriques ou l\'adéquation à une distribution.',
                             syntax: '$$\\chi^2 = \\sum \\frac{(O_i - E_i)^2}{E_i}$$',
                             options: [
-                                { flag: 'Test d\'independance', desc: 'Les variables sont-elles liees?' },
-                                { flag: 'Test d\'adequation (GOF)', desc: 'Les donnees suivent-elles une distribution?' },
-                                { flag: 'Degres de liberte', desc: '(lignes-1) * (colonnes-1)' }
+                                { flag: 'Test d\'indépendance', desc: 'Les variables sont-elles liées?' },
+                                { flag: 'Test d\'adéquation (GOF)', desc: 'Les données suivent-elles une distribution?' },
+                                { flag: 'Degrés de liberté', desc: '(lignes-1) * (colonnes-1)' }
                             ],
                             examples: [
                                 { code: `from scipy import stats
@@ -352,8 +352,8 @@ expected_freq = [15, 15, 15, 15, 15, 15]  # Uniforme
 chi2, p_value = stats.chisquare(observed_freq, expected_freq)`, desc: 'Tests Chi-deux' }
                             ],
                             tips: [
-                                'Les effectifs attendus doivent etre >= 5',
-                                'Pour petits echantillons, utilisez le test exact de Fisher'
+                                'Les effectifs attendus doivent être >= 5',
+                                'Pour petits échantillons, utilisez le test exact de Fisher'
                             ],
                             warnings: []
                         }
@@ -362,7 +362,7 @@ chi2, p_value = stats.chisquare(observed_freq, expected_freq)`, desc: 'Tests Chi
                         cmd: 'ANOVA',
                         desc: 'Comparer plusieurs groupes',
                         details: {
-                            explanation: 'ANOVA teste si au moins un groupe a une moyenne differente des autres.',
+                            explanation: 'ANOVA teste si au moins un groupe a une moyenne différente des autres.',
                             syntax: '$$F = \\frac{\\text{Variance inter-groupes}}{\\text{Variance intra-groupes}}$$',
                             options: [
                                 { flag: 'One-way ANOVA', desc: 'Un facteur, plusieurs groupes' },
@@ -387,23 +387,23 @@ tukey = pairwise_tukeyhsd(
 print(tukey)`, desc: 'ANOVA et post-hoc' }
                             ],
                             tips: [
-                                'ANOVA suppose: normalite, homogeneite des variances, independance',
-                                'Kruskal-Wallis est l\'alternative non-parametrique'
+                                'ANOVA suppose: normalité, homogénéité des variances, indépendance',
+                                'Kruskal-Wallis est l\'alternative non-paramétrique'
                             ],
-                            warnings: ['Un F significatif ne dit pas QUELS groupes different']
+                            warnings: ['Un F significatif ne dit pas QUELS groupes diffèrent']
                         }
                     },
                     {
-                        cmd: 'Tests non-parametriques',
+                        cmd: 'Tests non-paramétriques',
                         desc: 'Mann-Whitney, Wilcoxon, Kruskal-Wallis',
                         details: {
-                            explanation: 'Tests qui ne supposent pas de distribution particuliere des donnees.',
-                            syntax: 'Basees sur les rangs plutot que les valeurs',
+                            explanation: 'Tests qui ne supposent pas de distribution particulière des données.',
+                            syntax: 'Basées sur les rangs plutôt que les valeurs',
                             options: [
-                                { flag: 'Mann-Whitney U', desc: 'Alternative au t-test independant' },
-                                { flag: 'Wilcoxon signed-rank', desc: 'Alternative au t-test apparie' },
-                                { flag: 'Kruskal-Wallis', desc: 'Alternative a l\'ANOVA' },
-                                { flag: 'Spearman', desc: 'Correlation non-parametrique' }
+                                { flag: 'Mann-Whitney U', desc: 'Alternative au t-test indépendant' },
+                                { flag: 'Wilcoxon signed-rank', desc: 'Alternative au t-test apparié' },
+                                { flag: 'Kruskal-Wallis', desc: 'Alternative à l\'ANOVA' },
+                                { flag: 'Spearman', desc: 'Corrélation non-paramétrique' }
                             ],
                             examples: [
                                 { code: `from scipy import stats
@@ -418,11 +418,11 @@ stat, p_value = stats.wilcoxon(before, after)
 stat, p_value = stats.kruskal(group1, group2, group3)
 
 # Correlation de Spearman
-rho, p_value = stats.spearmanr(x, y)`, desc: 'Tests non-parametriques' }
+rho, p_value = stats.spearmanr(x, y)`, desc: 'Tests non-paramétriques' }
                             ],
                             tips: [
-                                'Utilisez ces tests quand les hypotheses parametriques ne sont pas verifiees',
-                                'Moins puissants que les tests parametriques si les hypotheses sont verifiees'
+                                'Utilisez ces tests quand les hypothèses paramétriques ne sont pas vérifiées',
+                                'Moins puissants que les tests paramétriques si les hypothèses sont vérifiées'
                             ],
                             warnings: []
                         }
@@ -434,20 +434,20 @@ rho, p_value = stats.spearmanr(x, y)`, desc: 'Tests non-parametriques' }
             // ===============================================================
             {
                 id: 'regression',
-                title: 'Regression',
+                title: 'Régression',
                 icon: 'fa-chart-line',
                 color: 'border-l-4 border-purple-500',
                 commands: [
                     {
-                        cmd: 'Regression lineaire simple',
+                        cmd: 'Régression linéaire simple',
                         desc: 'y = a + bx',
                         details: {
-                            explanation: 'Modelise une relation lineaire entre une variable dependante et une independante.',
+                            explanation: 'Modélise une relation linéaire entre une variable dépendante et une indépendante.',
                             syntax: '$$y = \\beta_0 + \\beta_1 x + \\epsilon$$',
                             options: [
                                 { flag: 'Pente (b)', desc: '$$\\beta_1 = \\frac{\\sum(x_i - \\bar{x})(y_i - \\bar{y})}{\\sum(x_i - \\bar{x})^2}$$' },
                                 { flag: 'Intercept (a)', desc: '$$\\beta_0 = \\bar{y} - \\beta_1 \\bar{x}$$' },
-                                { flag: 'Moindres carres', desc: 'Minimise $$\\sum (y_i - \\hat{y}_i)^2$$' }
+                                { flag: 'Moindres carrés', desc: 'Minimise $$\\sum (y_i - \\hat{y}_i)^2$$' }
                             ],
                             examples: [
                                 { code: `from sklearn.linear_model import LinearRegression
@@ -464,25 +464,25 @@ print(f"Pente: {model.coef_[0]}, Intercept: {model.intercept_}")
 # Avec statsmodels (plus de stats)
 X_sm = sm.add_constant(X)  # Ajoute intercept
 model_sm = sm.OLS(y, X_sm).fit()
-print(model_sm.summary())`, desc: 'Regression lineaire simple' }
+print(model_sm.summary())`, desc: 'Régression linéaire simple' }
                             ],
                             tips: [
                                 'statsmodels fournit les p-values et intervalles de confiance',
-                                'Verifiez les hypotheses: linearite, homoscedasticite, normalite des residus'
+                                'Vérifiez les hypothèses: linéarité, homoscédasticité, normalité des résidus'
                             ],
                             warnings: []
                         }
                     },
                     {
-                        cmd: 'Regression lineaire multiple',
+                        cmd: 'Régression linéaire multiple',
                         desc: 'y = b0 + b1*x1 + b2*x2 + ...',
                         details: {
-                            explanation: 'Extension avec plusieurs variables independantes.',
+                            explanation: 'Extension avec plusieurs variables indépendantes.',
                             syntax: '$$y = \\beta_0 + \\sum_{j=1}^{p} \\beta_j x_j + \\epsilon$$',
                             options: [
-                                { flag: 'Coefficients', desc: 'Interpretation: changement de y pour 1 unite de x, autres fixes' },
-                                { flag: 'R2 ajuste', desc: 'Penalise l\'ajout de variables non utiles' },
-                                { flag: 'Multicolinearite', desc: 'Variables X correlees entre elles' }
+                                { flag: 'Coefficients', desc: 'Interprétation: changement de y pour 1 unité de x, autres fixes' },
+                                { flag: 'R2 ajusté', desc: 'Pénalise l\'ajout de variables non utiles' },
+                                { flag: 'Multicolinéarité', desc: 'Variables X corrélées entre elles' }
                             ],
                             examples: [
                                 { code: `import statsmodels.api as sm
@@ -501,25 +501,25 @@ vif_data = pd.DataFrame()
 vif_data["Variable"] = X.columns
 vif_data["VIF"] = [variance_inflation_factor(X.values, i)
                    for i in range(X.shape[1])]
-# VIF > 5-10 indique multicolinearite`, desc: 'Regression multiple avec VIF' }
+# VIF > 5-10 indique multicolinearite`, desc: 'Régression multiple avec VIF' }
                             ],
                             tips: [
-                                'VIF > 10 suggere une multicolinearite problematique',
+                                'VIF > 10 suggère une multicolinéarité problématique',
                                 'Standardisez les variables pour comparer les coefficients'
                             ],
-                            warnings: ['Plus de variables != meilleur modele']
+                            warnings: ['Plus de variables != meilleur modèle']
                         }
                     },
                     {
-                        cmd: 'Regression logistique',
+                        cmd: 'Régression logistique',
                         desc: 'Classification binaire',
                         details: {
-                            explanation: 'Modelise la probabilite d\'appartenance a une classe.',
+                            explanation: 'Modélise la probabilité d\'appartenance à une classe.',
                             syntax: '$$P(Y=1) = \\frac{1}{1 + e^{-(\\beta_0 + \\beta_1 x)}}$$',
                             options: [
                                 { flag: 'Logit', desc: '$$\\log\\frac{p}{1-p} = \\beta_0 + \\beta_1 x$$' },
                                 { flag: 'Odds ratio', desc: '$$e^{\\beta_j}$$ = effet multiplicatif sur les odds' },
-                                { flag: 'Seuil', desc: 'Generalement 0.5 pour classification' }
+                                { flag: 'Seuil', desc: 'Généralement 0.5 pour classification' }
                             ],
                             examples: [
                                 { code: `from sklearn.linear_model import LogisticRegression
@@ -536,26 +536,26 @@ model_sm = sm.Logit(y, X_sm).fit()
 print(model_sm.summary())
 
 # Odds ratios
-odds_ratios = np.exp(model_sm.params)`, desc: 'Regression logistique' }
+odds_ratios = np.exp(model_sm.params)`, desc: 'Régression logistique' }
                             ],
                             tips: [
-                                'Interpretez les coefficients comme log-odds',
+                                'Interprétez les coefficients comme log-odds',
                                 'exp(coef) donne l\'odds ratio'
                             ],
                             warnings: []
                         }
                     },
                     {
-                        cmd: 'Analyse des residus',
-                        desc: 'Diagnostic du modele',
+                        cmd: 'Analyse des résidus',
+                        desc: 'Diagnostic du modèle',
                         details: {
-                            explanation: 'Les residus permettent de verifier les hypotheses du modele.',
+                            explanation: 'Les résidus permettent de vérifier les hypothèses du modèle.',
                             syntax: '$$e_i = y_i - \\hat{y}_i$$',
                             options: [
-                                { flag: 'Normalite', desc: 'QQ-plot, test de Shapiro-Wilk' },
-                                { flag: 'Homoscedasticite', desc: 'Variance constante des residus' },
-                                { flag: 'Independance', desc: 'Pas d\'autocorrelation (Durbin-Watson)' },
-                                { flag: 'Linearite', desc: 'Residus vs fitted sans pattern' }
+                                { flag: 'Normalité', desc: 'QQ-plot, test de Shapiro-Wilk' },
+                                { flag: 'Homoscédasticité', desc: 'Variance constante des résidus' },
+                                { flag: 'Indépendance', desc: 'Pas d\'autocorrélation (Durbin-Watson)' },
+                                { flag: 'Linéarité', desc: 'Résidus vs fitted sans pattern' }
                             ],
                             examples: [
                                 { code: `import matplotlib.pyplot as plt
@@ -579,11 +579,11 @@ stat, p = stats.shapiro(residuals)
 
 # Durbin-Watson (autocorrelation)
 from statsmodels.stats.stattools import durbin_watson
-dw = durbin_watson(residuals)  # ~2 = pas d'autocorrelation`, desc: 'Diagnostic des residus' }
+dw = durbin_watson(residuals)  # ~2 = pas d'autocorrelation`, desc: 'Diagnostic des résidus' }
                             ],
                             tips: [
-                                'Durbin-Watson proche de 2 = pas d\'autocorrelation',
-                                'Pattern en entonnoir dans residus = heteroscedasticite'
+                                'Durbin-Watson proche de 2 = pas d\'autocorrélation',
+                                'Pattern en entonnoir dans résidus = hétéroscédasticité'
                             ],
                             warnings: []
                         }
@@ -595,7 +595,7 @@ dw = durbin_watson(residuals)  # ~2 = pas d'autocorrelation`, desc: 'Diagnostic 
             // ===============================================================
             {
                 id: 'correlation',
-                title: 'Correlation & Covariance',
+                title: 'Corrélation & Covariance',
                 icon: 'fa-link',
                 color: 'border-l-4 border-yellow-500',
                 commands: [
@@ -606,9 +606,9 @@ dw = durbin_watson(residuals)  # ~2 = pas d'autocorrelation`, desc: 'Diagnostic 
                             explanation: 'La covariance mesure comment deux variables varient ensemble.',
                             syntax: '$$\\text{Cov}(X,Y) = E[(X - \\mu_X)(Y - \\mu_Y)]$$',
                             options: [
-                                { flag: 'Cov > 0', desc: 'Les variables evoluent dans le meme sens' },
-                                { flag: 'Cov < 0', desc: 'Les variables evoluent en sens oppose' },
-                                { flag: 'Cov = 0', desc: 'Pas de relation lineaire (pas d\'independance!)' }
+                                { flag: 'Cov > 0', desc: 'Les variables évoluent dans le même sens' },
+                                { flag: 'Cov < 0', desc: 'Les variables évoluent en sens opposé' },
+                                { flag: 'Cov = 0', desc: 'Pas de relation linéaire (pas d\'indépendance!)' }
                             ],
                             examples: [
                                 { code: `import numpy as np
@@ -624,24 +624,24 @@ cov_matrix = np.cov(x, y)
 covariance_xy = np.cov(x, y)[0, 1]  # 1.75`, desc: 'Calcul de covariance' }
                             ],
                             tips: [
-                                'La covariance depend de l\'echelle des variables',
-                                'Utilisez la correlation pour une mesure standardisee'
+                                'La covariance dépend de l\'échelle des variables',
+                                'Utilisez la corrélation pour une mesure standardisée'
                             ],
-                            warnings: ['Cov = 0 n\'implique pas independance (juste pas de relation lineaire)']
+                            warnings: ['Cov = 0 n\'implique pas indépendance (juste pas de relation linéaire)']
                         }
                     },
                     {
-                        cmd: 'Correlation de Pearson',
-                        desc: 'Relation lineaire',
+                        cmd: 'Corrélation de Pearson',
+                        desc: 'Relation linéaire',
                         details: {
-                            explanation: 'Le coefficient de correlation de Pearson mesure la force de la relation lineaire.',
+                            explanation: 'Le coefficient de corrélation de Pearson mesure la force de la relation linéaire.',
                             syntax: '$$r = \\frac{\\text{Cov}(X,Y)}{\\sigma_X \\sigma_Y}$$',
                             options: [
-                                { flag: 'r = 1', desc: 'Correlation positive parfaite' },
-                                { flag: 'r = -1', desc: 'Correlation negative parfaite' },
-                                { flag: 'r = 0', desc: 'Pas de correlation lineaire' },
+                                { flag: 'r = 1', desc: 'Corrélation positive parfaite' },
+                                { flag: 'r = -1', desc: 'Corrélation négative parfaite' },
+                                { flag: 'r = 0', desc: 'Pas de corrélation linéaire' },
                                 { flag: '|r| < 0.3', desc: 'Faible' },
-                                { flag: '0.3 <= |r| < 0.7', desc: 'Moderee' },
+                                { flag: '0.3 <= |r| < 0.7', desc: 'Modérée' },
                                 { flag: '|r| >= 0.7', desc: 'Forte' }
                             ],
                             examples: [
@@ -659,24 +659,24 @@ r, p_value = stats.pearsonr(x, y)
 df.corr()  # pandas
 
 # Coefficient de determination
-r_squared = r ** 2  # 0.56 = 56% de variance expliquee`, desc: 'Correlation de Pearson' }
+r_squared = r ** 2  # 0.56 = 56% de variance expliquee`, desc: 'Corrélation de Pearson' }
                             ],
                             tips: [
-                                'r^2 indique le pourcentage de variance expliquee',
-                                'Correlation != Causalite'
+                                'r^2 indique le pourcentage de variance expliquée',
+                                'Corrélation != Causalité'
                             ],
-                            warnings: ['Sensible aux outliers et suppose une relation lineaire']
+                            warnings: ['Sensible aux outliers et suppose une relation linéaire']
                         }
                     },
                     {
-                        cmd: 'Correlation de Spearman',
+                        cmd: 'Corrélation de Spearman',
                         desc: 'Relation monotone (rangs)',
                         details: {
-                            explanation: 'Correlation de Spearman est basee sur les rangs, detecte les relations monotones non-lineaires.',
+                            explanation: 'Corrélation de Spearman est basée sur les rangs, détecte les relations monotones non-linéaires.',
                             syntax: '$$\\rho = 1 - \\frac{6\\sum d_i^2}{n(n^2-1)}$$',
                             options: [
-                                { flag: 'Rangs', desc: 'Basee sur les rangs, pas les valeurs' },
-                                { flag: 'Monotone', desc: 'Detecte relations monotones (croissantes/decroissantes)' },
+                                { flag: 'Rangs', desc: 'Basée sur les rangs, pas les valeurs' },
+                                { flag: 'Monotone', desc: 'Détecte relations monotones (croissantes/décroissantes)' },
                                 { flag: 'Robuste', desc: 'Moins sensible aux outliers' }
                             ],
                             examples: [
@@ -696,23 +696,23 @@ spearman_rho, _ = stats.spearmanr(x, y)  # 1.0
 tau, _ = stats.kendalltau(x, y)`, desc: 'Spearman vs Pearson' }
                             ],
                             tips: [
-                                'Utilisez Spearman quand la relation n\'est pas strictement lineaire',
-                                'Plus robuste que Pearson pour les donnees ordinales'
+                                'Utilisez Spearman quand la relation n\'est pas strictement linéaire',
+                                'Plus robuste que Pearson pour les données ordinales'
                             ],
                             warnings: []
                         }
                     },
                     {
-                        cmd: 'Correlation vs Causalite',
-                        desc: 'Pieges a eviter',
+                        cmd: 'Corrélation vs Causalité',
+                        desc: 'Pièges à éviter',
                         details: {
-                            explanation: 'Une correlation n\'implique pas une relation de cause a effet.',
-                            syntax: 'Correlation != Causalite',
+                            explanation: 'Une corrélation n\'implique pas une relation de cause à effet.',
+                            syntax: 'Corrélation != Causalité',
                             options: [
-                                { flag: 'Confondeur', desc: 'Variable cachee qui cause les deux' },
-                                { flag: 'Causalite inverse', desc: 'Y cause X, pas X cause Y' },
-                                { flag: 'Coincidence', desc: 'Correlation due au hasard' },
-                                { flag: 'Biais de selection', desc: 'Echantillon non representatif' }
+                                { flag: 'Confondeur', desc: 'Variable cachée qui cause les deux' },
+                                { flag: 'Causalité inverse', desc: 'Y cause X, pas X cause Y' },
+                                { flag: 'Coincidence', desc: 'Corrélation due au hasard' },
+                                { flag: 'Biais de sélection', desc: 'Échantillon non représentatif' }
                             ],
                             examples: [
                                 { code: `# Exemple classique de confondeur:
@@ -726,13 +726,13 @@ tau, _ = stats.kendalltau(x, y)`, desc: 'Spearman vs Pearson' }
 # 4. Difference-in-differences
 
 # Criteres de Bradford Hill:
-# - Force, Coherence, Temporalite, Gradient...`, desc: 'Causalite' }
+# - Force, Coherence, Temporalite, Gradient...`, desc: 'Causalité' }
                             ],
                             tips: [
                                 'Toujours chercher des confondeurs potentiels',
-                                'La temporalite est necessaire mais pas suffisante'
+                                'La temporalité est nécessaire mais pas suffisante'
                             ],
-                            warnings: ['Ne jamais conclure a la causalite sur la seule base de correlation']
+                            warnings: ['Ne jamais conclure à la causalité sur la seule base de corrélation']
                         }
                     }
                 ]
@@ -750,12 +750,12 @@ tau, _ = stats.kendalltau(x, y)`, desc: 'Spearman vs Pearson' }
                         cmd: 'IC pour la moyenne',
                         desc: 'Intervalle de confiance',
                         details: {
-                            explanation: 'L\'IC donne une plage de valeurs plausibles pour le parametre estime.',
+                            explanation: 'L\'IC donne une plage de valeurs plausibles pour le paramètre estimé.',
                             syntax: '$$\\bar{x} \\pm t_{\\alpha/2} \\cdot \\frac{s}{\\sqrt{n}}$$',
                             options: [
                                 { flag: 'IC 95%', desc: 'Niveau de confiance le plus courant' },
-                                { flag: 't-distribution', desc: 'Pour petits echantillons (n < 30)' },
-                                { flag: 'z-distribution', desc: 'Pour grands echantillons (n >= 30)' }
+                                { flag: 't-distribution', desc: 'Pour petits échantillons (n < 30)' },
+                                { flag: 'z-distribution', desc: 'Pour grands échantillons (n >= 30)' }
                             ],
                             examples: [
                                 { code: `from scipy import stats
@@ -779,7 +779,7 @@ ci = stats.t.interval(confidence, df=n-1, loc=mean, scale=se)`, desc: 'IC pour l
                             ],
                             tips: [
                                 'IC plus large = plus d\'incertitude',
-                                'Augmenter n reduit la largeur de l\'IC'
+                                'Augmenter n réduit la largeur de l\'IC'
                             ],
                             warnings: []
                         }
@@ -792,7 +792,7 @@ ci = stats.t.interval(confidence, df=n-1, loc=mean, scale=se)`, desc: 'IC pour l
                             syntax: '$$\\hat{p} \\pm z_{\\alpha/2} \\sqrt{\\frac{\\hat{p}(1-\\hat{p})}{n}}$$',
                             options: [
                                 { flag: 'Wald', desc: 'Formule classique, peut donner des bornes hors [0,1]' },
-                                { flag: 'Wilson', desc: 'Plus precis pour petits n ou p proche de 0/1' },
+                                { flag: 'Wilson', desc: 'Plus précis pour petits n ou p proche de 0/1' },
                                 { flag: 'Clopper-Pearson', desc: 'Exact, conservateur' }
                             ],
                             examples: [
@@ -814,21 +814,21 @@ ci_wald = proportion_confint(successes, n, method='normal')
 ci_exact = proportion_confint(successes, n, method='binom_test')`, desc: 'IC pour proportion' }
                             ],
                             tips: [
-                                'Wilson est recommande pour les petits echantillons',
+                                'Wilson est recommandé pour les petits échantillons',
                                 'Wald peut donner des IC hors [0,1]'
                             ],
                             warnings: []
                         }
                     },
                     {
-                        cmd: 'Taille d\'echantillon',
-                        desc: 'Calculer n necessaire',
+                        cmd: 'Taille d\'échantillon',
+                        desc: 'Calculer n nécessaire',
                         details: {
-                            explanation: 'Determiner la taille d\'echantillon pour une precision souhaitee.',
+                            explanation: 'Déterminer la taille d\'échantillon pour une précision souhaitée.',
                             syntax: '$$n = \\left(\\frac{z_{\\alpha/2} \\cdot \\sigma}{E}\\right)^2$$',
                             options: [
-                                { flag: 'E', desc: 'Marge d\'erreur souhaitee' },
-                                { flag: 'sigma', desc: 'Ecart-type (estime ou connu)' },
+                                { flag: 'E', desc: 'Marge d\'erreur souhaitée' },
+                                { flag: 'sigma', desc: 'Écart-type (estimé ou connu)' },
                                 { flag: 'z', desc: '1.96 pour 95%, 2.58 pour 99%' }
                             ],
                             examples: [
@@ -849,7 +849,7 @@ p = 0.5  # cas le plus conservateur
 margin_error = 0.05  # 5%
 
 n = (z ** 2) * p * (1-p) / (margin_error ** 2)
-n = math.ceil(n)  # 385`, desc: 'Calcul de taille d\'echantillon' }
+n = math.ceil(n)  # 385`, desc: 'Calcul de taille d\'échantillon' }
                             ],
                             tips: [
                                 'p = 0.5 donne la taille maximale pour une proportion',
@@ -865,20 +865,20 @@ n = math.ceil(n)  # 385`, desc: 'Calcul de taille d\'echantillon' }
             // ===============================================================
             {
                 id: 'model-diagnostic',
-                title: 'Diagnostic des Modeles',
+                title: 'Diagnostic des Modèles',
                 icon: 'fa-stethoscope',
                 color: 'border-l-4 border-red-500',
                 commands: [
                     {
-                        cmd: 'Homoscedasticite',
+                        cmd: 'Homoscédasticité',
                         desc: 'Variance constante',
                         details: {
-                            explanation: 'Hypothese que la variance des erreurs est constante pour toutes les valeurs de X.',
+                            explanation: 'Hypothèse que la variance des erreurs est constante pour toutes les valeurs de X.',
                             syntax: '$$\\text{Var}(\\epsilon_i) = \\sigma^2 \\quad \\forall i$$',
                             options: [
-                                { flag: 'Homoscedasticite', desc: 'Variance constante (souhaite)' },
-                                { flag: 'Heteroscedasticite', desc: 'Variance non constante (probleme)' },
-                                { flag: 'Test de Breusch-Pagan', desc: 'Test formel d\'heteroscedasticite' }
+                                { flag: 'Homoscédasticité', desc: 'Variance constante (souhaite)' },
+                                { flag: 'Hétéroscédasticité', desc: 'Variance non constante (problème)' },
+                                { flag: 'Test de Breusch-Pagan', desc: 'Test formel d\'hétéroscédasticité' }
                             ],
                             examples: [
                                 { code: `import statsmodels.api as sm
@@ -897,25 +897,25 @@ if bp_test[1] < 0.05:
 # Solutions:
 # 1. Transformation log
 # 2. Erreurs standards robustes (HC)
-model_robust = sm.OLS(y, X).fit(cov_type='HC3')`, desc: 'Test d\'homoscedasticite' }
+model_robust = sm.OLS(y, X).fit(cov_type='HC3')`, desc: 'Test d\'homoscédasticité' }
                             ],
                             tips: [
-                                'Graphique residus vs fitted: pattern en entonnoir = heteroscedasticite',
-                                'HC3 est recommande pour les erreurs robustes'
+                                'Graphique résidus vs fitted: pattern en entonnoir = hétéroscédasticité',
+                                'HC3 est recommandé pour les erreurs robustes'
                             ],
                             warnings: []
                         }
                     },
                     {
-                        cmd: 'Normalite des residus',
-                        desc: 'Test de normalite',
+                        cmd: 'Normalité des résidus',
+                        desc: 'Test de normalité',
                         details: {
-                            explanation: 'Verifier que les residus suivent une distribution normale.',
+                            explanation: 'Vérifier que les résidus suivent une distribution normale.',
                             syntax: '$$\\epsilon_i \\sim \\mathcal{N}(0, \\sigma^2)$$',
                             options: [
                                 { flag: 'QQ-plot', desc: 'Visualisation: points sur la diagonale' },
                                 { flag: 'Shapiro-Wilk', desc: 'Test formel, puissant pour n < 50' },
-                                { flag: 'Kolmogorov-Smirnov', desc: 'Alternative pour grands echantillons' }
+                                { flag: 'Kolmogorov-Smirnov', desc: 'Alternative pour grands échantillons' }
                             ],
                             examples: [
                                 { code: `from scipy import stats
@@ -934,10 +934,10 @@ if p_value > 0.05:
     print("Residus normalement distribues")
 
 # Test de Jarque-Bera
-jb_stat, jb_p, skew, kurt = stats.jarque_bera(residuals)`, desc: 'Tests de normalite' }
+jb_stat, jb_p, skew, kurt = stats.jarque_bera(residuals)`, desc: 'Tests de normalité' }
                             ],
                             tips: [
-                                'La normalite est moins critique pour grands echantillons (TCL)',
+                                'La normalité est moins critique pour grands échantillons (TCL)',
                                 'Shapiro-Wilk est le plus puissant pour petits n'
                             ],
                             warnings: []
@@ -947,11 +947,11 @@ jb_stat, jb_p, skew, kurt = stats.jarque_bera(residuals)`, desc: 'Tests de norma
                         cmd: 'Points influents et outliers',
                         desc: 'Levier, Cook\'s D',
                         details: {
-                            explanation: 'Identifier les observations qui influencent fortement le modele.',
+                            explanation: 'Identifier les observations qui influencent fortement le modèle.',
                             syntax: '$$D_i = \\frac{e_i^2}{p \\cdot MSE} \\cdot \\frac{h_{ii}}{(1-h_{ii})^2}$$',
                             options: [
-                                { flag: 'Levier (h_ii)', desc: 'Influence de x_i sur sa propre prediction' },
-                                { flag: 'Residus studentises', desc: 'Residus standardises avec variance estimee sans l\'observation' },
+                                { flag: 'Levier (h_ii)', desc: 'Influence de x_i sur sa propre prédiction' },
+                                { flag: 'Résidus studentisés', desc: 'Résidus standardisés avec variance estimée sans l\'observation' },
                                 { flag: 'Distance de Cook', desc: 'Influence globale sur tous les coefficients' }
                             ],
                             examples: [
@@ -977,10 +977,10 @@ student_resid = influence.resid_studentized_external
 influential = np.where(cooks_d > 4/len(y))[0]`, desc: 'Points influents' }
                             ],
                             tips: [
-                                'Un point peut etre outlier en X (levier) ou en Y (residu)',
-                                'Cook\'s D > 1 suggere un point tres influent'
+                                'Un point peut être outlier en X (levier) ou en Y (résidu)',
+                                'Cook\'s D > 1 suggère un point très influent'
                             ],
-                            warnings: ['Ne supprimez pas systematiquement les outliers sans justification']
+                            warnings: ['Ne supprimez pas systématiquement les outliers sans justification']
                         }
                     }
                 ]
@@ -990,22 +990,22 @@ influential = np.where(cooks_d > 4/len(y))[0]`, desc: 'Points influents' }
             // ===============================================================
             {
                 id: 'metrics',
-                title: 'Metriques de Performance',
+                title: 'Métriques de Performance',
                 icon: 'fa-bullseye',
                 color: 'border-l-4 border-orange-500',
                 commands: [
                     {
-                        cmd: 'Metriques de regression',
+                        cmd: 'Métriques de régression',
                         desc: 'MSE, RMSE, MAE, R2',
                         details: {
-                            explanation: 'Metriques pour evaluer les modeles de regression.',
+                            explanation: 'Métriques pour évaluer les modèles de régression.',
                             syntax: '$$R^2 = 1 - \\frac{SS_{res}}{SS_{tot}} = 1 - \\frac{\\sum(y_i - \\hat{y}_i)^2}{\\sum(y_i - \\bar{y})^2}$$',
                             options: [
-                                { flag: 'MSE', desc: '$$\\frac{1}{n}\\sum(y - \\hat{y})^2$$ - penalise fortement les grandes erreurs' },
-                                { flag: 'RMSE', desc: '$$\\sqrt{MSE}$$ - meme unite que y' },
+                                { flag: 'MSE', desc: '$$\\frac{1}{n}\\sum(y - \\hat{y})^2$$ - pénalise fortement les grandes erreurs' },
+                                { flag: 'RMSE', desc: '$$\\sqrt{MSE}$$ - même unité que y' },
                                 { flag: 'MAE', desc: '$$\\frac{1}{n}\\sum|y - \\hat{y}|$$ - robuste aux outliers' },
-                                { flag: 'R2', desc: 'Proportion de variance expliquee [0,1]' },
-                                { flag: 'R2 ajuste', desc: 'Penalise l\'ajout de variables' },
+                                { flag: 'R2', desc: 'Proportion de variance expliquée [0,1]' },
+                                { flag: 'R2 ajusté', desc: 'Pénalise l\'ajout de variables' },
                                 { flag: 'MAPE', desc: '$$\\frac{100}{n}\\sum|\\frac{y - \\hat{y}}{y}|$$ - erreur en %' }
                             ],
                             examples: [
@@ -1021,26 +1021,26 @@ mae = mean_absolute_error(y_true, y_pred)     # 1.0
 r2 = r2_score(y_true, y_pred)                 # 0.80
 
 # MAPE
-mape = np.mean(np.abs((y_true - y_pred) / y_true)) * 100`, desc: 'Metriques regression' }
+mape = np.mean(np.abs((y_true - y_pred) / y_true)) * 100`, desc: 'Métriques régression' }
                             ],
                             tips: [
                                 'RMSE est plus sensible aux grandes erreurs que MAE',
-                                'R2 peut etre negatif si le modele est pire que la moyenne'
+                                'R2 peut être négatif si le modèle est pire que la moyenne'
                             ],
                             warnings: []
                         }
                     },
                     {
-                        cmd: 'Metriques de classification',
+                        cmd: 'Métriques de classification',
                         desc: 'Accuracy, Precision, Recall, F1',
                         details: {
-                            explanation: 'Metriques pour evaluer les modeles de classification.',
+                            explanation: 'Métriques pour évaluer les modèles de classification.',
                             syntax: '$$F_1 = 2 \\cdot \\frac{\\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}$$',
                             options: [
                                 { flag: 'Accuracy', desc: '$$\\frac{TP + TN}{Total}$$ - taux global' },
-                                { flag: 'Precision', desc: '$$\\frac{TP}{TP + FP}$$ - parmi les positifs predits' },
+                                { flag: 'Precision', desc: '$$\\frac{TP}{TP + FP}$$ - parmi les positifs prédits' },
                                 { flag: 'Recall (Sensitivity)', desc: '$$\\frac{TP}{TP + FN}$$ - parmi les vrais positifs' },
-                                { flag: 'Specificity', desc: '$$\\frac{TN}{TN + FP}$$ - parmi les vrais negatifs' },
+                                { flag: 'Specificity', desc: '$$\\frac{TN}{TN + FP}$$ - parmi les vrais négatifs' },
                                 { flag: 'F1-score', desc: 'Moyenne harmonique precision/recall' }
                             ],
                             examples: [
@@ -1059,24 +1059,24 @@ f1 = f1_score(y_true, y_pred)             # 0.75
 print(classification_report(y_true, y_pred))
 
 # Matrice de confusion
-cm = confusion_matrix(y_true, y_pred)`, desc: 'Metriques classification' }
+cm = confusion_matrix(y_true, y_pred)`, desc: 'Métriques classification' }
                             ],
                             tips: [
-                                'Classes desequilibrees: utilisez F1 plutot qu\'accuracy',
-                                'Precision importante si FP couteux, Recall si FN couteux'
+                                'Classes déséquilibrées: utilisez F1 plutôt qu\'accuracy',
+                                'Précision importante si FP coûteux, Recall si FN coûteux'
                             ],
                             warnings: []
                         }
                     },
                     {
                         cmd: 'Courbe ROC et AUC',
-                        desc: 'Performance a tous les seuils',
+                        desc: 'Performance à tous les seuils',
                         details: {
-                            explanation: 'La courbe ROC montre le compromis entre sensibilite et specificite.',
+                            explanation: 'La courbe ROC montre le compromis entre sensibilité et spécificité.',
                             syntax: 'AUC = Aire sous la courbe ROC [0.5, 1]',
                             options: [
                                 { flag: 'ROC', desc: 'TPR (Recall) vs FPR (1-Specificity)' },
-                                { flag: 'AUC = 0.5', desc: 'Classificateur aleatoire' },
+                                { flag: 'AUC = 0.5', desc: 'Classificateur aléatoire' },
                                 { flag: 'AUC = 1', desc: 'Classificateur parfait' },
                                 { flag: 'AUC ~ 0.7-0.8', desc: 'Acceptable' },
                                 { flag: 'AUC > 0.9', desc: 'Excellent' }
@@ -1103,7 +1103,7 @@ plt.legend()
 auc_score = roc_auc_score(y_test, y_proba)`, desc: 'ROC et AUC' }
                             ],
                             tips: [
-                                'AUC est independant du seuil de classification',
+                                'AUC est indépendant du seuil de classification',
                                 'Pour multi-classe, utilisez One-vs-Rest ou One-vs-One'
                             ],
                             warnings: []
@@ -1116,20 +1116,20 @@ auc_score = roc_auc_score(y_test, y_proba)`, desc: 'ROC et AUC' }
             // ===============================================================
             {
                 id: 'multivariate',
-                title: 'Analyse Multivariee',
+                title: 'Analyse Multivariée',
                 icon: 'fa-cubes',
                 color: 'border-l-4 border-teal-500',
                 commands: [
                     {
                         cmd: 'Analyse en Composantes Principales',
-                        desc: 'PCA - Reduction de dimension',
+                        desc: 'PCA - Réduction de dimension',
                         details: {
-                            explanation: 'PCA projette les donnees sur les axes de variance maximale.',
+                            explanation: 'PCA projette les données sur les axes de variance maximale.',
                             syntax: '$$\\text{max } w^T \\Sigma w \\quad \\text{s.t. } \\|w\\| = 1$$',
                             options: [
                                 { flag: 'Composantes', desc: 'Vecteurs propres de la matrice de covariance' },
-                                { flag: 'Variance expliquee', desc: 'Valeurs propres / somme des valeurs propres' },
-                                { flag: 'Loadings', desc: 'Correlation entre variables et composantes' }
+                                { flag: 'Variance expliquée', desc: 'Valeurs propres / somme des valeurs propres' },
+                                { flag: 'Loadings', desc: 'Corrélation entre variables et composantes' }
                             ],
                             examples: [
                                 { code: `from sklearn.decomposition import PCA
@@ -1161,14 +1161,14 @@ loadings = pca.components_`, desc: 'PCA en Python' }
                     },
                     {
                         cmd: 'Clustering K-Means',
-                        desc: 'Regroupement non supervise',
+                        desc: 'Regroupement non supervisé',
                         details: {
-                            explanation: 'K-Means partitionne les donnees en k clusters en minimisant l\'inertie.',
+                            explanation: 'K-Means partitionne les données en k clusters en minimisant l\'inertie.',
                             syntax: '$$\\text{min } \\sum_{i=1}^{k} \\sum_{x \\in C_i} \\|x - \\mu_i\\|^2$$',
                             options: [
-                                { flag: 'Inertie', desc: 'Somme des distances au centroide' },
+                                { flag: 'Inertie', desc: 'Somme des distances au centroïde' },
                                 { flag: 'Elbow method', desc: 'Choisir k ou l\'inertie se stabilise' },
-                                { flag: 'Silhouette', desc: 'Mesure de qualite des clusters [-1, 1]' }
+                                { flag: 'Silhouette', desc: 'Mesure de qualité des clusters [-1, 1]' }
                             ],
                             examples: [
                                 { code: `from sklearn.cluster import KMeans
@@ -1193,18 +1193,18 @@ for k in range(2, 11):
 best_k = K_range[np.argmax(scores)]`, desc: 'K-Means et choix de k' }
                             ],
                             tips: [
-                                'Standardiser les donnees avant clustering',
-                                'Silhouette proche de 1 = clusters bien separes'
+                                'Standardiser les données avant clustering',
+                                'Silhouette proche de 1 = clusters bien séparés'
                             ],
-                            warnings: ['K-Means suppose des clusters spheriques']
+                            warnings: ['K-Means suppose des clusters sphériques']
                         }
                     },
                     {
                         cmd: 'MANOVA',
-                        desc: 'ANOVA multivariee',
+                        desc: 'ANOVA multivariée',
                         details: {
-                            explanation: 'MANOVA teste si les groupes different sur plusieurs variables dependantes.',
-                            syntax: 'Test simultanee sur plusieurs variables Y',
+                            explanation: 'MANOVA teste si les groupes diffèrent sur plusieurs variables dépendantes.',
+                            syntax: 'Test simultané sur plusieurs variables Y',
                             options: [
                                 { flag: 'Wilks\' Lambda', desc: 'Statistique de test la plus courante' },
                                 { flag: 'Pillai\'s Trace', desc: 'Plus robuste aux violations' },
@@ -1229,22 +1229,22 @@ print(maov.mv_test())
 # Wilks' lambda, Pillai's trace, etc.`, desc: 'MANOVA' }
                             ],
                             tips: [
-                                'Suivez d\'ANOVA separees si MANOVA significative',
-                                'Verifiez l\'homogeneite des matrices de covariance'
+                                'Suivez d\'ANOVA séparées si MANOVA significative',
+                                'Vérifiez l\'homogénéité des matrices de covariance'
                             ],
                             warnings: []
                         }
                     },
                     {
                         cmd: 'Analyse Discriminante',
-                        desc: 'LDA - Classification supervisee',
+                        desc: 'LDA - Classification supervisée',
                         details: {
-                            explanation: 'LDA trouve les axes qui maximisent la separation entre classes.',
+                            explanation: 'LDA trouve les axes qui maximisent la séparation entre classes.',
                             syntax: '$$\\text{max } \\frac{w^T S_B w}{w^T S_W w}$$',
                             options: [
                                 { flag: 'S_B', desc: 'Matrice de variance inter-classes' },
                                 { flag: 'S_W', desc: 'Matrice de variance intra-classes' },
-                                { flag: 'Reduction', desc: 'Max k-1 composantes pour k classes' }
+                                { flag: 'Réduction', desc: 'Max k-1 composantes pour k classes' }
                             ],
                             examples: [
                                 { code: `from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
@@ -1262,7 +1262,7 @@ X_lda = lda_dim.fit_transform(X, y)
 print(lda_dim.explained_variance_ratio_)`, desc: 'LDA en Python' }
                             ],
                             tips: [
-                                'LDA est supervisee (utilise les labels), PCA non',
+                                'LDA est supervisée (utilise les labels), PCA non',
                                 'LDA suppose des distributions normales par classe'
                             ],
                             warnings: []

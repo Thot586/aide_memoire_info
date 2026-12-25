@@ -505,7 +505,7 @@ pairwise.wilcox.test(mtcars$mpg, mtcars$cyl,
 # Vérifier homogénéité des variances
 bartlett.test(mpg ~ factor(cyl), data = mtcars)`, desc: 'ANOVA et post-hoc' }
                             ],
-                            tips: ['Tukey HSD corrige pour comparaisons multiples', 'Kruskal-Wallis si non-normalité'],
+                            tips: ['Tukey HSD corrigé pour comparaisons multiples', 'Kruskal-Wallis si non-normalité'],
                             warnings: ['ANOVA dit SI différence, pas OÙ - utiliser post-hoc']
                         }
                     },
@@ -2793,14 +2793,14 @@ generate_model_report(model, test_data, "Species", task = "classification")`, de
                 color: 'border-l-4 border-yellow-500',
                 commands: [
                     {
-                        cmd: 'Creer un explainer DALEX',
+                        cmd: 'Créer un explainer DALEX',
                         desc: 'explain(), model, data, y',
                         details: {
-                            explanation: 'DALEX (Descriptive mAchine Learning EXplanations) est un framework unifie pour expliquer tout type de modele ML en R.',
+                            explanation: 'DALEX (Descriptive mAchine Learning EXplanations) est un framework unifié pour expliquer tout type de modèle ML en R.',
                             syntax: 'explain(model, data = X, y = y, label = "Model Name")',
                             options: [
-                                { flag: 'model', desc: 'Modele entraine (rf, xgb, glm, etc.)' },
-                                { flag: 'data', desc: 'Donnees sans la cible' },
+                                { flag: 'model', desc: 'Modèle entraîné (rf, xgb, glm, etc.)' },
+                                { flag: 'data', desc: 'Données sans la cible' },
                                 { flag: 'y', desc: 'Variable cible (vecteur)' },
                                 { flag: 'label', desc: 'Nom pour les graphiques' }
                             ],
@@ -2826,10 +2826,10 @@ explainer_rf <- explain(
 )
 
 # Afficher resume
-explainer_rf`, desc: 'Creer explainer DALEX' }
+explainer_rf`, desc: 'Créer explainer DALEX' }
                             ],
-                            tips: ['DALEX fonctionne avec tous les modeles ML', 'explain() cree un objet reutilisable'],
-                            warnings: ['La cible y doit etre numerique pour regression/binaire']
+                            tips: ['DALEX fonctionne avec tous les modèles ML', 'explain() crée un objet réutilisable'],
+                            warnings: ['La cible y doit être numérique pour régression/binaire']
                         }
                     },
                     {
@@ -2841,7 +2841,7 @@ explainer_rf`, desc: 'Creer explainer DALEX' }
                             options: [
                                 { flag: 'type', desc: '"variable_importance" ou "ratio"' },
                                 { flag: 'N', desc: 'Nombre de permutations' },
-                                { flag: 'B', desc: 'Nombre de repetitions' }
+                                { flag: 'B', desc: 'Nombre de répétitions' }
                             ],
                             examples: [
                                 { code: `library(DALEX)
@@ -2865,18 +2865,18 @@ plot(vi_detailed, show_boxplots = TRUE)
 # vi_comparison <- model_parts(explainer_rf, explainer_glm)
 # plot(vi_comparison)`, desc: 'Importance globale' }
                             ],
-                            tips: ['Permutation importance est model-agnostic', 'Comparer plusieurs modeles sur le meme plot'],
-                            warnings: ['Peut etre lent sur grands datasets']
+                            tips: ['Permutation importance est model-agnostic', 'Comparer plusieurs modèles sur le même plot'],
+                            warnings: ['Peut être lent sur grands datasets']
                         }
                     },
                     {
-                        cmd: 'Expliquer une prediction locale',
+                        cmd: 'Expliquer une prédiction locale',
                         desc: 'predict_parts(), break_down, shap',
                         details: {
-                            explanation: 'Expliquer pourquoi le modele a fait une prediction specifique pour une observation.',
+                            explanation: 'Expliquer pourquoi le modèle a fait une prédiction spécifique pour une observation.',
                             syntax: 'predict_parts(explainer, new_observation, type = "break_down")',
                             options: [
-                                { flag: 'type = "break_down"', desc: 'Decomposition additive' },
+                                { flag: 'type = "break_down"', desc: 'Décomposition additive' },
                                 { flag: 'type = "shap"', desc: 'Valeurs SHAP' },
                                 { flag: 'type = "oscillations"', desc: 'Importance locale' }
                             ],
@@ -2912,15 +2912,15 @@ for (i in 1:3) {
   print(plot(pp) + ggtitle(paste("Observation", i)))
 }`, desc: 'Explications locales' }
                             ],
-                            tips: ['Break-down est deterministe, SHAP moyenne sur permutations', 'SHAP plus robuste mais plus lent'],
-                            warnings: ['SHAP necessite B > 20 pour stabilite']
+                            tips: ['Break-down est déterministe, SHAP moyenne sur permutations', 'SHAP plus robuste mais plus lent'],
+                            warnings: ['SHAP nécessite B > 20 pour stabilité']
                         }
                     },
                     {
                         cmd: 'Profiler les features',
                         desc: 'model_profile(), partial_dependence',
                         details: {
-                            explanation: 'Visualiser comment une feature affecte la prediction en moyenne (Partial Dependence Plots).',
+                            explanation: 'Visualiser comment une feature affecte la prédiction en moyenne (Partial Dependence Plots).',
                             syntax: 'model_profile(explainer, variables = "feature")',
                             options: [
                                 { flag: 'type = "partial"', desc: 'PDP classique' },
@@ -2960,18 +2960,18 @@ pdp_2d <- model_profile(
   type = "partial"
 )`, desc: 'Profile des features' }
                             ],
-                            tips: ['ALE plus robuste que PDP si features correlees', 'groups pour interactions simples'],
-                            warnings: ['PDP assume independance des features']
+                            tips: ['ALE plus robuste que PDP si features corrélées', 'groups pour interactions simples'],
+                            warnings: ['PDP assume indépendance des features']
                         }
                     },
                     {
                         cmd: 'Utiliser LIME pour explications',
                         desc: 'lime::explain(), lime::lime()',
                         details: {
-                            explanation: 'LIME explique localement en approximant par un modele simple (lineaire) autour de observation.',
+                            explanation: 'LIME explique localement en approximant par un modèle simple (linéaire) autour de observation.',
                             syntax: 'lime(training_data, model) puis explain(new_obs)',
                             options: [
-                                { flag: 'n_features', desc: 'Nombre de features a afficher' },
+                                { flag: 'n_features', desc: 'Nombre de features à afficher' },
                                 { flag: 'n_permutations', desc: 'Nombre de perturbations' },
                                 { flag: 'kernel_width', desc: 'Largeur du kernel' }
                             ],
@@ -3014,7 +3014,7 @@ explanation_single <- explain(
 )
 plot_features(explanation_single)`, desc: 'LIME en R' }
                             ],
-                            tips: ['LIME est model-agnostic', 'Interpreter les poids comme importance locale'],
+                            tips: ['LIME est model-agnostic', 'Interpréter les poids comme importance locale'],
                             warnings: ['Explications peuvent varier entre runs']
                         }
                     },
@@ -3022,7 +3022,7 @@ plot_features(explanation_single)`, desc: 'LIME en R' }
                         cmd: 'Calculer Shapley avec iml',
                         desc: 'iml::Shapley, iml::FeatureEffects',
                         details: {
-                            explanation: 'Le package iml offre une interface unifiee pour interpretabilite incluant Shapley et effets des features.',
+                            explanation: 'Le package iml offre une interface unifiée pour interprétabilité incluant Shapley et effets des features.',
                             syntax: 'Shapley$new(predictor, x.interest)',
                             options: [
                                 { flag: 'Shapley', desc: 'Valeurs Shapley locales' },
@@ -3064,15 +3064,15 @@ plot(effects)
 ice <- FeatureEffect$new(predictor, feature = "hp", method = "ice")
 plot(ice)`, desc: 'iml pour XAI' }
                             ],
-                            tips: ['iml integre plusieurs methodes XAI', 'FeatureImp = permutation importance'],
-                            warnings: ['Shapley peut etre lent (exponentiel en features)']
+                            tips: ['iml intègre plusieurs méthodes XAI', 'FeatureImp = permutation importance'],
+                            warnings: ['Shapley peut être lent (exponentiel en features)']
                         }
                     },
                     {
                         cmd: 'Visualiser avec flashlight',
                         desc: 'flashlight(), light_importance()',
                         details: {
-                            explanation: 'flashlight offre des outils XAI model-agnostic avec une API simple et coherente.',
+                            explanation: 'flashlight offre des outils XAI model-agnostic avec une API simple et cohérente.',
                             syntax: 'flashlight(model, data, y, predict_function)',
                             options: [
                                 { flag: 'light_importance', desc: 'Importance des features' },
@@ -3118,8 +3118,8 @@ plot(bd)
 # fls <- multiflashlight(list(fl, fl_glm))
 # plot(light_importance(fls))`, desc: 'flashlight XAI' }
                             ],
-                            tips: ['flashlight ideal pour comparaison de modeles', 'API coherente pour toutes les methodes'],
-                            warnings: ['Definir predict_function pour modeles personnalises']
+                            tips: ['flashlight idéal pour comparaison de modèles', 'API cohérente pour toutes les méthodes'],
+                            warnings: ['Définir predict_function pour modèles personnalisés']
                         }
                     }
                 ]

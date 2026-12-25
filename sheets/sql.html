@@ -526,7 +526,7 @@
                             examples: [
                                 { code: 'SELECT MIN(prix), MAX(prix) FROM produits', desc: 'Prix min et max' },
                                 { code: 'SELECT MIN(date_commande) AS premiere,\n       MAX(date_commande) AS derniere\nFROM commandes', desc: 'Première et dernière commande' },
-                                { code: 'SELECT categorie,\n  MIN(prix) AS moins_cher,\n  MAX(prix) AS plus_cher\nFROM produits\nGROUP BY categorie', desc: 'Extremes par catégorie' }
+                                { code: 'SELECT categorie,\n  MIN(prix) AS moins_cher,\n  MAX(prix) AS plus_cher\nFROM produits\nGROUP BY categorie', desc: 'Extrêmes par catégorie' }
                             ],
                             tips: ['MIN/MAX sur texte = ordre alphabétique', 'Pour obtenir la ligne complète, utilisez ORDER BY + LIMIT 1'],
                             warnings: []

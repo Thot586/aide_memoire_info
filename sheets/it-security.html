@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Aide-memoire Securite Informatique : CIA triad, authentification, OWASP, securite reseau et application.">
-    <title>Securite Informatique - IT Cheatsheets</title>
+    <meta name="description" content="Aide-mémoire Sécurité Informatique : CIA triad, authentification, OWASP, sécurité réseau et application.">
+    <title>Sécurité Informatique - IT Cheatsheets</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/styles.css">
@@ -28,8 +28,8 @@
                 <div class="inline-flex items-center justify-center w-16 h-16 rounded-xl bg-red-500/20 mb-4 icon-glow">
                     <i class="fas fa-shield-alt text-3xl text-red-400"></i>
                 </div>
-                <h1 class="text-3xl font-bold mb-2 gradient-text">Securite Informatique</h1>
-                <p class="text-slate-400">CIA triad, authentification, OWASP, securite reseau</p>
+                <h1 class="text-3xl font-bold mb-2 gradient-text">Sécurité Informatique</h1>
+                <p class="text-slate-400">CIA triad, authentification, OWASP, sécurité réseau</p>
             </div>
         </div>
     </header>
@@ -71,30 +71,30 @@
                 commands: [
                     {
                         cmd: 'CIA Triad',
-                        desc: 'Confidentialite, Integrite, Disponibilite',
+                        desc: 'Confidentialité, Intégrité, Disponibilité',
                         details: {
-                            explanation: 'Les trois piliers fondamentaux de la securite de l\'information.',
+                            explanation: 'Les trois piliers fondamentaux de la sécurité de l\'information.',
                             syntax: 'Confidentiality + Integrity + Availability',
                             options: [
-                                { flag: 'Confidentialite', desc: 'Seuls les autorises accedent aux donnees' },
-                                { flag: 'Integrite', desc: 'Donnees non modifiees sans autorisation' },
-                                { flag: 'Disponibilite', desc: 'Systeme accessible quand necessaire' }
+                                { flag: 'Confidentialité', desc: 'Seuls les autorisés accèdent aux données' },
+                                { flag: 'Intégrité', desc: 'Données non modifiées sans autorisation' },
+                                { flag: 'Disponibilité', desc: 'Système accessible quand nécessaire' }
                             ],
                             examples: [
                                 { code: '# Confidentialite: chiffrement, controle d\'acces\n# Integrite: hachage, signatures, checksums\n# Disponibilite: redondance, backups, DDoS protection', desc: 'CIA en pratique' }
                             ],
-                            tips: ['Equilibrer les trois selon le contexte']
+                            tips: ['Équilibrer les trois selon le contexte']
                         }
                     },
                     {
                         cmd: 'AAA Framework',
                         desc: 'Authentication, Authorization, Accounting',
                         details: {
-                            explanation: 'Framework pour controler et auditer les acces.',
+                            explanation: 'Framework pour contrôler et auditer les accès.',
                             syntax: 'Authn -> Authz -> Audit',
                             options: [
-                                { flag: 'Authentication', desc: 'Verifier l\'identite (qui?)' },
-                                { flag: 'Authorization', desc: 'Verifier les permissions (quoi?)' },
+                                { flag: 'Authentication', desc: 'Vérifier l\'identité (qui?)' },
+                                { flag: 'Authorization', desc: 'Vérifier les permissions (quoi?)' },
                                 { flag: 'Accounting', desc: 'Tracer les actions (quand?)' }
                             ],
                             examples: [
@@ -105,43 +105,43 @@
                     },
                     {
                         cmd: 'Defense in Depth',
-                        desc: 'Securite en couches',
+                        desc: 'Sécurité en couches',
                         details: {
-                            explanation: 'Plusieurs couches de securite pour proteger les actifs.',
+                            explanation: 'Plusieurs couches de sécurité pour protéger les actifs.',
                             syntax: 'Layer1 -> Layer2 -> Layer3 -> Asset',
                             options: [
-                                { flag: 'Perimetre', desc: 'Firewall, WAF' },
-                                { flag: 'Reseau', desc: 'Segmentation, IDS' },
+                                { flag: 'Périmètre', desc: 'Firewall, WAF' },
+                                { flag: 'Réseau', desc: 'Segmentation, IDS' },
                                 { flag: 'Application', desc: 'Input validation, auth' },
-                                { flag: 'Donnees', desc: 'Chiffrement, backups' }
+                                { flag: 'Données', desc: 'Chiffrement, backups' }
                             ],
                             examples: [
-                                { code: '# Couches de defense pour une app web:\n# 1. CDN/WAF - filtre DDoS, bots\n# 2. Firewall - ports 80/443 uniquement\n# 3. App server - input validation\n# 4. Database - chiffrement at rest', desc: 'Defense en profondeur' }
+                                { code: '# Couches de defense pour une app web:\n# 1. CDN/WAF - filtre DDoS, bots\n# 2. Firewall - ports 80/443 uniquement\n# 3. App server - input validation\n# 4. Database - chiffrement at rest', desc: 'Défense en profondeur' }
                             ],
-                            tips: ['Ne pas se fier a une seule mesure']
+                            tips: ['Ne pas se fier à une seule mesure']
                         }
                     },
                     {
                         cmd: 'Least Privilege',
-                        desc: 'Privileges minimaux',
+                        desc: 'Privilèges minimaux',
                         details: {
-                            explanation: 'Accorder uniquement les permissions strictement necessaires.',
+                            explanation: 'Accorder uniquement les permissions strictement nécessaires.',
                             syntax: 'Grant minimum required access',
                             options: [
-                                { flag: 'Need to know', desc: 'Acces aux donnees necessaires' },
+                                { flag: 'Need to know', desc: 'Accès aux données nécessaires' },
                                 { flag: 'Role-based', desc: 'RBAC pour grouper' }
                             ],
                             examples: [
                                 { code: '# BON\nuser.permissions = [\n    "orders:read",\n    "orders:create",\n    "profile:update"\n]', desc: 'Least privilege' }
                             ],
-                            tips: ['Revue reguliere des permissions']
+                            tips: ['Revue régulière des permissions']
                         }
                     },
                     {
                         cmd: 'Zero Trust',
                         desc: 'Ne jamais faire confiance',
                         details: {
-                            explanation: 'Aucune confiance implicite, verification continue.',
+                            explanation: 'Aucune confiance implicite, vérification continue.',
                             syntax: 'Never trust, always verify',
                             options: [
                                 { flag: 'Verify explicitly', desc: 'Toujours authentifier' },
@@ -150,7 +150,7 @@
                             examples: [
                                 { code: '# Principes Zero Trust:\n# - Pas de perimetre de confiance\n# - Verifier chaque requete\n# - mTLS entre services', desc: 'Zero Trust' }
                             ],
-                            tips: ['Le reseau interne n\'est pas sur']
+                            tips: ['Le réseau interne n\'est pas sûr']
                         }
                     }
                 ]
@@ -172,8 +172,8 @@
                             syntax: 'Something you know + have + are',
                             options: [
                                 { flag: 'Know', desc: 'Mot de passe, PIN' },
-                                { flag: 'Have', desc: 'Token, telephone' },
-                                { flag: 'Are', desc: 'Biometrie' }
+                                { flag: 'Have', desc: 'Token, téléphone' },
+                                { flag: 'Are', desc: 'Biométrie' }
                             ],
                             examples: [
                                 { code: 'import pyotp\ntotp = pyotp.TOTP(secret)\nif totp.verify(user_code):\n    print("MFA valid")', desc: 'TOTP MFA' }
@@ -183,9 +183,9 @@
                     },
                     {
                         cmd: 'OAuth 2.0 / OIDC',
-                        desc: 'Delegation d\'autorisation',
+                        desc: 'Délégation d\'autorisation',
                         details: {
-                            explanation: 'Framework pour autoriser l\'acces sans partager les credentials.',
+                            explanation: 'Framework pour autoriser l\'accès sans partager les credentials.',
                             syntax: 'Client -> AuthServer -> Resource',
                             options: [
                                 { flag: 'Authorization Code', desc: 'Flow standard (backend)' },
@@ -201,7 +201,7 @@
                         cmd: 'JWT (JSON Web Token)',
                         desc: 'Token auto-contenu',
                         details: {
-                            explanation: 'Token signe contenant des claims verifiables.',
+                            explanation: 'Token signé contenant des claims vérifiables.',
                             syntax: 'header.payload.signature',
                             options: [
                                 { flag: 'Header', desc: 'Algorithme, type' },
@@ -211,15 +211,15 @@
                             examples: [
                                 { code: 'import jwt\ntoken = jwt.encode({"sub": "user123", "exp": exp}, SECRET, algorithm="HS256")\ndecoded = jwt.decode(token, SECRET, algorithms=["HS256"])', desc: 'JWT' }
                             ],
-                            tips: ['Courte duree de vie'],
-                            warnings: ['Verifier alg (eviter "none")']
+                            tips: ['Courte durée de vie'],
+                            warnings: ['Vérifier alg (éviter "none")']
                         }
                     },
                     {
                         cmd: 'Session Security',
-                        desc: 'Gestion securisee des sessions',
+                        desc: 'Gestion sécurisée des sessions',
                         details: {
-                            explanation: 'Maintenir l\'etat d\'authentification de maniere securisee.',
+                            explanation: 'Maintenir l\'état d\'authentification de manière sécurisée.',
                             syntax: 'Session ID -> Server-side state',
                             options: [
                                 { flag: 'HttpOnly', desc: 'Pas accessible en JS' },
@@ -229,12 +229,12 @@
                             examples: [
                                 { code: 'app.config.update(\n    SESSION_COOKIE_SECURE=True,\n    SESSION_COOKIE_HTTPONLY=True,\n    SESSION_COOKIE_SAMESITE="Lax"\n)', desc: 'Secure session config' }
                             ],
-                            tips: ['Regenerer apres login']
+                            tips: ['Régénérer après login']
                         }
                     },
                     {
                         cmd: 'Password Storage',
-                        desc: 'Stockage securise des mots de passe',
+                        desc: 'Stockage sécurisé des mots de passe',
                         details: {
                             explanation: 'Hacher les mots de passe avec des fonctions lentes.',
                             syntax: 'hash = slow_hash(password, salt)',
@@ -261,9 +261,9 @@
                 commands: [
                     {
                         cmd: 'A01 - Broken Access Control',
-                        desc: 'Controle d\'acces defaillant',
+                        desc: 'Contrôle d\'accès défaillant',
                         details: {
-                            explanation: 'Les utilisateurs accedent a des ressources non autorisees.',
+                            explanation: 'Les utilisateurs accèdent à des ressources non autorisées.',
                             syntax: 'Verify permissions on every request',
                             options: [
                                 { flag: 'IDOR', desc: 'Insecure Direct Object Reference' },
@@ -272,14 +272,14 @@
                             examples: [
                                 { code: '# SECURISE\nif current_user.id != id and not current_user.is_admin:\n    abort(403)', desc: 'Fix IDOR' }
                             ],
-                            warnings: ['#1 des vulnerabilites']
+                            warnings: ['#1 des vulnérabilités']
                         }
                     },
                     {
                         cmd: 'A03 - Injection',
                         desc: 'SQL, Command injection',
                         details: {
-                            explanation: 'Donnees non fiables interpretees comme commandes.',
+                            explanation: 'Données non fiables interprétées comme commandes.',
                             syntax: 'Parameterized queries',
                             options: [
                                 { flag: 'SQL Injection', desc: '\' OR 1=1 --' },
@@ -288,14 +288,14 @@
                             examples: [
                                 { code: '# SECURISE - Requete parametree\ncursor.execute("SELECT * FROM users WHERE name = %s", (user_input,))', desc: 'Prevent SQL injection' }
                             ],
-                            warnings: ['Jamais de concatenation SQL']
+                            warnings: ['Jamais de concaténation SQL']
                         }
                     },
                     {
                         cmd: 'A07 - XSS',
                         desc: 'Cross-Site Scripting',
                         details: {
-                            explanation: 'Scripts malveillants executes dans le navigateur.',
+                            explanation: 'Scripts malveillants exécutés dans le navigateur.',
                             syntax: 'Escape output, CSP',
                             options: [
                                 { flag: 'Reflected', desc: 'Via URL' },
@@ -304,14 +304,14 @@
                             examples: [
                                 { code: 'from markupsafe import escape\nsafe_output = escape(user_input)', desc: 'Prevent XSS' }
                             ],
-                            tips: ['CSP comme defense supplementaire']
+                            tips: ['CSP comme défense supplémentaire']
                         }
                     },
                     {
                         cmd: 'A08 - CSRF',
                         desc: 'Cross-Site Request Forgery',
                         details: {
-                            explanation: 'Forcer un utilisateur a executer des actions.',
+                            explanation: 'Forcer un utilisateur à exécuter des actions.',
                             syntax: 'CSRF token, SameSite cookies',
                             options: [
                                 { flag: 'CSRF Token', desc: 'Token unique par form' },
@@ -327,14 +327,14 @@
                         cmd: 'A10 - SSRF',
                         desc: 'Server-Side Request Forgery',
                         details: {
-                            explanation: 'Forcer le serveur a faire des requetes internes.',
+                            explanation: 'Forcer le serveur à faire des requêtes internes.',
                             syntax: 'Validate and restrict URLs',
                             options: [
-                                { flag: 'Internal access', desc: 'Reseau interne' },
+                                { flag: 'Internal access', desc: 'Réseau interne' },
                                 { flag: 'Cloud metadata', desc: '169.254.169.254' }
                             ],
                             examples: [
-                                { code: 'def is_safe_url(url):\n    ip = ipaddress.ip_address(parsed.hostname)\n    return not (ip.is_private or ip.is_loopback)', desc: 'SSRF prevention' }
+                                { code: 'def is_safe_url(url):\n    ip = ipaddress.ip_address(parsed.hostname)\n    return not (ip.is_private or ip.is_loopback)', desc: 'SSRF prévention' }
                             ],
                             warnings: ['Bloquer metadata endpoints cloud']
                         }
@@ -346,7 +346,7 @@
             // ===============================================================
             {
                 id: 'network',
-                title: 'Securite Reseau',
+                title: 'Sécurité Réseau',
                 icon: 'fa-network-wired',
                 color: 'border-l-4 border-purple-500',
                 commands: [
@@ -354,7 +354,7 @@
                         cmd: 'Firewall',
                         desc: 'Filtrage du trafic',
                         details: {
-                            explanation: 'Controler le trafic entrant et sortant.',
+                            explanation: 'Contrôler le trafic entrant et sortant.',
                             syntax: 'Rules: allow/deny src dst port',
                             options: [
                                 { flag: 'Stateful', desc: 'Suit les connexions' },
@@ -370,10 +370,10 @@
                         cmd: 'TLS/HTTPS',
                         desc: 'Chiffrement du transport',
                         details: {
-                            explanation: 'Securiser les communications reseau.',
+                            explanation: 'Sécuriser les communications réseau.',
                             syntax: 'TLS 1.3 minimum',
                             options: [
-                                { flag: 'Certificate', desc: 'Verifie l\'identite' },
+                                { flag: 'Certificate', desc: 'Vérifie l\'identité' },
                                 { flag: 'HSTS', desc: 'Force HTTPS' }
                             ],
                             examples: [
@@ -384,13 +384,13 @@
                     },
                     {
                         cmd: 'Network Segmentation',
-                        desc: 'Isolation des reseaux',
+                        desc: 'Isolation des réseaux',
                         details: {
-                            explanation: 'Diviser le reseau en zones.',
+                            explanation: 'Diviser le réseau en zones.',
                             syntax: 'DMZ, Internal, Management',
                             options: [
-                                { flag: 'DMZ', desc: 'Serveurs exposes' },
-                                { flag: 'Internal', desc: 'Reseau interne' }
+                                { flag: 'DMZ', desc: 'Serveurs exposés' },
+                                { flag: 'Internal', desc: 'Réseau interne' }
                             ],
                             examples: [
                                 { code: '# Internet -> [Firewall] -> DMZ -> [Firewall] -> Internal', desc: 'Network zones' }
@@ -400,18 +400,18 @@
                     },
                     {
                         cmd: 'IDS/IPS',
-                        desc: 'Detection et prevention d\'intrusion',
+                        desc: 'Détection et prévention d\'intrusion',
                         details: {
-                            explanation: 'Detecter et bloquer les activites malveillantes.',
+                            explanation: 'Détecter et bloquer les activités malveillantes.',
                             syntax: 'Monitor traffic -> Alert/Block',
                             options: [
-                                { flag: 'IDS', desc: 'Detection, alerte' },
-                                { flag: 'IPS', desc: 'Prevention, bloque' }
+                                { flag: 'IDS', desc: 'Détection, alerte' },
+                                { flag: 'IPS', desc: 'Prévention, bloque' }
                             ],
                             examples: [
                                 { code: 'alert tcp any any -> $HOME_NET 80 (\n    msg:"SQL Injection";\n    content:"UNION SELECT";\n)', desc: 'Snort rule' }
                             ],
-                            tips: ['Tuner pour reduire faux positifs']
+                            tips: ['Tuner pour réduire faux positifs']
                         }
                     }
                 ]
@@ -421,24 +421,24 @@
             // ===============================================================
             {
                 id: 'application',
-                title: 'Securite Application',
+                title: 'Sécurité Application',
                 icon: 'fa-code',
                 color: 'border-l-4 border-amber-500',
                 commands: [
                     {
                         cmd: 'Input Validation',
-                        desc: 'Valider toutes les entrees',
+                        desc: 'Valider toutes les entrées',
                         details: {
-                            explanation: 'Ne jamais faire confiance aux donnees utilisateur.',
+                            explanation: 'Ne jamais faire confiance aux données utilisateur.',
                             syntax: 'Whitelist, type check, length',
                             options: [
                                 { flag: 'Whitelist', desc: 'Accepter uniquement le valide' },
-                                { flag: 'Type check', desc: 'Verifier le type attendu' }
+                                { flag: 'Type check', desc: 'Vérifier le type attendu' }
                             ],
                             examples: [
                                 { code: 'from pydantic import BaseModel, EmailStr\nclass UserInput(BaseModel):\n    email: EmailStr\n    age: int = Field(ge=0, le=150)', desc: 'Pydantic validation' }
                             ],
-                            tips: ['Valider cote serveur']
+                            tips: ['Valider côté serveur']
                         }
                     },
                     {
@@ -454,14 +454,14 @@
                             examples: [
                                 { code: 'from markupsafe import escape\nsafe_html = escape(user_input)', desc: 'HTML encoding' }
                             ],
-                            tips: ['Contexte different = encoding different']
+                            tips: ['Contexte différent = encoding différent']
                         }
                     },
                     {
                         cmd: 'CSP (Content Security Policy)',
-                        desc: 'Politique de securite du contenu',
+                        desc: 'Politique de sécurité du contenu',
                         details: {
-                            explanation: 'Controler les sources autorisees.',
+                            explanation: 'Contrôler les sources autorisées.',
                             syntax: 'Content-Security-Policy: directive source',
                             options: [
                                 { flag: 'default-src', desc: 'Fallback' },
@@ -475,9 +475,9 @@
                     },
                     {
                         cmd: 'Security Headers',
-                        desc: 'En-tetes de securite HTTP',
+                        desc: 'En-têtes de sécurité HTTP',
                         details: {
-                            explanation: 'Headers HTTP pour renforcer la securite.',
+                            explanation: 'Headers HTTP pour renforcer la sécurité.',
                             syntax: 'X-Header: value',
                             options: [
                                 { flag: 'X-Frame-Options', desc: 'Anti-clickjacking' },
@@ -504,7 +504,7 @@
                         cmd: 'Vault (HashiCorp)',
                         desc: 'Gestionnaire de secrets',
                         details: {
-                            explanation: 'Stockage centralise et securise des secrets.',
+                            explanation: 'Stockage centralisé et sécurise des secrets.',
                             syntax: 'vault kv get/put secret/path',
                             options: [
                                 { flag: 'KV Store', desc: 'Key-value secrets' },
@@ -520,7 +520,7 @@
                         cmd: 'Environment Variables',
                         desc: 'Variables d\'environnement',
                         details: {
-                            explanation: 'Methode simple pour injecter des secrets.',
+                            explanation: 'Méthode simple pour injecter des secrets.',
                             syntax: 'export SECRET=value',
                             options: [
                                 { flag: '.env', desc: 'Fichier local (dev)' },
@@ -536,7 +536,7 @@
                         cmd: 'Secret Rotation',
                         desc: 'Rotation des secrets',
                         details: {
-                            explanation: 'Changer regulierement les secrets.',
+                            explanation: 'Changer régulièrement les secrets.',
                             syntax: 'Old -> New -> Remove old',
                             options: [
                                 { flag: 'Automatique', desc: 'Vault, AWS SM' },
@@ -550,18 +550,18 @@
                     },
                     {
                         cmd: 'Git Secrets Detection',
-                        desc: 'Eviter les secrets dans Git',
+                        desc: 'Éviter les secrets dans Git',
                         details: {
-                            explanation: 'Detecter et prevenir les secrets commites.',
+                            explanation: 'Détecter et prévenir les secrets commités.',
                             syntax: 'pre-commit hooks, scanning',
                             options: [
-                                { flag: 'gitleaks', desc: 'Detection moderne' },
+                                { flag: 'gitleaks', desc: 'Détection moderne' },
                                 { flag: 'truffleHog', desc: 'Scan historique' }
                             ],
                             examples: [
                                 { code: 'gitleaks detect --source . --verbose', desc: 'Scan repo' }
                             ],
-                            warnings: ['Secret commite = secret compromis']
+                            warnings: ['Secret commité = secret compromis']
                         }
                     }
                 ]
@@ -577,9 +577,9 @@
                 commands: [
                     {
                         cmd: 'Security Logging',
-                        desc: 'Journalisation securite',
+                        desc: 'Journalisation sécurité',
                         details: {
-                            explanation: 'Logger les evenements de securite.',
+                            explanation: 'Logger les événements de sécurité.',
                             syntax: 'log(timestamp, user, action, result)',
                             options: [
                                 { flag: 'Authentication', desc: 'Login success/failure' },
@@ -614,13 +614,13 @@
                             explanation: 'Historique immutable des actions.',
                             syntax: 'Who did what, when, from where',
                             options: [
-                                { flag: 'Immutable', desc: 'Ne peut pas etre modifie' },
+                                { flag: 'Immutable', desc: 'Ne peut pas être modifié' },
                                 { flag: 'Complete', desc: 'Before/after values' }
                             ],
                             examples: [
                                 { code: 'class AuditLog(db.Model):\n    timestamp = db.Column(db.DateTime)\n    user_id = db.Column(db.Integer)\n    action = db.Column(db.String(50))\n    old_value = db.Column(db.JSON)\n    new_value = db.Column(db.JSON)', desc: 'Audit trail' }
                             ],
-                            tips: ['Stockage separe et protege']
+                            tips: ['Stockage séparé et protégé']
                         }
                     }
                 ]
@@ -636,36 +636,36 @@
                 commands: [
                     {
                         cmd: 'STRIDE',
-                        desc: 'Categories de menaces',
+                        desc: 'Catégories de menaces',
                         details: {
                             explanation: 'Framework pour identifier les types de menaces.',
                             syntax: 'S-T-R-I-D-E analysis',
                             options: [
-                                { flag: 'Spoofing', desc: 'Usurpation d\'identite' },
-                                { flag: 'Tampering', desc: 'Modification non autorisee' },
+                                { flag: 'Spoofing', desc: 'Usurpation d\'identité' },
+                                { flag: 'Tampering', desc: 'Modification non autorisée' },
                                 { flag: 'Repudiation', desc: 'Nier une action' },
-                                { flag: 'Info Disclosure', desc: 'Fuite de donnees' },
+                                { flag: 'Info Disclosure', desc: 'Fuite de données' },
                                 { flag: 'DoS', desc: 'Denial of Service' },
-                                { flag: 'Elevation', desc: 'Escalade de privileges' }
+                                { flag: 'Elevation', desc: 'Escalade de privilèges' }
                             ],
                             examples: [
                                 { code: '# STRIDE pour une API\n# Spoofing: valider JWT\n# Tampering: HTTPS, HMAC\n# Repudiation: audit logging\n# Info Disclosure: messages generiques\n# DoS: rate limiting\n# Elevation: authz checks', desc: 'STRIDE analysis' }
                             ],
-                            tips: ['Appliquer a chaque composant']
+                            tips: ['Appliquer à chaque composant']
                         }
                     },
                     {
                         cmd: 'DREAD Scoring',
-                        desc: 'Evaluer la severite',
+                        desc: 'Évaluer la sévérité',
                         details: {
-                            explanation: 'Scorer la severite des menaces.',
+                            explanation: 'Scorer la sévérité des menaces.',
                             syntax: 'Score = (D+R+E+A+D) / 5',
                             options: [
                                 { flag: 'Damage', desc: 'Impact (0-10)' },
-                                { flag: 'Reproducibility', desc: 'Facilite a reproduire' },
-                                { flag: 'Exploitability', desc: 'Facilite a exploiter' },
-                                { flag: 'Affected', desc: 'Utilisateurs touches' },
-                                { flag: 'Discoverability', desc: 'Facilite a decouvrir' }
+                                { flag: 'Reproducibility', desc: 'Facilité à reproduire' },
+                                { flag: 'Exploitability', desc: 'Facilité à exploiter' },
+                                { flag: 'Affected', desc: 'Utilisateurs touchés' },
+                                { flag: 'Discoverability', desc: 'Facilité à découvrir' }
                             ],
                             examples: [
                                 { code: '# SQL Injection\n# D:10 R:10 E:8 A:10 D:8\n# Score = 9.2 -> CRITIQUE', desc: 'DREAD scoring' }
@@ -677,11 +677,11 @@
                         cmd: 'Attack Trees',
                         desc: 'Arbres d\'attaque',
                         details: {
-                            explanation: 'Decomposer les objectifs d\'attaque.',
+                            explanation: 'Décomposer les objectifs d\'attaque.',
                             syntax: 'Goal -> Sub-goals -> Attacks',
                             options: [
                                 { flag: 'OR nodes', desc: 'Une branche suffit' },
-                                { flag: 'AND nodes', desc: 'Toutes necessaires' }
+                                { flag: 'AND nodes', desc: 'Toutes nécessaires' }
                             ],
                             examples: [
                                 { code: '# [Voler credentials] (OR)\n# |-- [Phishing]\n# |-- [Brute force]\n# |-- [Social engineering]', desc: 'Attack tree' }
@@ -691,18 +691,18 @@
                     },
                     {
                         cmd: 'Security Requirements',
-                        desc: 'Exigences de securite',
+                        desc: 'Exigences de sécurité',
                         details: {
-                            explanation: 'Definir les exigences du systeme.',
+                            explanation: 'Définir les exigences du système.',
                             syntax: 'REQ-SEC-XXX: description',
                             options: [
                                 { flag: 'Authentication', desc: 'Comment s\'authentifier' },
-                                { flag: 'Data protection', desc: 'Chiffrement, retention' }
+                                { flag: 'Data protection', desc: 'Chiffrement, rétention' }
                             ],
                             examples: [
                                 { code: '# REQ-AUTH-001: MFA obligatoire pour admins\n# REQ-DATA-001: Chiffrement at-rest AES-256\n# REQ-AUDIT-001: Logger tous les acces admin', desc: 'Requirements' }
                             ],
-                            tips: ['Definir tot dans le projet']
+                            tips: ['Définir tôt dans le projet']
                         }
                     }
                 ]

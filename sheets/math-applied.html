@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Aide-memoire Mathematiques Appliquees : algebre lineaire, calcul, deep learning, LLM et world models.">
-    <title>Mathematiques Appliquees - IT Cheatsheets</title>
+    <meta name="description" content="Aide-mémoire Mathématiques Appliquées : algèbre linéaire, calcul, deep learning, LLM et world models.">
+    <title>Mathématiques Appliquées - IT Cheatsheets</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/styles.css">
@@ -55,8 +55,8 @@
                 <div class="inline-flex items-center justify-center w-16 h-16 rounded-xl bg-purple-500/20 mb-4 icon-glow">
                     <i class="fas fa-square-root-alt text-3xl text-purple-400"></i>
                 </div>
-                <h1 class="text-3xl font-bold mb-2 gradient-text">Mathematiques Appliquees</h1>
-                <p class="text-slate-400">Algebre lineaire, optimisation, fondations ML/DL et LLM</p>
+                <h1 class="text-3xl font-bold mb-2 gradient-text">Mathématiques Appliquées</h1>
+                <p class="text-slate-400">Algèbre linéaire, optimisation, fondations ML/DL et LLM</p>
             </div>
         </div>
     </header>
@@ -92,15 +92,15 @@
             // ===============================================================
             {
                 id: 'linear-algebra',
-                title: 'Algebre Lineaire',
+                title: 'Algèbre Linéaire',
                 icon: 'fa-th',
                 color: 'border-l-4 border-blue-500',
                 commands: [
                     {
-                        cmd: 'Operations matricielles',
+                        cmd: 'Opérations matricielles',
                         desc: 'Addition, multiplication, transpose',
                         details: {
-                            explanation: 'Operations fondamentales sur les matrices, essentielles pour le calcul en ML.',
+                            explanation: 'Opérations fondamentales sur les matrices, essentielles pour le calcul en ML.',
                             syntax: '$$C = A \\cdot B \\quad \\text{ou} \\quad C_{ij} = \\sum_k A_{ik} B_{kj}$$',
                             options: [
                                 { flag: 'Addition', desc: '$$(A + B)_{ij} = A_{ij} + B_{ij}$$' },
@@ -121,7 +121,7 @@ C = A @ B  # ou np.dot(A, B)
 At = A.T
 
 # Produit element par element (Hadamard)
-H = A * B`, desc: 'Operations en NumPy' }
+H = A * B`, desc: 'Opérations en NumPy' }
                             ],
                             tips: [
                                 'La multiplication matricielle n\'est pas commutative : AB != BA',
@@ -131,15 +131,15 @@ H = A * B`, desc: 'Operations en NumPy' }
                         }
                     },
                     {
-                        cmd: 'Determinant et Inverse',
+                        cmd: 'Déterminant et Inverse',
                         desc: 'det(A), A^-1',
                         details: {
-                            explanation: 'Le determinant indique si une matrice est inversible. L\'inverse permet de resoudre des systemes lineaires.',
+                            explanation: 'Le déterminant indique si une matrice est inversible. L\'inverse permet de résoudre des systèmes linéaires.',
                             syntax: '$$A^{-1}A = AA^{-1} = I$$',
                             options: [
-                                { flag: 'Determinant 2x2', desc: '$$\\det\\begin{pmatrix}a & b \\\\ c & d\\end{pmatrix} = ad - bc$$' },
+                                { flag: 'Déterminant 2x2', desc: '$$\\det\\begin{pmatrix}a & b \\\\ c & d\\end{pmatrix} = ad - bc$$' },
                                 { flag: 'Inverse 2x2', desc: '$$A^{-1} = \\frac{1}{\\det(A)}\\begin{pmatrix}d & -b \\\\ -c & a\\end{pmatrix}$$' },
-                                { flag: 'Propriete', desc: '$$(AB)^{-1} = B^{-1}A^{-1}$$' }
+                                { flag: 'Propriété', desc: '$$(AB)^{-1} = B^{-1}A^{-1}$$' }
                             ],
                             examples: [
                                 { code: `import numpy as np
@@ -156,23 +156,23 @@ A_inv = np.linalg.inv(A)
 print(A @ A_inv)  # Matrice identite`, desc: 'Calcul en NumPy' }
                             ],
                             tips: [
-                                'det(A) = 0 signifie que A n\'est pas inversible (singuliere)',
-                                'Pour resoudre Ax = b, on peut calculer x = A^-1 * b'
+                                'det(A) = 0 signifie que A n\'est pas inversible (singulière)',
+                                'Pour résoudre Ax = b, on peut calculer x = A^-1 * b'
                             ],
-                            warnings: ['Evitez d\'inverser des matrices en pratique, preferez np.linalg.solve']
+                            warnings: ['Évitez d\'inverser des matrices en pratique, préférez np.linalg.solve']
                         }
                     },
                     {
                         cmd: 'Valeurs et vecteurs propres',
                         desc: 'Eigenvalues, eigenvectors',
                         details: {
-                            explanation: 'Les valeurs propres et vecteurs propres caracterisent les transformations lineaires et sont fondamentaux en PCA.',
+                            explanation: 'Les valeurs propres et vecteurs propres caractérisent les transformations linéaires et sont fondamentaux en PCA.',
                             syntax: '$$Av = \\lambda v$$',
                             options: [
-                                { flag: 'Definition', desc: '$$Av = \\lambda v$$ ou $$\\lambda$$ est valeur propre et $$v$$ vecteur propre' },
-                                { flag: 'Equation caracteristique', desc: '$$\\det(A - \\lambda I) = 0$$' },
+                                { flag: 'Définition', desc: '$$Av = \\lambda v$$ ou $$\\lambda$$ est valeur propre et $$v$$ vecteur propre' },
+                                { flag: 'Équation caractéristique', desc: '$$\\det(A - \\lambda I) = 0$$' },
                                 { flag: 'Trace', desc: '$$\\text{tr}(A) = \\sum_i \\lambda_i$$' },
-                                { flag: 'Determinant', desc: '$$\\det(A) = \\prod_i \\lambda_i$$' }
+                                { flag: 'Déterminant', desc: '$$\\det(A) = \\prod_i \\lambda_i$$' }
                             ],
                             examples: [
                                 { code: `import numpy as np
@@ -191,22 +191,22 @@ print(A @ v)               # [5. 2.5]
 print(eigenvalues[0] * v)  # [5. 2.5]`, desc: 'Calcul en NumPy' }
                             ],
                             tips: [
-                                'Les vecteurs propres d\'une matrice symetrique sont orthogonaux',
+                                'Les vecteurs propres d\'une matrice symétrique sont orthogonaux',
                                 'PCA utilise les vecteurs propres de la matrice de covariance'
                             ],
                             warnings: []
                         }
                     },
                     {
-                        cmd: 'Decompositions matricielles',
+                        cmd: 'Décompositions matricielles',
                         desc: 'SVD, QR, Cholesky, LU',
                         details: {
-                            explanation: 'Les decompositions permettent d\'analyser et de manipuler efficacement les matrices.',
+                            explanation: 'Les décompositions permettent d\'analyser et de manipuler efficacement les matrices.',
                             syntax: '$$A = U\\Sigma V^T \\quad \\text{(SVD)}$$',
                             options: [
-                                { flag: 'SVD', desc: '$$A = U\\Sigma V^T$$ - decomposition en valeurs singulieres' },
+                                { flag: 'SVD', desc: '$$A = U\\Sigma V^T$$ - décomposition en valeurs singulières' },
                                 { flag: 'QR', desc: '$$A = QR$$ - Q orthogonale, R triangulaire sup.' },
-                                { flag: 'Cholesky', desc: '$$A = LL^T$$ - pour matrices definies positives' },
+                                { flag: 'Cholesky', desc: '$$A = LL^T$$ - pour matrices définies positives' },
                                 { flag: 'LU', desc: '$$A = LU$$ - L triangulaire inf., U triangulaire sup.' }
                             ],
                             examples: [
@@ -226,11 +226,11 @@ B = np.array([[4, 2], [2, 3]])
 L = np.linalg.cholesky(B)
 
 # Reconstruction
-print(L @ L.T)  # Retourne B`, desc: 'Decompositions en NumPy' }
+print(L @ L.T)  # Retourne B`, desc: 'Décompositions en NumPy' }
                             ],
                             tips: [
-                                'SVD est utilisee pour la reduction de dimension et la compression',
-                                'Cholesky est 2x plus rapide que LU pour les matrices definies positives'
+                                'SVD est utilisée pour la réduction de dimension et la compression',
+                                'Cholesky est 2x plus rapide que LU pour les matrices définies positives'
                             ],
                             warnings: []
                         }
@@ -239,7 +239,7 @@ print(L @ L.T)  # Retourne B`, desc: 'Decompositions en NumPy' }
                         cmd: 'Normes vectorielles et matricielles',
                         desc: 'L1, L2, Frobenius',
                         details: {
-                            explanation: 'Les normes mesurent la "taille" des vecteurs et matrices, essentielles pour la regularisation.',
+                            explanation: 'Les normes mesurent la "taille" des vecteurs et matrices, essentielles pour la régularisation.',
                             syntax: '$$\\|x\\|_2 = \\sqrt{\\sum_i x_i^2}$$',
                             options: [
                                 { flag: 'Norme L1', desc: '$$\\|x\\|_1 = \\sum_i |x_i|$$' },
@@ -263,8 +263,8 @@ A = np.array([[1, 2], [3, 4]])
 frob = np.linalg.norm(A, 'fro')  # 5.48`, desc: 'Normes en NumPy' }
                             ],
                             tips: [
-                                'L1 favorise la parcimonie (sparsity) en regularisation',
-                                'L2 est differentiable partout, L1 ne l\'est pas en 0'
+                                'L1 favorise la parcimonie (sparsity) en régularisation',
+                                'L2 est différentiable partout, L1 ne l\'est pas en 0'
                             ],
                             warnings: []
                         }
@@ -281,15 +281,15 @@ frob = np.linalg.norm(A, 'fro')  # 5.48`, desc: 'Normes en NumPy' }
                 color: 'border-l-4 border-green-500',
                 commands: [
                     {
-                        cmd: 'Derivees et Gradient',
-                        desc: 'Derivee partielle, gradient',
+                        cmd: 'Dérivées et Gradient',
+                        desc: 'Dérivée partielle, gradient',
                         details: {
                             explanation: 'Le gradient indique la direction de plus grande pente, fondamental pour l\'optimisation.',
                             syntax: '$$\\nabla f = \\left(\\frac{\\partial f}{\\partial x_1}, ..., \\frac{\\partial f}{\\partial x_n}\\right)$$',
                             options: [
-                                { flag: 'Derivee partielle', desc: '$$\\frac{\\partial f}{\\partial x_i}$$ - derivee par rapport a $$x_i$$' },
-                                { flag: 'Gradient', desc: '$$\\nabla f$$ - vecteur des derivees partielles' },
-                                { flag: 'Regle de chaine', desc: '$$\\frac{\\partial f}{\\partial x} = \\frac{\\partial f}{\\partial g} \\cdot \\frac{\\partial g}{\\partial x}$$' }
+                                { flag: 'Dérivée partielle', desc: '$$\\frac{\\partial f}{\\partial x_i}$$ - dérivée par rapport à $$x_i$$' },
+                                { flag: 'Gradient', desc: '$$\\nabla f$$ - vecteur des dérivées partielles' },
+                                { flag: 'Règle de chaîne', desc: '$$\\frac{\\partial f}{\\partial x} = \\frac{\\partial f}{\\partial g} \\cdot \\frac{\\partial g}{\\partial x}$$' }
                             ],
                             examples: [
                                 { code: `import torch
@@ -304,22 +304,22 @@ print(x.grad)  # tensor([4., 18.])
                             ],
                             tips: [
                                 'Le gradient pointe vers la direction de croissance maximale',
-                                'Pour minimiser, on se deplace dans la direction opposee au gradient'
+                                'Pour minimiser, on se déplace dans la direction opposée au gradient'
                             ],
                             warnings: []
                         }
                     },
                     {
                         cmd: 'Matrice Hessienne',
-                        desc: 'Derivees secondes',
+                        desc: 'Dérivées secondes',
                         details: {
-                            explanation: 'La Hessienne contient les derivees secondes et caracterise la courbure de la fonction.',
+                            explanation: 'La Hessienne contient les dérivées secondes et caractérise la courbure de la fonction.',
                             syntax: '$$H_{ij} = \\frac{\\partial^2 f}{\\partial x_i \\partial x_j}$$',
                             options: [
-                                { flag: 'Definition', desc: '$$H = \\nabla^2 f$$' },
-                                { flag: 'Minimum local', desc: 'Si $$\\nabla f = 0$$ et $$H$$ definie positive' },
-                                { flag: 'Maximum local', desc: 'Si $$\\nabla f = 0$$ et $$H$$ definie negative' },
-                                { flag: 'Point selle', desc: 'Si $$\\nabla f = 0$$ et $$H$$ indefinie' }
+                                { flag: 'Définition', desc: '$$H = \\nabla^2 f$$' },
+                                { flag: 'Minimum local', desc: 'Si $$\\nabla f = 0$$ et $$H$$ définie positive' },
+                                { flag: 'Maximum local', desc: 'Si $$\\nabla f = 0$$ et $$H$$ définie négative' },
+                                { flag: 'Point selle', desc: 'Si $$\\nabla f = 0$$ et $$H$$ indéfinie' }
                             ],
                             examples: [
                                 { code: `import torch
@@ -335,8 +335,8 @@ print(H)
 #         [0., 6.]])`, desc: 'Hessienne avec PyTorch' }
                             ],
                             tips: [
-                                'Une Hessienne definie positive indique un minimum local',
-                                'La Hessienne est symetrique si f est deux fois differentiable'
+                                'Une Hessienne définie positive indique un minimum local',
+                                'La Hessienne est symétrique si f est deux fois différentiable'
                             ],
                             warnings: []
                         }
@@ -345,13 +345,13 @@ print(H)
                         cmd: 'Descente de gradient',
                         desc: 'GD, SGD, Mini-batch',
                         details: {
-                            explanation: 'Algorithme iteratif pour minimiser une fonction en suivant la direction opposee au gradient.',
+                            explanation: 'Algorithme itératif pour minimiser une fonction en suivant la direction opposée au gradient.',
                             syntax: '$$\\theta_{t+1} = \\theta_t - \\eta \\nabla L(\\theta_t)$$',
                             options: [
                                 { flag: 'Batch GD', desc: 'Gradient sur tout le dataset' },
                                 { flag: 'SGD', desc: 'Gradient sur un seul exemple' },
                                 { flag: 'Mini-batch', desc: 'Gradient sur un sous-ensemble (batch)' },
-                                { flag: 'Learning rate', desc: '$$\\eta$$ controle la taille des pas' }
+                                { flag: 'Learning rate', desc: '$$\\eta$$ contrôle la taille des pas' }
                             ],
                             examples: [
                                 { code: `import torch
@@ -370,7 +370,7 @@ for epoch in range(100):
     optimizer.step()`, desc: 'SGD en PyTorch' }
                             ],
                             tips: [
-                                'Mini-batch est le meilleur compromis entre stabilite et vitesse',
+                                'Mini-batch est le meilleur compromis entre stabilité et vitesse',
                                 'Un learning rate trop grand fait diverger, trop petit est lent'
                             ],
                             warnings: []
@@ -378,14 +378,14 @@ for epoch in range(100):
                     },
                     {
                         cmd: 'Backpropagation',
-                        desc: 'Retropropagation du gradient',
+                        desc: 'Rétropropagation du gradient',
                         details: {
-                            explanation: 'Algorithme efficace pour calculer les gradients dans un reseau de neurones via la regle de chaine.',
+                            explanation: 'Algorithme efficace pour calculer les gradients dans un réseau de neurones via la règle de chaîne.',
                             syntax: '$$\\frac{\\partial L}{\\partial W^{(l)}} = \\frac{\\partial L}{\\partial a^{(l)}} \\cdot \\frac{\\partial a^{(l)}}{\\partial W^{(l)}}$$',
                             options: [
                                 { flag: 'Forward pass', desc: 'Calcul des activations couche par couche' },
-                                { flag: 'Backward pass', desc: 'Propagation des gradients de la sortie vers l\'entree' },
-                                { flag: 'Regle de chaine', desc: 'Multiplication des gradients locaux' }
+                                { flag: 'Backward pass', desc: 'Propagation des gradients de la sortie vers l\'entrée' },
+                                { flag: 'Règle de chaîne', desc: 'Multiplication des gradients locaux' }
                             ],
                             examples: [
                                 { code: `# Backprop manuel simplifie
@@ -402,11 +402,11 @@ db2 = dz2.sum(axis=1)
 da1 = W2.T @ dz2
 dz1 = da1 * relu_derivative(z1)
 dW1 = dz1 @ x.T
-db1 = dz1.sum(axis=1)`, desc: 'Backprop etape par etape' }
+db1 = dz1.sum(axis=1)`, desc: 'Backprop étape par étape' }
                             ],
                             tips: [
-                                'PyTorch et TensorFlow gerent automatiquement la backpropagation',
-                                'Comprendre la backprop aide a debugger les problemes d\'entrainement'
+                                'PyTorch et TensorFlow gèrent automatiquement la backpropagation',
+                                'Comprendre la backprop aide à debugger les problèmes d\'entraînement'
                             ],
                             warnings: ['Le vanishing gradient peut survenir avec des activations saturantes']
                         }
@@ -415,7 +415,7 @@ db1 = dz1.sum(axis=1)`, desc: 'Backprop etape par etape' }
                         cmd: 'Fonctions de perte',
                         desc: 'MSE, Cross-entropy, Hinge',
                         details: {
-                            explanation: 'Les fonctions de perte mesurent l\'ecart entre predictions et valeurs reelles.',
+                            explanation: 'Les fonctions de perte mesurent l\'écart entre prédictions et valeurs réelles.',
                             syntax: '$$L = -\\sum_i y_i \\log(\\hat{y}_i) \\quad \\text{(Cross-entropy)}$$',
                             options: [
                                 { flag: 'MSE', desc: '$$L = \\frac{1}{n}\\sum_i (y_i - \\hat{y}_i)^2$$' },
@@ -441,8 +441,8 @@ ce_loss = nn.CrossEntropyLoss()
 loss = ce_loss(predictions, targets)`, desc: 'Fonctions de perte PyTorch' }
                             ],
                             tips: [
-                                'MSE pour la regression, Cross-entropy pour la classification',
-                                'BCEWithLogitsLoss combine sigmoid + BCE pour plus de stabilite'
+                                'MSE pour la régression, Cross-entropy pour la classification',
+                                'BCEWithLogitsLoss combine sigmoid + BCE pour plus de stabilité'
                             ],
                             warnings: []
                         }
@@ -454,7 +454,7 @@ loss = ce_loss(predictions, targets)`, desc: 'Fonctions de perte PyTorch' }
             // ===============================================================
             {
                 id: 'neural-networks',
-                title: 'Reseaux de Neurones',
+                title: 'Réseaux de Neurones',
                 icon: 'fa-brain',
                 color: 'border-l-4 border-pink-500',
                 commands: [
@@ -462,12 +462,12 @@ loss = ce_loss(predictions, targets)`, desc: 'Fonctions de perte PyTorch' }
                         cmd: 'Perceptron multicouche (MLP)',
                         desc: 'Architecture feedforward',
                         details: {
-                            explanation: 'Le MLP est la brique de base des reseaux de neurones, avec des couches entierement connectees.',
+                            explanation: 'Le MLP est la brique de base des réseaux de neurones, avec des couches entièrement connectées.',
                             syntax: '$$a^{(l)} = \\sigma(W^{(l)} a^{(l-1)} + b^{(l)})$$',
                             options: [
-                                { flag: 'Couche lineaire', desc: '$$z = Wx + b$$' },
+                                { flag: 'Couche linéaire', desc: '$$z = Wx + b$$' },
                                 { flag: 'Activation', desc: '$$a = \\sigma(z)$$' },
-                                { flag: 'Output', desc: 'Softmax pour classification, lineaire pour regression' }
+                                { flag: 'Output', desc: 'Softmax pour classification, linéaire pour régression' }
                             ],
                             examples: [
                                 { code: `import torch.nn as nn
@@ -487,8 +487,8 @@ class MLP(nn.Module):
         return self.layers(x)`, desc: 'MLP en PyTorch' }
                             ],
                             tips: [
-                                'Ajoutez des couches cachees pour capturer des patterns complexes',
-                                'ReLU est l\'activation par defaut pour les couches cachees'
+                                'Ajoutez des couches cachées pour capturer des patterns complexes',
+                                'ReLU est l\'activation par défaut pour les couches cachées'
                             ],
                             warnings: []
                         }
@@ -497,15 +497,15 @@ class MLP(nn.Module):
                         cmd: 'Fonctions d\'activation',
                         desc: 'ReLU, Sigmoid, Tanh, GELU',
                         details: {
-                            explanation: 'Les activations introduisent de la non-linearite, permettant d\'apprendre des fonctions complexes.',
+                            explanation: 'Les activations introduisent de la non-linéarité, permettant d\'apprendre des fonctions complexes.',
                             syntax: '$$\\text{ReLU}(x) = \\max(0, x)$$',
                             options: [
                                 { flag: 'ReLU', desc: '$$\\max(0, x)$$ - standard, rapide' },
-                                { flag: 'Leaky ReLU', desc: '$$\\max(\\alpha x, x)$$ - evite les "dead neurons"' },
+                                { flag: 'Leaky ReLU', desc: '$$\\max(\\alpha x, x)$$ - évite les "dead neurons"' },
                                 { flag: 'Sigmoid', desc: '$$\\sigma(x) = \\frac{1}{1+e^{-x}}$$ - sortie [0,1]' },
                                 { flag: 'Tanh', desc: '$$\\tanh(x) = \\frac{e^x - e^{-x}}{e^x + e^{-x}}$$ - sortie [-1,1]' },
-                                { flag: 'GELU', desc: '$$x \\cdot \\Phi(x)$$ - utilisee dans BERT/GPT' },
-                                { flag: 'Softmax', desc: '$$\\frac{e^{x_i}}{\\sum_j e^{x_j}}$$ - derniere couche classification' }
+                                { flag: 'GELU', desc: '$$x \\cdot \\Phi(x)$$ - utilisée dans BERT/GPT' },
+                                { flag: 'Softmax', desc: '$$\\frac{e^{x_i}}{\\sum_j e^{x_j}}$$ - dernière couche classification' }
                             ],
                             examples: [
                                 { code: `import torch.nn.functional as F
@@ -518,8 +518,8 @@ tanh = torch.tanh(x)    # [-0.76, 0, 0.76, 0.96]
 gelu = F.gelu(x)        # [-0.16, 0, 0.84, 1.95]`, desc: 'Activations en PyTorch' }
                             ],
                             tips: [
-                                'ReLU est le choix par defaut pour les couches cachees',
-                                'GELU est prefere pour les Transformers'
+                                'ReLU est le choix par défaut pour les couches cachées',
+                                'GELU est préféré pour les Transformers'
                             ],
                             warnings: ['Sigmoid/Tanh peuvent causer du vanishing gradient']
                         }
@@ -532,9 +532,9 @@ gelu = F.gelu(x)        # [-0.16, 0, 0.84, 1.95]`, desc: 'Activations en PyTorch
                             syntax: '$$(I * K)(i,j) = \\sum_m \\sum_n I(i+m, j+n) K(m, n)$$',
                             options: [
                                 { flag: 'Conv2D', desc: 'Convolution 2D pour images' },
-                                { flag: 'Padding', desc: 'Ajout de zeros sur les bords' },
-                                { flag: 'Stride', desc: 'Pas de deplacement du filtre' },
-                                { flag: 'Pooling', desc: 'Sous-echantillonnage (max, average)' }
+                                { flag: 'Padding', desc: 'Ajout de zéros sur les bords' },
+                                { flag: 'Stride', desc: 'Pas de déplacement du filtre' },
+                                { flag: 'Pooling', desc: 'Sous-échantillonnage (max, average)' }
                             ],
                             examples: [
                                 { code: `import torch.nn as nn
@@ -565,15 +565,15 @@ class CNN(nn.Module):
                         }
                     },
                     {
-                        cmd: 'Reseaux recurrents (RNN/LSTM)',
-                        desc: 'Sequences temporelles',
+                        cmd: 'Réseaux récurrents (RNN/LSTM)',
+                        desc: 'Séquences temporelles',
                         details: {
-                            explanation: 'Les RNN traitent des sequences en maintenant un etat cache qui capture l\'historique.',
+                            explanation: 'Les RNN traitent des séquences en maintenant un état caché qui capture l\'historique.',
                             syntax: '$$h_t = \\tanh(W_{hh}h_{t-1} + W_{xh}x_t + b)$$',
                             options: [
                                 { flag: 'RNN vanilla', desc: '$$h_t = \\tanh(Wh_{t-1} + Ux_t)$$' },
-                                { flag: 'LSTM', desc: 'Portes (forget, input, output) pour memoire longue' },
-                                { flag: 'GRU', desc: 'LSTM simplifie avec 2 portes' }
+                                { flag: 'LSTM', desc: 'Portes (forget, input, output) pour mémoire longue' },
+                                { flag: 'GRU', desc: 'LSTM simplifié avec 2 portes' }
                             ],
                             examples: [
                                 { code: `import torch.nn as nn
@@ -593,17 +593,17 @@ output, (h_n, c_n) = lstm(x)
 # h_n: (2*num_layers, batch, hidden_size)`, desc: 'LSTM en PyTorch' }
                             ],
                             tips: [
-                                'LSTM/GRU resolvent le probleme du vanishing gradient',
-                                'Bidirectional double la capacite mais aussi le cout'
+                                'LSTM/GRU résolvent le problème du vanishing gradient',
+                                'Bidirectional double la capacité mais aussi le coût'
                             ],
-                            warnings: ['Les Transformers ont largement remplace les RNN']
+                            warnings: ['Les Transformers ont largement remplacé les RNN']
                         }
                     },
                     {
                         cmd: 'Initialisation des poids',
                         desc: 'Xavier, He, orthogonal',
                         details: {
-                            explanation: 'Une bonne initialisation previent le vanishing/exploding gradient et accelere la convergence.',
+                            explanation: 'Une bonne initialisation prévient le vanishing/exploding gradient et accélère la convergence.',
                             syntax: '$$W \\sim \\mathcal{N}\\left(0, \\frac{2}{n_{in}}\\right) \\quad \\text{(He)}$$',
                             options: [
                                 { flag: 'Xavier/Glorot', desc: '$$W \\sim \\mathcal{U}\\left(-\\sqrt{\\frac{6}{n_{in}+n_{out}}}, \\sqrt{\\frac{6}{n_{in}+n_{out}}}\\right)$$' },
@@ -627,7 +627,7 @@ init.orthogonal_(layer.weight)`, desc: 'Initialisations en PyTorch' }
                             ],
                             tips: [
                                 'Xavier pour tanh/sigmoid, He pour ReLU',
-                                'PyTorch utilise Kaiming par defaut pour nn.Linear'
+                                'PyTorch utilise Kaiming par défaut pour nn.Linear'
                             ],
                             warnings: []
                         }
@@ -639,20 +639,20 @@ init.orthogonal_(layer.weight)`, desc: 'Initialisations en PyTorch' }
             // ===============================================================
             {
                 id: 'deep-learning',
-                title: 'Deep Learning Avance',
+                title: 'Deep Learning Avancé',
                 icon: 'fa-layer-group',
                 color: 'border-l-4 border-orange-500',
                 commands: [
                     {
-                        cmd: 'Optimiseurs avances',
+                        cmd: 'Optimiseurs avancés',
                         desc: 'Adam, RMSprop, AdaGrad',
                         details: {
-                            explanation: 'Les optimiseurs adaptatifs ajustent le learning rate par parametre pour une meilleure convergence.',
+                            explanation: 'Les optimiseurs adaptatifs ajustent le learning rate par paramètre pour une meilleure convergence.',
                             syntax: '$$m_t = \\beta_1 m_{t-1} + (1-\\beta_1)g_t \\quad \\text{(Adam)}$$',
                             options: [
                                 { flag: 'SGD + Momentum', desc: '$$v_t = \\gamma v_{t-1} + \\eta \\nabla L$$' },
                                 { flag: 'AdaGrad', desc: 'Adapte le LR selon l\'historique des gradients' },
-                                { flag: 'RMSprop', desc: 'Moyenne mobile exponentielle des gradients carres' },
+                                { flag: 'RMSprop', desc: 'Moyenne mobile exponentielle des gradients carrés' },
                                 { flag: 'Adam', desc: 'Combine Momentum + RMSprop avec correction de biais' }
                             ],
                             examples: [
@@ -671,23 +671,23 @@ optimizer = optim.SGD(model.parameters(), lr=0.01, momentum=0.9)
 scheduler = optim.lr_scheduler.StepLR(optimizer, step_size=30, gamma=0.1)`, desc: 'Optimiseurs PyTorch' }
                             ],
                             tips: [
-                                'Adam est un bon choix par defaut',
-                                'AdamW est prefere pour les Transformers'
+                                'Adam est un bon choix par défaut',
+                                'AdamW est préféré pour les Transformers'
                             ],
                             warnings: []
                         }
                     },
                     {
-                        cmd: 'Regularisation',
+                        cmd: 'Régularisation',
                         desc: 'Dropout, BatchNorm, L2',
                         details: {
-                            explanation: 'La regularisation reduit l\'overfitting en contraignant le modele.',
+                            explanation: 'La régularisation réduit l\'overfitting en contraignant le modèle.',
                             syntax: '$$L_{reg} = L + \\lambda \\|W\\|_2^2$$',
                             options: [
-                                { flag: 'L2 (Weight decay)', desc: 'Penalise les grands poids' },
-                                { flag: 'Dropout', desc: 'Desactive aleatoirement des neurones pendant l\'entrainement' },
+                                { flag: 'L2 (Weight decay)', desc: 'Pénalise les grands poids' },
+                                { flag: 'Dropout', desc: 'Désactive aléatoirement des neurones pendant l\'entraînement' },
                                 { flag: 'Batch Normalization', desc: 'Normalise les activations par batch' },
-                                { flag: 'Layer Normalization', desc: 'Normalise par couche (prefere pour Transformers)' }
+                                { flag: 'Layer Normalization', desc: 'Normalise par couche (préféré pour Transformers)' }
                             ],
                             examples: [
                                 { code: `import torch.nn as nn
@@ -704,26 +704,26 @@ class RegularizedModel(nn.Module):
         )
 
 # L2 via weight_decay dans l'optimiseur
-optimizer = optim.Adam(model.parameters(), weight_decay=1e-4)`, desc: 'Regularisation en PyTorch' }
+optimizer = optim.Adam(model.parameters(), weight_decay=1e-4)`, desc: 'Régularisation en PyTorch' }
                             ],
                             tips: [
                                 'Dropout typique : 0.2-0.5',
-                                'BatchNorm accelere aussi l\'entrainement'
+                                'BatchNorm accélère aussi l\'entraînement'
                             ],
-                            warnings: ['Desactivez Dropout en mode eval()']
+                            warnings: ['Désactivez Dropout en mode eval()']
                         }
                     },
                     {
                         cmd: 'Data Augmentation',
-                        desc: 'Transformations pour l\'entrainement',
+                        desc: 'Transformations pour l\'entraînement',
                         details: {
-                            explanation: 'L\'augmentation de donnees genere des variations pour ameliorer la generalisation.',
-                            syntax: 'Transformations geometriques, color jittering, mixup',
+                            explanation: 'L\'augmentation de données génère des variations pour améliorer la généralisation.',
+                            syntax: 'Transformations géométriques, color jittering, mixup',
                             options: [
-                                { flag: 'Flip/Rotation', desc: 'Transformations geometriques' },
+                                { flag: 'Flip/Rotation', desc: 'Transformations géométriques' },
                                 { flag: 'Color jittering', desc: 'Variations de couleur' },
                                 { flag: 'Mixup', desc: '$$\\tilde{x} = \\lambda x_i + (1-\\lambda) x_j$$' },
-                                { flag: 'CutMix', desc: 'Decoupe et melange des regions' }
+                                { flag: 'CutMix', desc: 'Découpe et mélange des régions' }
                             ],
                             examples: [
                                 { code: `from torchvision import transforms
@@ -740,21 +740,21 @@ train_transform = transforms.Compose([
                             ],
                             tips: [
                                 'Augmentation uniquement sur le train set',
-                                'Mixup aide a la calibration des probabilites'
+                                'Mixup aide à la calibration des probabilités'
                             ],
                             warnings: []
                         }
                     },
                     {
                         cmd: 'Transfer Learning',
-                        desc: 'Fine-tuning de modeles pre-entraines',
+                        desc: 'Fine-tuning de modèles pré-entraînés',
                         details: {
-                            explanation: 'Reutiliser un modele entraine sur une grande base pour une tache specifique.',
-                            syntax: 'Charger pretrained -> Geler couches -> Entrainer tete',
+                            explanation: 'Réutiliser un modèle entraîné sur une grande base pour une tâche spécifique.',
+                            syntax: 'Charger pretrained -> Geler couches -> Entraîner tête',
                             options: [
-                                { flag: 'Feature extraction', desc: 'Geler tout sauf la derniere couche' },
-                                { flag: 'Fine-tuning', desc: 'Entrainer toutes les couches avec petit LR' },
-                                { flag: 'Gradual unfreezing', desc: 'Degeler progressivement les couches' }
+                                { flag: 'Feature extraction', desc: 'Geler tout sauf la dernière couche' },
+                                { flag: 'Fine-tuning', desc: 'Entraîner toutes les couches avec petit LR' },
+                                { flag: 'Gradual unfreezing', desc: 'Dégeler progressivement les couches' }
                             ],
                             examples: [
                                 { code: `from torchvision import models
@@ -776,7 +776,7 @@ optimizer = optim.Adam(model.parameters(), lr=1e-5)`, desc: 'Transfer learning P
                             ],
                             tips: [
                                 'Utilisez un petit learning rate pour le fine-tuning',
-                                'ImageNet pretrained fonctionne bien meme pour d\'autres domaines'
+                                'ImageNet pretrained fonctionne bien même pour d\'autres domaines'
                             ],
                             warnings: []
                         }
@@ -793,15 +793,15 @@ optimizer = optim.Adam(model.parameters(), lr=1e-5)`, desc: 'Transfer learning P
                 color: 'border-l-4 border-cyan-500',
                 commands: [
                     {
-                        cmd: 'Mecanisme d\'attention',
+                        cmd: 'Mécanisme d\'attention',
                         desc: 'Scaled dot-product attention',
                         details: {
-                            explanation: 'L\'attention permet au modele de se focaliser sur les parties pertinentes de l\'entree.',
+                            explanation: 'L\'attention permet au modèle de se focaliser sur les parties pertinentes de l\'entrée.',
                             syntax: '$$\\text{Attention}(Q, K, V) = \\text{softmax}\\left(\\frac{QK^T}{\\sqrt{d_k}}\\right)V$$',
                             options: [
                                 { flag: 'Query (Q)', desc: 'Ce qu\'on cherche' },
                                 { flag: 'Key (K)', desc: 'Ce avec quoi on compare' },
-                                { flag: 'Value (V)', desc: 'L\'information a extraire' },
+                                { flag: 'Value (V)', desc: 'L\'information à extraire' },
                                 { flag: 'Scaling', desc: '$$\\sqrt{d_k}$$ stabilise les gradients' }
                             ],
                             examples: [
@@ -819,22 +819,22 @@ def scaled_dot_product_attention(Q, K, V, mask=None):
     return torch.matmul(attention_weights, V)`, desc: 'Attention from scratch' }
                             ],
                             tips: [
-                                'Le scaling previent les gradients qui explosent',
-                                'Le masque est utilise pour l\'attention causale (GPT)'
+                                'Le scaling prévient les gradients qui explosent',
+                                'Le masque est utilisé pour l\'attention causale (GPT)'
                             ],
                             warnings: []
                         }
                     },
                     {
                         cmd: 'Multi-Head Attention',
-                        desc: 'Attention parallele sur plusieurs representations',
+                        desc: 'Attention parallèle sur plusieurs représentations',
                         details: {
-                            explanation: 'Plusieurs tetes d\'attention capturent differents types de relations.',
+                            explanation: 'Plusieurs têtes d\'attention capturent différents types de relations.',
                             syntax: '$$\\text{MultiHead}(Q, K, V) = \\text{Concat}(\\text{head}_1, ..., \\text{head}_h)W^O$$',
                             options: [
-                                { flag: 'Heads', desc: 'Nombre de tetes paralleles (8, 12, 16...)' },
-                                { flag: 'Projection', desc: 'Q, K, V projetes par des matrices apprises' },
-                                { flag: 'Concatenation', desc: 'Sorties concatenees puis projetees' }
+                                { flag: 'Heads', desc: 'Nombre de têtes parallèles (8, 12, 16...)' },
+                                { flag: 'Projection', desc: 'Q, K, V projetés par des matrices apprises' },
+                                { flag: 'Concaténation', desc: 'Sorties concaténées puis projetées' }
                             ],
                             examples: [
                                 { code: `import torch.nn as nn
@@ -866,8 +866,8 @@ class MultiHeadAttention(nn.Module):
         return self.W_o(attn)`, desc: 'Multi-Head Attention' }
                             ],
                             tips: [
-                                'd_model doit etre divisible par num_heads',
-                                'Plus de tetes = plus de patterns captures'
+                                'd_model doit être divisible par num_heads',
+                                'Plus de têtes = plus de patterns capturés'
                             ],
                             warnings: []
                         }
@@ -876,13 +876,13 @@ class MultiHeadAttention(nn.Module):
                         cmd: 'Architecture Transformer',
                         desc: 'Encoder-Decoder complet',
                         details: {
-                            explanation: 'Le Transformer est compose de blocs encoder/decoder avec attention et FFN.',
+                            explanation: 'Le Transformer est composé de blocs encoder/decoder avec attention et FFN.',
                             syntax: 'Encoder: Self-Attention -> FFN, Decoder: Masked Self-Attn -> Cross-Attn -> FFN',
                             options: [
                                 { flag: 'Encoder', desc: 'Self-attention bidirectionnelle' },
                                 { flag: 'Decoder', desc: 'Masked self-attention + cross-attention' },
-                                { flag: 'FFN', desc: '2 couches lineaires avec activation' },
-                                { flag: 'Add & Norm', desc: 'Connexions residuelles + Layer Norm' }
+                                { flag: 'FFN', desc: '2 couches linéaires avec activation' },
+                                { flag: 'Add & Norm', desc: 'Connexions résiduelles + Layer Norm' }
                             ],
                             examples: [
                                 { code: `import torch.nn as nn
@@ -912,7 +912,7 @@ class TransformerBlock(nn.Module):
                             ],
                             tips: [
                                 'Pre-norm (LN avant attention) est plus stable que post-norm',
-                                'd_ff est generalement 4 * d_model'
+                                'd_ff est généralement 4 * d_model'
                             ],
                             warnings: []
                         }
@@ -945,8 +945,8 @@ def sinusoidal_positional_encoding(max_len, d_model):
     return pe.unsqueeze(0)  # (1, max_len, d_model)`, desc: 'Positional Encoding sinusoidal' }
                             ],
                             tips: [
-                                'Sinusoidal permet de generaliser a des longueurs non vues',
-                                'RoPE est prefere dans les modeles recents'
+                                'Sinusoidal permet de généraliser à des longueurs non vues',
+                                'RoPE est préféré dans les modèles récents'
                             ],
                             warnings: []
                         }
@@ -966,12 +966,12 @@ def sinusoidal_positional_encoding(max_len, d_model):
                         cmd: 'Tokenization',
                         desc: 'BPE, SentencePiece, WordPiece',
                         details: {
-                            explanation: 'La tokenization decoupe le texte en unites traitables par le modele.',
+                            explanation: 'La tokenization découpe le texte en unités traitables par le modèle.',
                             syntax: 'Texte -> Tokens -> IDs',
                             options: [
-                                { flag: 'BPE', desc: 'Byte Pair Encoding - fusionne les paires frequentes' },
-                                { flag: 'WordPiece', desc: 'Similaire a BPE, utilise par BERT' },
-                                { flag: 'SentencePiece', desc: 'Tokenization indep. de la langue' },
+                                { flag: 'BPE', desc: 'Byte Pair Encoding - fusionne les paires fréquentes' },
+                                { flag: 'WordPiece', desc: 'Similaire à BPE, utilisé par BERT' },
+                                { flag: 'SentencePiece', desc: 'Tokenization indép. de la langue' },
                                 { flag: 'Byte-level', desc: 'Travaille directement sur les bytes (GPT-2)' }
                             ],
                             examples: [
@@ -1006,7 +1006,7 @@ decoded = tokenizer.decode(ids)
                             explanation: 'Les embeddings convertissent les tokens discrets en vecteurs continus.',
                             syntax: '$$E = E_{token} + E_{position} [+ E_{segment}]$$',
                             options: [
-                                { flag: 'Token embedding', desc: 'Representation apprise par token' },
+                                { flag: 'Token embedding', desc: 'Représentation apprise par token' },
                                 { flag: 'Position embedding', desc: 'Information de position' },
                                 { flag: 'Segment embedding', desc: 'Distingue les segments (BERT)' }
                             ],
@@ -1031,7 +1031,7 @@ class Embeddings(nn.Module):
                             ],
                             tips: [
                                 'd_model typique : 768 (BERT-base), 1024 (GPT-2), 4096 (GPT-3)',
-                                'Les embeddings sont partages entre input et output dans GPT'
+                                'Les embeddings sont partagés entre input et output dans GPT'
                             ],
                             warnings: []
                         }
@@ -1043,9 +1043,9 @@ class Embeddings(nn.Module):
                             explanation: 'GPT utilise un decoder (autoregressive), BERT un encoder (bidirectionnel).',
                             syntax: 'GPT: Masked self-attention, BERT: Full self-attention',
                             options: [
-                                { flag: 'GPT (Decoder)', desc: 'Prediction du token suivant, gauche-a-droite' },
+                                { flag: 'GPT (Decoder)', desc: 'Prédiction du token suivant, gauche-à-droite' },
                                 { flag: 'BERT (Encoder)', desc: 'Masked LM, attention bidirectionnelle' },
-                                { flag: 'T5 (Enc-Dec)', desc: 'Seq2seq pour toutes les taches' }
+                                { flag: 'T5 (Enc-Dec)', desc: 'Seq2seq pour toutes les tâches' }
                             ],
                             examples: [
                                 { code: `from transformers import AutoModel, AutoModelForCausalLM
@@ -1063,8 +1063,8 @@ last_hidden = outputs.last_hidden_state  # (batch, seq, hidden)
 generated = gpt.generate(input_ids, max_length=100)`, desc: 'BERT vs GPT avec HuggingFace' }
                             ],
                             tips: [
-                                'GPT pour la generation, BERT pour la comprehension',
-                                'Les modeles recents (GPT-4, Claude) sont decoder-only'
+                                'GPT pour la génération, BERT pour la compréhension',
+                                'Les modèles récents (GPT-4, Claude) sont decoder-only'
                             ],
                             warnings: []
                         }
@@ -1073,12 +1073,12 @@ generated = gpt.generate(input_ids, max_length=100)`, desc: 'BERT vs GPT avec Hu
                         cmd: 'Fine-tuning LLM',
                         desc: 'Full, LoRA, Prefix-tuning',
                         details: {
-                            explanation: 'Adapter un LLM pre-entraine a une tache specifique.',
+                            explanation: 'Adapter un LLM pré-entraîné à une tâche spécifique.',
                             syntax: 'Full fine-tuning vs Parameter-efficient methods',
                             options: [
-                                { flag: 'Full fine-tuning', desc: 'Tous les poids sont mis a jour' },
+                                { flag: 'Full fine-tuning', desc: 'Tous les poids sont mis à jour' },
                                 { flag: 'LoRA', desc: '$$W\' = W + BA$$ - matrices low-rank' },
-                                { flag: 'Prefix-tuning', desc: 'Ajoute des prefixes appris' },
+                                { flag: 'Prefix-tuning', desc: 'Ajoute des préfixes appris' },
                                 { flag: 'QLoRA', desc: 'LoRA + quantization 4-bit' }
                             ],
                             examples: [
@@ -1098,8 +1098,8 @@ model = get_peft_model(base_model, config)
 print(f"Trainable params: {model.num_parameters(only_trainable=True)}")`, desc: 'LoRA avec PEFT' }
                             ],
                             tips: [
-                                'LoRA reduit drastiquement la memoire requise',
-                                'r=8 ou r=16 sont de bons points de depart'
+                                'LoRA réduit drastiquement la mémoire requise',
+                                'r=8 ou r=16 sont de bons points de départ'
                             ],
                             warnings: []
                         }
@@ -1114,7 +1114,7 @@ print(f"Trainable params: {model.num_parameters(only_trainable=True)}")`, desc: 
                                 { flag: 'Zero-shot', desc: 'Sans exemple, juste l\'instruction' },
                                 { flag: 'Few-shot', desc: 'Quelques exemples dans le prompt' },
                                 { flag: 'Chain-of-thought', desc: '"Let\'s think step by step"' },
-                                { flag: 'System prompt', desc: 'Instructions de role/comportement' }
+                                { flag: 'System prompt', desc: 'Instructions de rôle/comportement' }
                             ],
                             examples: [
                                 { code: `# Zero-shot
@@ -1139,8 +1139,8 @@ Let's solve this step by step:
 Answer: 4 apples"""`, desc: 'Exemples de prompts' }
                             ],
                             tips: [
-                                'Few-shot ameliore souvent la qualite des reponses',
-                                'CoT aide pour les problemes de raisonnement'
+                                'Few-shot améliore souvent la qualité des réponses',
+                                'CoT aide pour les problèmes de raisonnement'
                             ],
                             warnings: []
                         }
@@ -1158,13 +1158,13 @@ Answer: 4 apples"""`, desc: 'Exemples de prompts' }
                 commands: [
                     {
                         cmd: 'Espace latent',
-                        desc: 'Representations compressee',
+                        desc: 'Représentations compressée',
                         details: {
-                            explanation: 'L\'espace latent est une representation compressee capturant les facteurs essentiels.',
+                            explanation: 'L\'espace latent est une représentation compressée capturant les facteurs essentiels.',
                             syntax: '$$z = E(x) \\quad x\' = D(z)$$',
                             options: [
-                                { flag: 'Encodeur', desc: 'Compresse x en representation z' },
-                                { flag: 'Decodeur', desc: 'Reconstruit x a partir de z' },
+                                { flag: 'Encodeur', desc: 'Compresse x en représentation z' },
+                                { flag: 'Décodeur', desc: 'Reconstruit x à partir de z' },
                                 { flag: 'Dimension', desc: 'Taille de l\'espace latent (bottleneck)' }
                             ],
                             examples: [
@@ -1189,8 +1189,8 @@ class Autoencoder(nn.Module):
         return self.decoder(z)`, desc: 'Autoencoder simple' }
                             ],
                             tips: [
-                                'La dimension latente controle le compromis compression/qualite',
-                                'L\'espace latent peut etre utilise pour l\'interpolation'
+                                'La dimension latente contrôle le compromis compression/qualité',
+                                'L\'espace latent peut être utilisé pour l\'interpolation'
                             ],
                             warnings: []
                         }
@@ -1199,11 +1199,11 @@ class Autoencoder(nn.Module):
                         cmd: 'Variational Autoencoder (VAE)',
                         desc: 'Autoencoder probabiliste',
                         details: {
-                            explanation: 'Le VAE apprend une distribution latente, permettant la generation de nouvelles donnees.',
+                            explanation: 'Le VAE apprend une distribution latente, permettant la génération de nouvelles données.',
                             syntax: '$$\\mathcal{L} = \\mathbb{E}[\\log p(x|z)] - D_{KL}(q(z|x) || p(z))$$',
                             options: [
                                 { flag: 'Reconstruction', desc: '$$\\mathbb{E}[\\log p(x|z)]$$' },
-                                { flag: 'KL divergence', desc: 'Regularise z vers N(0, I)' },
+                                { flag: 'KL divergence', desc: 'Régularise z vers N(0, I)' },
                                 { flag: 'Reparametrization', desc: '$$z = \\mu + \\sigma \\cdot \\epsilon$$' }
                             ],
                             examples: [
@@ -1231,7 +1231,7 @@ class Autoencoder(nn.Module):
     def forward(self, x):
         mu, log_var = self.encode(x)
         z = self.reparameterize(mu, log_var)
-        return self.decoder(z), mu, log_var`, desc: 'VAE implementation' }
+        return self.decoder(z), mu, log_var`, desc: 'VAE implémentation' }
                             ],
                             tips: [
                                 'Le reparametrization trick permet la backpropagation',
@@ -1241,16 +1241,16 @@ class Autoencoder(nn.Module):
                         }
                     },
                     {
-                        cmd: 'Modeles generatifs',
+                        cmd: 'Modèles génératifs',
                         desc: 'GAN, Diffusion, Flow',
                         details: {
-                            explanation: 'Modeles capables de generer de nouvelles donnees realistes.',
-                            syntax: 'Apprendre la distribution des donnees p(x)',
+                            explanation: 'Modèles capables de générer de nouvelles données réalistes.',
+                            syntax: 'Apprendre la distribution des données p(x)',
                             options: [
                                 { flag: 'GAN', desc: 'Generator vs Discriminator adversarial' },
-                                { flag: 'Diffusion', desc: 'Debruitage iteratif (DALL-E, Stable Diffusion)' },
+                                { flag: 'Diffusion', desc: 'Débruitage itératif (DALL-E, Stable Diffusion)' },
                                 { flag: 'Normalizing Flow', desc: 'Transformations inversibles' },
-                                { flag: 'Autoregressive', desc: 'Generation token par token' }
+                                { flag: 'Autoregressive', desc: 'Génération token par token' }
                             ],
                             examples: [
                                 { code: `# GAN simplifie
@@ -1281,8 +1281,8 @@ class Discriminator(nn.Module):
         return self.model(x)`, desc: 'GAN basique' }
                             ],
                             tips: [
-                                'Les modeles de diffusion dominent actuellement la generation d\'images',
-                                'Les GANs sont difficiles a entrainer (mode collapse)'
+                                'Les modèles de diffusion dominent actuellement la génération d\'images',
+                                'Les GANs sont difficiles à entraîner (mode collapse)'
                             ],
                             warnings: []
                         }
@@ -1291,11 +1291,11 @@ class Discriminator(nn.Module):
                         cmd: 'JEPA / Representation Learning',
                         desc: 'Joint Embedding Predictive Architecture',
                         details: {
-                            explanation: 'JEPA apprend des representations en predisant dans l\'espace latent plutot que pixel.',
+                            explanation: 'JEPA apprend des représentations en prédisant dans l\'espace latent plutôt que pixel.',
                             syntax: '$$\\min \\|s_y - \\text{Predictor}(s_x, z)\\|^2$$',
                             options: [
-                                { flag: 'Encoder', desc: 'Extrait representation de l\'observation' },
-                                { flag: 'Predictor', desc: 'Predit la representation future/cible' },
+                                { flag: 'Encoder', desc: 'Extrait représentation de l\'observation' },
+                                { flag: 'Predictor', desc: 'Prédit la représentation future/cible' },
                                 { flag: 'Target encoder', desc: 'EMA de l\'encoder (pas de gradient)' }
                             ],
                             examples: [
@@ -1322,8 +1322,8 @@ class JEPA(nn.Module):
         return F.mse_loss(predicted, target_repr)`, desc: 'JEPA conceptuel' }
                             ],
                             tips: [
-                                'JEPA evite les predictions pixel qui sont trop detaillees',
-                                'Approche auto-supervisee sans labels'
+                                'JEPA évite les prédictions pixel qui sont trop détaillées',
+                                'Approche auto-supervisée sans labels'
                             ],
                             warnings: []
                         }
@@ -1343,12 +1343,12 @@ class JEPA(nn.Module):
                         cmd: 'Maximum Likelihood Estimation',
                         desc: 'Estimation par vraisemblance',
                         details: {
-                            explanation: 'MLE trouve les parametres qui maximisent la probabilite des donnees observees.',
+                            explanation: 'MLE trouve les paramètres qui maximisent la probabilité des données observées.',
                             syntax: '$$\\hat{\\theta}_{MLE} = \\arg\\max_\\theta \\prod_i p(x_i | \\theta)$$',
                             options: [
                                 { flag: 'Log-likelihood', desc: '$$\\mathcal{L}(\\theta) = \\sum_i \\log p(x_i | \\theta)$$' },
-                                { flag: 'NLL', desc: 'Negative log-likelihood (a minimiser)' },
-                                { flag: 'Cross-entropy', desc: 'Equivalent a NLL pour classification' }
+                                { flag: 'NLL', desc: 'Negative log-likelihood (à minimiser)' },
+                                { flag: 'Cross-entropy', desc: 'Équivalent à NLL pour classification' }
                             ],
                             examples: [
                                 { code: `import torch
@@ -1367,20 +1367,20 @@ loss = F.mse_loss(predictions, targets)`, desc: 'MLE en pratique' }
                             ],
                             tips: [
                                 'Cross-entropy pour classification = MLE',
-                                'MSE pour regression = MLE avec bruit gaussien'
+                                'MSE pour régression = MLE avec bruit gaussien'
                             ],
-                            warnings: ['MLE peut overfitter sans regularisation']
+                            warnings: ['MLE peut overfitter sans régularisation']
                         }
                     },
                     {
                         cmd: 'Maximum A Posteriori (MAP)',
                         desc: 'MLE avec prior',
                         details: {
-                            explanation: 'MAP ajoute un prior sur les parametres, equivalent a la regularisation.',
+                            explanation: 'MAP ajoute un prior sur les paramètres, équivalent à la régularisation.',
                             syntax: '$$\\hat{\\theta}_{MAP} = \\arg\\max_\\theta p(\\theta | X) = \\arg\\max_\\theta p(X|\\theta) p(\\theta)$$',
                             options: [
-                                { flag: 'Prior gaussien', desc: 'Equivalent a regularisation L2' },
-                                { flag: 'Prior Laplace', desc: 'Equivalent a regularisation L1' }
+                                { flag: 'Prior gaussien', desc: 'Équivalent à régularisation L2' },
+                                { flag: 'Prior Laplace', desc: 'Équivalent à régularisation L1' }
                             ],
                             examples: [
                                 { code: `# MAP avec prior gaussien = L2 regularization
@@ -1394,7 +1394,7 @@ optimizer = torch.optim.Adam(
 )
 
 # La loss totale devient:
-# L_MAP = L_data + lambda * ||W||^2`, desc: 'MAP = regularisation' }
+# L_MAP = L_data + lambda * ||W||^2`, desc: 'MAP = régularisation' }
                             ],
                             tips: [
                                 'weight_decay dans les optimiseurs = prior gaussien',
@@ -1404,15 +1404,15 @@ optimizer = torch.optim.Adam(
                         }
                     },
                     {
-                        cmd: 'Inference Bayesienne',
-                        desc: 'Distribution posterieure complete',
+                        cmd: 'Inférence Bayésienne',
+                        desc: 'Distribution postérieure complète',
                         details: {
-                            explanation: 'L\'inference bayesienne calcule la distribution complete des parametres, pas juste un point.',
+                            explanation: 'L\'inférence bayésienne calcule la distribution complète des paramètres, pas juste un point.',
                             syntax: '$$p(\\theta | X) = \\frac{p(X | \\theta) p(\\theta)}{p(X)}$$',
                             options: [
                                 { flag: 'Prior', desc: '$$p(\\theta)$$ - croyance initiale' },
                                 { flag: 'Likelihood', desc: '$$p(X|\\theta)$$ - vraisemblance' },
-                                { flag: 'Posterior', desc: '$$p(\\theta|X)$$ - croyance mise a jour' },
+                                { flag: 'Posterior', desc: '$$p(\\theta|X)$$ - croyance mise à jour' },
                                 { flag: 'Evidence', desc: '$$p(X) = \\int p(X|\\theta)p(\\theta)d\\theta$$' }
                             ],
                             examples: [
@@ -1433,11 +1433,11 @@ def guide(x, y):
     # Variational posterior q(w, b)
     w_loc = pyro.param("w_loc", torch.tensor(0.))
     w_scale = pyro.param("w_scale", torch.tensor(1.))
-    pyro.sample("w", dist.Normal(w_loc, w_scale))`, desc: 'Inference bayesienne avec Pyro' }
+    pyro.sample("w", dist.Normal(w_loc, w_scale))`, desc: 'Inférence bayésienne avec Pyro' }
                             ],
                             tips: [
-                                'L\'inference exacte est souvent intractable',
-                                'MCMC et inference variationnelle sont des approximations'
+                                'L\'inférence exacte est souvent intractable',
+                                'MCMC et inférence variationnelle sont des approximations'
                             ],
                             warnings: []
                         }
@@ -1446,13 +1446,13 @@ def guide(x, y):
                         cmd: 'Uncertainty Quantification',
                         desc: 'Estimation de l\'incertitude',
                         details: {
-                            explanation: 'Quantifier l\'incertitude des predictions du modele.',
-                            syntax: 'Incertitude aleatoire vs epistemique',
+                            explanation: 'Quantifier l\'incertitude des prédictions du modèle.',
+                            syntax: 'Incertitude aléatoire vs épistémique',
                             options: [
                                 { flag: 'MC Dropout', desc: 'Dropout au test time + moyenne' },
-                                { flag: 'Ensemble', desc: 'Plusieurs modeles, variance des predictions' },
-                                { flag: 'Aleatoire', desc: 'Bruit inherent aux donnees' },
-                                { flag: 'Epistemique', desc: 'Incertitude du modele (manque de donnees)' }
+                                { flag: 'Ensemble', desc: 'Plusieurs modèles, variance des prédictions' },
+                                { flag: 'Aléatoire', desc: 'Bruit inhérent aux données' },
+                                { flag: 'Épistémique', desc: 'Incertitude du modèle (manque de données)' }
                             ],
                             examples: [
                                 { code: `# MC Dropout
@@ -1475,8 +1475,8 @@ mean = torch.stack(predictions).mean(dim=0)
 uncertainty = torch.stack(predictions).std(dim=0)`, desc: 'Quantification d\'incertitude' }
                             ],
                             tips: [
-                                'L\'incertitude epistemique diminue avec plus de donnees',
-                                'L\'incertitude aleatoire est irreductible'
+                                'L\'incertitude épistémique diminue avec plus de données',
+                                'L\'incertitude aléatoire est irréductible'
                             ],
                             warnings: []
                         }

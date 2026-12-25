@@ -26,7 +26,7 @@
                     <i class="fab fa-docker text-3xl text-sky-400"></i>
                 </div>
                 <h1 class="text-3xl font-bold mb-2 gradient-text">Docker et Docker Compose</h1>
-                <p class="text-slate-400">Images, conteneurs, volumes, reseaux et orchestration</p>
+                <p class="text-slate-400">Images, conteneurs, volumes, réseaux et orchestration</p>
             </div>
         </div>
     </header>
@@ -54,7 +54,7 @@
         const cheatsheetData = [
             {
                 id: 'build-images',
-                title: '📦 Creer et Gerer des Images',
+                title: '📦 Créer et Gérer des Images',
                 icon: 'fa-box',
                 color: 'border-l-4 border-blue-500',
                 commands: [
@@ -62,7 +62,7 @@
                         cmd: 'Construire une image',
                         desc: 'docker build -t name:tag .',
                         details: {
-                            explanation: 'Construit une image Docker a partir d\'un Dockerfile dans le repertoire courant ou specifie.',
+                            explanation: 'Construit une image Docker à partir d\'un Dockerfile dans le répertoire courant ou spécifie.',
                             syntax: 'docker build [OPTIONS] PATH | URL | -',
                             options: [
                                 { flag: '-t, --tag', desc: 'Nom et tag de l\'image (name:tag)' },
@@ -73,56 +73,56 @@
                             ],
                             examples: [
                                 { code: 'docker build -t myapp:1.0 .', desc: 'Build avec tag' },
-                                { code: 'docker build -t myapp:latest -f Dockerfile.prod .', desc: 'Dockerfile specifique' },
+                                { code: 'docker build -t myapp:latest -f Dockerfile.prod .', desc: 'Dockerfile spécifique' },
                                 { code: 'docker build --build-arg NODE_ENV=production -t myapp:prod .', desc: 'Avec build args' },
                                 { code: 'docker build --target builder -t myapp:builder .', desc: 'Multi-stage target' }
                             ],
                             tips: ['Utilisez .dockerignore pour exclure les fichiers inutiles', 'Ordonnez les instructions du moins au plus changeant pour optimiser le cache'],
-                            warnings: ['Le contexte de build inclut tous les fichiers du repertoire']
+                            warnings: ['Le contexte de build inclut tous les fichiers du répertoire']
                         }
                     },
                     {
-                        cmd: 'Ecrire un Dockerfile efficace',
+                        cmd: 'Écrire un Dockerfile efficace',
                         desc: 'FROM, RUN, COPY, CMD, best practices',
                         details: {
-                            explanation: 'Structure et bonnes pratiques pour ecrire un Dockerfile optimise.',
+                            explanation: 'Structure et bonnes pratiques pour écrire un Dockerfile optimisé.',
                             syntax: 'FROM base\nRUN commands\nCOPY src dest\nCMD ["executable"]',
                             options: [
                                 { flag: 'FROM', desc: 'Image de base' },
-                                { flag: 'RUN', desc: 'Execute une commande (nouvelle layer)' },
+                                { flag: 'RUN', desc: 'Exécute une commande (nouvelle layer)' },
                                 { flag: 'COPY', desc: 'Copie fichiers du contexte' },
                                 { flag: 'ADD', desc: 'Copie + extraction archives/URLs' },
-                                { flag: 'CMD', desc: 'Commande par defaut au demarrage' },
-                                { flag: 'ENTRYPOINT', desc: 'Point d\'entree fixe' },
-                                { flag: 'WORKDIR', desc: 'Repertoire de travail' },
+                                { flag: 'CMD', desc: 'Commande par défaut au démarrage' },
+                                { flag: 'ENTRYPOINT', desc: 'Point d\'entrée fixe' },
+                                { flag: 'WORKDIR', desc: 'Répertoire de travail' },
                                 { flag: 'ENV', desc: 'Variables d\'environnement' },
                                 { flag: 'EXPOSE', desc: 'Documente les ports' },
                                 { flag: 'ARG', desc: 'Variables de build' }
                             ],
                             examples: [
-                                { code: '# Python app\nFROM python:3.11-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nEXPOSE 8000\nCMD ["python", "app.py"]', desc: 'App Python optimisee' },
+                                { code: '# Python app\nFROM python:3.11-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nEXPOSE 8000\nCMD ["python", "app.py"]', desc: 'App Python optimisée' },
                                 { code: '# Node.js app\nFROM node:20-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --only=production\nCOPY . .\nEXPOSE 3000\nCMD ["node", "server.js"]', desc: 'App Node.js' }
                             ],
-                            tips: ['Utilisez des images slim/alpine pour reduire la taille', 'Combinez les RUN pour reduire les layers', 'Copiez d\'abord les dependances puis le code'],
-                            warnings: ['Evitez ADD sauf pour extraire des archives', 'Ne stockez jamais de secrets dans le Dockerfile']
+                            tips: ['Utilisez des images slim/alpine pour réduire la taille', 'Combinez les RUN pour réduire les layers', 'Copiez d\'abord les dépendances puis le code'],
+                            warnings: ['Évitez ADD sauf pour extraire des archives', 'Ne stockez jamais de secrets dans le Dockerfile']
                         }
                     },
                     {
                         cmd: 'Multi-stage builds',
-                        desc: 'Builder pattern, reduire taille',
+                        desc: 'Builder pattern, réduire taille',
                         details: {
-                            explanation: 'Utilise plusieurs FROM pour separer build et runtime, reduisant la taille finale.',
+                            explanation: 'Utilise plusieurs FROM pour séparer build et runtime, réduisant la taille finale.',
                             syntax: 'FROM base AS builder\n...\nFROM runtime\nCOPY --from=builder /path /path',
                             options: [
                                 { flag: 'AS name', desc: 'Nomme le stage' },
                                 { flag: '--from=stage', desc: 'Copie depuis un stage' },
-                                { flag: '--target', desc: 'Build jusqu\'a un stage specifique' }
+                                { flag: '--target', desc: 'Build jusqu\'à un stage spécifique' }
                             ],
                             examples: [
                                 { code: '# Multi-stage Go\nFROM golang:1.21 AS builder\nWORKDIR /app\nCOPY . .\nRUN CGO_ENABLED=0 go build -o main .\n\nFROM alpine:3.18\nCOPY --from=builder /app/main /main\nCMD ["/main"]', desc: 'Go: 1GB -> 15MB' },
                                 { code: '# Multi-stage React\nFROM node:20 AS builder\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci\nCOPY . .\nRUN npm run build\n\nFROM nginx:alpine\nCOPY --from=builder /app/dist /usr/share/nginx/html', desc: 'React avec Nginx' }
                             ],
-                            tips: ['Reduit drastiquement la taille des images', 'Le stage final ne contient que le necessaire'],
+                            tips: ['Réduit drastiquement la taille des images', 'Le stage final ne contient que le nécessaire'],
                             warnings: []
                         }
                     },
@@ -130,10 +130,10 @@
                         cmd: 'Tagger et versionner',
                         desc: 'docker tag, semantic versioning',
                         details: {
-                            explanation: 'Ajoute des tags a une image pour la versionner et la referencer facilement.',
+                            explanation: 'Ajoute des tags à une image pour la versionner et la référencer facilement.',
                             syntax: 'docker tag SOURCE_IMAGE[:TAG] TARGET_IMAGE[:TAG]',
                             options: [
-                                { flag: 'latest', desc: 'Tag par defaut (derniere version)' },
+                                { flag: 'latest', desc: 'Tag par défaut (dernière version)' },
                                 { flag: 'v1.0.0', desc: 'Semantic versioning' },
                                 { flag: 'sha-abc123', desc: 'Tag par commit SHA' }
                             ],
@@ -142,27 +142,27 @@
                                 { code: 'docker tag myapp:latest registry.example.com/myapp:1.0.0', desc: 'Tag pour registry' },
                                 { code: 'docker tag myapp:latest myapp:$(git rev-parse --short HEAD)', desc: 'Tag avec commit SHA' }
                             ],
-                            tips: ['Utilisez le semantic versioning (major.minor.patch)', 'Tagguez aussi avec le SHA du commit pour tracabilite'],
-                            warnings: ['latest ne signifie pas forcement la plus recente - evitez en production']
+                            tips: ['Utilisez le semantic versioning (major.minor.patch)', 'Tagguez aussi avec le SHA du commit pour traçabilité'],
+                            warnings: ['latest ne signifie pas forcément la plus récente - évitez en production']
                         }
                     },
                     {
                         cmd: 'Inspecter une image',
                         desc: 'docker image inspect, history, layers',
                         details: {
-                            explanation: 'Examine les details, l\'historique et les layers d\'une image.',
+                            explanation: 'Examine les détails, l\'historique et les layers d\'une image.',
                             syntax: 'docker image inspect IMAGE\ndocker history IMAGE',
                             options: [
-                                { flag: 'inspect', desc: 'Details complets (JSON)' },
+                                { flag: 'inspect', desc: 'Détails complets (JSON)' },
                                 { flag: 'history', desc: 'Historique des layers' },
                                 { flag: '--format', desc: 'Format de sortie Go template' },
-                                { flag: '--no-trunc', desc: 'Affiche les commandes completes' }
+                                { flag: '--no-trunc', desc: 'Affiche les commandes complètes' }
                             ],
                             examples: [
-                                { code: 'docker image inspect myapp:latest', desc: 'Details complets' },
+                                { code: 'docker image inspect myapp:latest', desc: 'Détails complets' },
                                 { code: 'docker history myapp:latest --no-trunc', desc: 'Historique des layers' },
                                 { code: 'docker image inspect -f "{{.Size}}" myapp:latest', desc: 'Taille de l\'image' },
-                                { code: 'docker image ls --format "table {{.Repository}}\\t{{.Tag}}\\t{{.Size}}"', desc: 'Liste formatee' }
+                                { code: 'docker image ls --format "table {{.Repository}}\\t{{.Tag}}\\t{{.Size}}"', desc: 'Liste formatée' }
                             ],
                             tips: ['Utilisez jq pour parser le JSON', 'dive est un outil pour analyser les layers interactivement'],
                             warnings: []
@@ -172,7 +172,7 @@
             },
             {
                 id: 'run-containers',
-                title: '🚀 Executer des Conteneurs',
+                title: '🚀 Exécuter des Conteneurs',
                 icon: 'fa-play',
                 color: 'border-l-4 border-green-500',
                 commands: [
@@ -180,30 +180,30 @@
                         cmd: 'Lancer un conteneur',
                         desc: 'docker run -d --name -p',
                         details: {
-                            explanation: 'Demarre un nouveau conteneur a partir d\'une image.',
+                            explanation: 'Démarre un nouveau conteneur à partir d\'une image.',
                             syntax: 'docker run [OPTIONS] IMAGE [COMMAND] [ARG...]',
                             options: [
-                                { flag: '-d, --detach', desc: 'Mode arriere-plan (daemon)' },
+                                { flag: '-d, --detach', desc: 'Mode arrière-plan (daemon)' },
                                 { flag: '--name', desc: 'Nom du conteneur' },
                                 { flag: '-p, --publish', desc: 'Mappe port host:container' },
-                                { flag: '--rm', desc: 'Supprime le conteneur a l\'arret' },
-                                { flag: '--restart', desc: 'Politique de redemarrage' }
+                                { flag: '--rm', desc: 'Supprime le conteneur à l\'arrêt' },
+                                { flag: '--restart', desc: 'Politique de redémarrage' }
                             ],
                             examples: [
                                 { code: 'docker run -d --name web -p 8080:80 nginx', desc: 'Nginx sur port 8080' },
                                 { code: 'docker run -d --name db -p 5432:5432 -e POSTGRES_PASSWORD=secret postgres:15', desc: 'PostgreSQL' },
                                 { code: 'docker run --rm -p 3000:3000 myapp:latest', desc: 'Temporaire' },
-                                { code: 'docker run -d --restart unless-stopped --name api myapp', desc: 'Redemarrage auto' }
+                                { code: 'docker run -d --restart unless-stopped --name api myapp', desc: 'Redémarrage auto' }
                             ],
                             tips: ['--rm est pratique pour les tests', 'Utilisez --restart pour les services en production'],
-                            warnings: ['Sans -d, le terminal est bloque par le conteneur']
+                            warnings: ['Sans -d, le terminal est bloqué par le conteneur']
                         }
                     },
                     {
                         cmd: 'Mode interactif et TTY',
                         desc: 'docker run -it, exec -it',
                         details: {
-                            explanation: 'Lance un conteneur ou execute une commande en mode interactif avec terminal.',
+                            explanation: 'Lance un conteneur ou exécute une commande en mode interactif avec terminal.',
                             syntax: 'docker run -it IMAGE [COMMAND]\ndocker exec -it CONTAINER COMMAND',
                             options: [
                                 { flag: '-i, --interactive', desc: 'Garde STDIN ouvert' },
@@ -227,7 +227,7 @@
                             explanation: 'Passe des variables d\'environnement au conteneur.',
                             syntax: 'docker run -e VAR=value IMAGE\ndocker run --env-file .env IMAGE',
                             options: [
-                                { flag: '-e, --env', desc: 'Definit une variable' },
+                                { flag: '-e, --env', desc: 'Définit une variable' },
                                 { flag: '--env-file', desc: 'Fichier de variables' }
                             ],
                             examples: [
@@ -235,7 +235,7 @@
                                 { code: 'docker run --env-file .env myapp', desc: 'Depuis fichier .env' },
                                 { code: '# .env file\nDATABASE_URL=postgres://user:pass@db:5432/app\nSECRET_KEY=mysecretkey', desc: 'Exemple .env' }
                             ],
-                            tips: ['--env-file est plus propre pour plusieurs variables', 'Sans valeur, -e VAR herite de l\'environnement hote'],
+                            tips: ['--env-file est plus propre pour plusieurs variables', 'Sans valeur, -e VAR hérite de l\'environnement hôte'],
                             warnings: ['Ne commitez jamais .env avec des secrets!']
                         }
                     },
@@ -243,40 +243,40 @@
                         cmd: 'Limiter les ressources',
                         desc: '--memory, --cpus, --pids-limit',
                         details: {
-                            explanation: 'Controle les ressources CPU, memoire et processus du conteneur.',
+                            explanation: 'Contrôle les ressources CPU, mémoire et processus du conteneur.',
                             syntax: 'docker run --memory=512m --cpus=1.5 IMAGE',
                             options: [
-                                { flag: '--memory, -m', desc: 'Limite memoire (ex: 512m, 2g)' },
+                                { flag: '--memory, -m', desc: 'Limite mémoire (ex: 512m, 2g)' },
                                 { flag: '--cpus', desc: 'Nombre de CPUs (ex: 1.5)' },
                                 { flag: '--pids-limit', desc: 'Limite de processus' }
                             ],
                             examples: [
-                                { code: 'docker run -d --memory=512m --memory-swap=1g myapp', desc: 'Limite memoire' },
-                                { code: 'docker run -d --cpus=2 --memory=1g myapp', desc: 'CPU et memoire' },
+                                { code: 'docker run -d --memory=512m --memory-swap=1g myapp', desc: 'Limite mémoire' },
+                                { code: 'docker run -d --cpus=2 --memory=1g myapp', desc: 'CPU et mémoire' },
                                 { code: 'docker run -d --pids-limit=100 myapp', desc: 'Limite processus' },
                                 { code: 'docker stats --no-stream', desc: 'Voir utilisation ressources' }
                             ],
-                            tips: ['Definissez toujours des limites en production', 'docker stats pour monitorer'],
-                            warnings: ['Le conteneur est kill si depasse la memoire (OOM)']
+                            tips: ['Définissez toujours des limites en production', 'docker stats pour monitorer'],
+                            warnings: ['Le conteneur est kill si dépasse la mémoire (OOM)']
                         }
                     },
                     {
                         cmd: 'Healthchecks',
                         desc: 'HEALTHCHECK, --health-cmd',
                         details: {
-                            explanation: 'Verifie periodiquement la sante du conteneur.',
+                            explanation: 'Vérifie périodiquement la santé du conteneur.',
                             syntax: 'HEALTHCHECK [OPTIONS] CMD command',
                             options: [
-                                { flag: '--interval', desc: 'Intervalle entre checks (defaut 30s)' },
-                                { flag: '--timeout', desc: 'Timeout du check (defaut 30s)' },
-                                { flag: '--retries', desc: 'Echecs avant unhealthy (defaut 3)' }
+                                { flag: '--interval', desc: 'Intervalle entre checks (défaut 30s)' },
+                                { flag: '--timeout', desc: 'Timeout du check (défaut 30s)' },
+                                { flag: '--retries', desc: 'Échecs avant unhealthy (défaut 3)' }
                             ],
                             examples: [
                                 { code: '# Dockerfile\nHEALTHCHECK --interval=30s --timeout=10s --retries=3 \\\n  CMD curl -f http://localhost:8080/health || exit 1', desc: 'Healthcheck HTTP' },
                                 { code: 'docker run -d --health-cmd="pg_isready -U postgres" \\\n  --health-interval=10s postgres:15', desc: 'PostgreSQL health' },
-                                { code: 'docker inspect --format="{{.State.Health.Status}}" mycontainer', desc: 'Verifier status' }
+                                { code: 'docker inspect --format="{{.State.Health.Status}}" mycontainer', desc: 'Vérifier status' }
                             ],
-                            tips: ['Utilisez --start-period pour les apps lentes a demarrer', 'Les orchestrateurs utilisent le healthcheck'],
+                            tips: ['Utilisez --start-period pour les apps lentes à démarrer', 'Les orchestrateurs utilisent le healthcheck'],
                             warnings: []
                         }
                     }
@@ -284,28 +284,28 @@
             },
             {
                 id: 'networking',
-                title: '🔗 Configurer le Reseau',
+                title: '🔗 Configurer le Réseau',
                 icon: 'fa-network-wired',
                 color: 'border-l-4 border-cyan-500',
                 commands: [
                     {
-                        cmd: 'Creer un reseau personnalise',
+                        cmd: 'Créer un réseau personnalisé',
                         desc: 'docker network create',
                         details: {
-                            explanation: 'Cree un reseau Docker pour isoler et connecter les conteneurs.',
+                            explanation: 'Crée un réseau Docker pour isoler et connecter les conteneurs.',
                             syntax: 'docker network create [OPTIONS] NETWORK',
                             options: [
                                 { flag: '--driver, -d', desc: 'Driver (bridge, overlay, host)' },
-                                { flag: '--subnet', desc: 'Subnet personnalise' },
-                                { flag: '--internal', desc: 'Pas d\'acces externe' }
+                                { flag: '--subnet', desc: 'Subnet personnalisé' },
+                                { flag: '--internal', desc: 'Pas d\'accès externe' }
                             ],
                             examples: [
-                                { code: 'docker network create mynetwork', desc: 'Reseau bridge simple' },
+                                { code: 'docker network create mynetwork', desc: 'Réseau bridge simple' },
                                 { code: 'docker network create --driver bridge --subnet 172.20.0.0/16 mynet', desc: 'Avec subnet' },
-                                { code: 'docker network create --internal isolated', desc: 'Reseau interne' },
-                                { code: 'docker network ls', desc: 'Lister les reseaux' }
+                                { code: 'docker network create --internal isolated', desc: 'Réseau interne' },
+                                { code: 'docker network ls', desc: 'Lister les réseaux' }
                             ],
-                            tips: ['Les conteneurs sur le meme reseau peuvent se joindre par nom'],
+                            tips: ['Les conteneurs sur le même réseau peuvent se joindre par nom'],
                             warnings: []
                         }
                     },
@@ -313,20 +313,20 @@
                         cmd: 'Connecter conteneurs',
                         desc: '--network, bridge, overlay',
                         details: {
-                            explanation: 'Connecte un conteneur a un ou plusieurs reseaux.',
+                            explanation: 'Connecte un conteneur à un ou plusieurs réseaux.',
                             syntax: 'docker run --network=NETWORK IMAGE\ndocker network connect NETWORK CONTAINER',
                             options: [
-                                { flag: '--network', desc: 'Reseau au demarrage' },
-                                { flag: 'bridge', desc: 'Reseau par defaut' },
-                                { flag: 'host', desc: 'Reseau de l\'hote' },
-                                { flag: 'none', desc: 'Pas de reseau' }
+                                { flag: '--network', desc: 'Réseau au démarrage' },
+                                { flag: 'bridge', desc: 'Réseau par défaut' },
+                                { flag: 'host', desc: 'Réseau de l\'hôte' },
+                                { flag: 'none', desc: 'Pas de réseau' }
                             ],
                             examples: [
-                                { code: 'docker run -d --network mynet --name web nginx', desc: 'Demarrer sur reseau' },
+                                { code: 'docker run -d --network mynet --name web nginx', desc: 'Démarrer sur réseau' },
                                 { code: 'docker network connect mynet existing_container', desc: 'Connecter existant' },
                                 { code: 'docker run --network host nginx', desc: 'Mode host' }
                             ],
-                            tips: ['Sur un meme reseau, les conteneurs se joignent par nom'],
+                            tips: ['Sur un même réseau, les conteneurs se joignent par nom'],
                             warnings: ['Le mode host n\'isole pas les ports']
                         }
                     },
@@ -334,10 +334,10 @@
                         cmd: 'Exposer des ports',
                         desc: '-p host:container, EXPOSE',
                         details: {
-                            explanation: 'Publie les ports du conteneur vers l\'hote.',
+                            explanation: 'Publie les ports du conteneur vers l\'hôte.',
                             syntax: 'docker run -p [host_ip:]host_port:container_port IMAGE',
                             options: [
-                                { flag: '-p 8080:80', desc: 'Port 8080 hote -> 80 conteneur' },
+                                { flag: '-p 8080:80', desc: 'Port 8080 hôte -> 80 conteneur' },
                                 { flag: '-p 127.0.0.1:8080:80', desc: 'Localhost uniquement' },
                                 { flag: '-P', desc: 'Publie tous les ports EXPOSE' }
                             ],
@@ -346,46 +346,46 @@
                                 { code: 'docker run -d -p 127.0.0.1:5432:5432 postgres', desc: 'Localhost seulement' },
                                 { code: 'docker port mycontainer', desc: 'Voir les mappings' }
                             ],
-                            tips: ['EXPOSE ne publie pas, -p publie', 'Utilisez 127.0.0.1 pour limiter l\'acces'],
-                            warnings: ['Par defaut, -p bind sur 0.0.0.0 (toutes interfaces)']
+                            tips: ['EXPOSE ne publie pas, -p publie', 'Utilisez 127.0.0.1 pour limiter l\'accès'],
+                            warnings: ['Par défaut, -p bind sur 0.0.0.0 (toutes interfaces)']
                         }
                     },
                     {
-                        cmd: 'DNS et resolution de noms',
+                        cmd: 'DNS et résolution de noms',
                         desc: '--dns, service discovery',
                         details: {
-                            explanation: 'Configure le DNS et la resolution de noms dans les conteneurs.',
+                            explanation: 'Configure le DNS et la résolution de noms dans les conteneurs.',
                             syntax: 'docker run --dns=8.8.8.8 IMAGE',
                             options: [
-                                { flag: '--dns', desc: 'Serveur DNS personnalise' },
-                                { flag: '--add-host', desc: 'Entree /etc/hosts' },
+                                { flag: '--dns', desc: 'Serveur DNS personnalisé' },
+                                { flag: '--add-host', desc: 'Entrée /etc/hosts' },
                                 { flag: '--hostname', desc: 'Hostname du conteneur' }
                             ],
                             examples: [
                                 { code: 'docker run --dns=8.8.8.8 myapp', desc: 'DNS Google' },
-                                { code: 'docker run --add-host=myservice:192.168.1.100 myapp', desc: 'Entree hosts' },
+                                { code: 'docker run --add-host=myservice:192.168.1.100 myapp', desc: 'Entrée hosts' },
                                 { code: '# Service discovery sur reseau custom\ndocker run --network mynet --name api myapp\n# Autre conteneur: http://api:8080', desc: 'DNS automatique' }
                             ],
-                            tips: ['Sur un reseau custom, les noms sont resolus automatiquement'],
+                            tips: ['Sur un réseau custom, les noms sont résolus automatiquement'],
                             warnings: []
                         }
                     },
                     {
-                        cmd: 'Inspecter le reseau',
+                        cmd: 'Inspecter le réseau',
                         desc: 'docker network inspect',
                         details: {
-                            explanation: 'Examine la configuration et les conteneurs connectes a un reseau.',
+                            explanation: 'Examine la configuration et les conteneurs connectés à un réseau.',
                             syntax: 'docker network inspect NETWORK',
                             options: [
-                                { flag: 'inspect', desc: 'Details complets (JSON)' },
+                                { flag: 'inspect', desc: 'Détails complets (JSON)' },
                                 { flag: '--format', desc: 'Format Go template' }
                             ],
                             examples: [
-                                { code: 'docker network inspect mynet', desc: 'Details du reseau' },
-                                { code: 'docker network inspect -f "{{range .Containers}}{{.Name}}{{end}}" mynet', desc: 'Conteneurs connectes' },
-                                { code: 'docker inspect -f "{{json .NetworkSettings.Networks}}" mycontainer | jq', desc: 'Reseaux d\'un conteneur' }
+                                { code: 'docker network inspect mynet', desc: 'Détails du réseau' },
+                                { code: 'docker network inspect -f "{{range .Containers}}{{.Name}}{{end}}" mynet', desc: 'Conteneurs connectés' },
+                                { code: 'docker inspect -f "{{json .NetworkSettings.Networks}}" mycontainer | jq', desc: 'Réseaux d\'un conteneur' }
                             ],
-                            tips: ['Utile pour debugger les problemes de connectivite'],
+                            tips: ['Utile pour debugger les problèmes de connectivité'],
                             warnings: []
                         }
                     }
@@ -393,15 +393,15 @@
             },
             {
                 id: 'volumes',
-                title: '💾 Gerer les Volumes',
+                title: '💾 Gérer les Volumes',
                 icon: 'fa-hdd',
                 color: 'border-l-4 border-yellow-500',
                 commands: [
                     {
-                        cmd: 'Creer un volume persistant',
+                        cmd: 'Créer un volume persistant',
                         desc: 'docker volume create',
                         details: {
-                            explanation: 'Cree un volume Docker pour persister les donnees.',
+                            explanation: 'Crée un volume Docker pour persister les données.',
                             syntax: 'docker volume create [OPTIONS] [VOLUME]',
                             options: [
                                 { flag: '--name', desc: 'Nom du volume' },
@@ -410,18 +410,18 @@
                             examples: [
                                 { code: 'docker volume create mydata', desc: 'Volume simple' },
                                 { code: 'docker volume ls', desc: 'Lister les volumes' },
-                                { code: 'docker volume inspect mydata', desc: 'Details du volume' },
+                                { code: 'docker volume inspect mydata', desc: 'Détails du volume' },
                                 { code: 'docker volume rm mydata', desc: 'Supprimer un volume' }
                             ],
-                            tips: ['Les volumes persistent meme si le conteneur est supprime'],
-                            warnings: ['docker volume rm supprime les donnees definitivement']
+                            tips: ['Les volumes persistent même si le conteneur est supprimé'],
+                            warnings: ['docker volume rm supprime les données définitivement']
                         }
                     },
                     {
-                        cmd: 'Monter un dossier hote',
+                        cmd: 'Monter un dossier hôte',
                         desc: '-v /host:/container, bind mounts',
                         details: {
-                            explanation: 'Monte un repertoire de l\'hote dans le conteneur (bind mount).',
+                            explanation: 'Monte un répertoire de l\'hôte dans le conteneur (bind mount).',
                             syntax: 'docker run -v /host/path:/container/path IMAGE',
                             options: [
                                 { flag: '-v, --volume', desc: 'Syntaxe courte' },
@@ -429,39 +429,39 @@
                                 { flag: ':ro', desc: 'Lecture seule' }
                             ],
                             examples: [
-                                { code: 'docker run -v $(pwd):/app myapp', desc: 'Repertoire courant' },
-                                { code: 'docker run -v /data/db:/var/lib/postgresql/data postgres', desc: 'Donnees DB' },
+                                { code: 'docker run -v $(pwd):/app myapp', desc: 'Répertoire courant' },
+                                { code: 'docker run -v /data/db:/var/lib/postgresql/data postgres', desc: 'Données DB' },
                                 { code: 'docker run -v $(pwd)/config:/app/config:ro myapp', desc: 'Config read-only' }
                             ],
-                            tips: ['Utilisez $(pwd) pour le chemin courant', ':ro protege les fichiers hote'],
-                            warnings: ['Le chemin hote doit etre absolu']
+                            tips: ['Utilisez $(pwd) pour le chemin courant', ':ro protège les fichiers hôte'],
+                            warnings: ['Le chemin hôte doit être absolu']
                         }
                     },
                     {
-                        cmd: 'Volumes nommes vs anonymes',
+                        cmd: 'Volumes nommés vs anonymes',
                         desc: 'Named volumes, data containers',
                         details: {
-                            explanation: 'Difference entre volumes nommes (geres par Docker) et bind mounts.',
+                            explanation: 'Différence entre volumes nommés (gérés par Docker) et bind mounts.',
                             syntax: 'docker run -v volumename:/path IMAGE',
                             options: [
-                                { flag: 'volume_name:/path', desc: 'Volume nomme' },
+                                { flag: 'volume_name:/path', desc: 'Volume nommé' },
                                 { flag: '/path', desc: 'Volume anonyme' },
                                 { flag: '/host:/path', desc: 'Bind mount' }
                             ],
                             examples: [
-                                { code: 'docker run -v postgres_data:/var/lib/postgresql/data postgres', desc: 'Volume nomme' },
+                                { code: 'docker run -v postgres_data:/var/lib/postgresql/data postgres', desc: 'Volume nommé' },
                                 { code: 'docker run -v /var/lib/mysql mysql', desc: 'Volume anonyme' },
                                 { code: 'docker volume inspect postgres_data | jq ".[0].Mountpoint"', desc: 'Localisation' }
                             ],
-                            tips: ['Volumes nommes: portables, geres par Docker'],
+                            tips: ['Volumes nommés: portables, gérés par Docker'],
                             warnings: []
                         }
                     },
                     {
                         cmd: 'Sauvegarder et restaurer',
-                        desc: 'docker cp, backup strategies',
+                        desc: 'docker cp, backup stratégies',
                         details: {
-                            explanation: 'Copie des fichiers entre l\'hote et le conteneur, strategies de backup.',
+                            explanation: 'Copie des fichiers entre l\'hôte et le conteneur, stratégies de backup.',
                             syntax: 'docker cp CONTAINER:SRC_PATH DEST_PATH',
                             options: [
                                 { flag: 'docker cp', desc: 'Copie fichiers' }
@@ -477,10 +477,10 @@
                         }
                     },
                     {
-                        cmd: 'tmpfs et volumes en memoire',
+                        cmd: 'tmpfs et volumes en mémoire',
                         desc: '--tmpfs, performance',
                         details: {
-                            explanation: 'Monte un systeme de fichiers en memoire (RAM).',
+                            explanation: 'Monte un système de fichiers en mémoire (RAM).',
                             syntax: 'docker run --tmpfs /path IMAGE',
                             options: [
                                 { flag: '--tmpfs', desc: 'Monte tmpfs simple' },
@@ -490,8 +490,8 @@
                                 { code: 'docker run --tmpfs /tmp myapp', desc: 'tmpfs simple' },
                                 { code: 'docker run --mount type=tmpfs,target=/tmp,tmpfs-size=100m myapp', desc: 'tmpfs avec limite' }
                             ],
-                            tips: ['Tres rapide (RAM)', 'Ideal pour les caches'],
-                            warnings: ['Les donnees sont perdues a l\'arret']
+                            tips: ['Très rapide (RAM)', 'Idéal pour les caches'],
+                            warnings: ['Les données sont perdues à l\'arrêt']
                         }
                     }
                 ]
@@ -506,51 +506,51 @@
                         cmd: 'Structure docker-compose.yml',
                         desc: 'services, networks, volumes',
                         details: {
-                            explanation: 'Definit une application multi-conteneurs dans un fichier YAML.',
+                            explanation: 'Définit une application multi-conteneurs dans un fichier YAML.',
                             syntax: 'services:\n  service_name:\n    image: ...\n    ports: [...]\nvolumes:\n  ...',
                             options: [
-                                { flag: 'services', desc: 'Definition des conteneurs' },
-                                { flag: 'networks', desc: 'Reseaux personnalises' },
-                                { flag: 'volumes', desc: 'Volumes nommes' }
+                                { flag: 'services', desc: 'Définition des conteneurs' },
+                                { flag: 'networks', desc: 'Réseaux personnalisés' },
+                                { flag: 'volumes', desc: 'Volumes nommés' }
                             ],
                             examples: [
-                                { code: 'services:\n  web:\n    image: nginx:alpine\n    ports:\n      - "8080:80"\n    depends_on:\n      - api\n  \n  api:\n    build: ./api\n    environment:\n      - DATABASE_URL=postgres://db:5432/app\n    depends_on:\n      - db\n  \n  db:\n    image: postgres:15\n    volumes:\n      - pgdata:/var/lib/postgresql/data\n\nvolumes:\n  pgdata:', desc: 'App complete' }
+                                { code: 'services:\n  web:\n    image: nginx:alpine\n    ports:\n      - "8080:80"\n    depends_on:\n      - api\n  \n  api:\n    build: ./api\n    environment:\n      - DATABASE_URL=postgres://db:5432/app\n    depends_on:\n      - db\n  \n  db:\n    image: postgres:15\n    volumes:\n      - pgdata:/var/lib/postgresql/data\n\nvolumes:\n  pgdata:', desc: 'App complète' }
                             ],
                             tips: ['Utilisez des noms explicites pour les services'],
                             warnings: []
                         }
                     },
                     {
-                        cmd: 'Demarrer et arreter les services',
+                        cmd: 'Démarrer et arrêter les services',
                         desc: 'docker compose up -d, down',
                         details: {
-                            explanation: 'Demarre, arrete et gere les services.',
+                            explanation: 'Démarre, arrête et gère les services.',
                             syntax: 'docker compose up [OPTIONS]\ndocker compose down [OPTIONS]',
                             options: [
-                                { flag: 'up', desc: 'Demarre les services' },
-                                { flag: '-d, --detach', desc: 'Mode arriere-plan' },
+                                { flag: 'up', desc: 'Démarre les services' },
+                                { flag: '-d, --detach', desc: 'Mode arrière-plan' },
                                 { flag: '--build', desc: 'Rebuild les images' },
-                                { flag: 'down', desc: 'Arrete et supprime' },
+                                { flag: 'down', desc: 'Arrête et supprime' },
                                 { flag: '-v, --volumes', desc: 'Supprime aussi les volumes' }
                             ],
                             examples: [
-                                { code: 'docker compose up -d', desc: 'Demarrer en arriere-plan' },
-                                { code: 'docker compose up -d --build', desc: 'Rebuild et demarrer' },
-                                { code: 'docker compose down', desc: 'Arreter et nettoyer' },
+                                { code: 'docker compose up -d', desc: 'Démarrer en arrière-plan' },
+                                { code: 'docker compose up -d --build', desc: 'Rebuild et démarrer' },
+                                { code: 'docker compose down', desc: 'Arrêter et nettoyer' },
                                 { code: 'docker compose down -v', desc: 'Supprimer volumes aussi' }
                             ],
                             tips: ['up --build force le rebuild des images'],
-                            warnings: ['down -v supprime les donnees!']
+                            warnings: ['down -v supprime les données!']
                         }
                     },
                     {
-                        cmd: 'Gerer plusieurs environnements',
+                        cmd: 'Gérer plusieurs environnements',
                         desc: 'docker-compose.override.yml, -f',
                         details: {
                             explanation: 'Utilise plusieurs fichiers Compose pour dev, staging, production.',
                             syntax: 'docker compose -f base.yml -f override.yml up',
                             options: [
-                                { flag: '-f, --file', desc: 'Fichier Compose specifique' },
+                                { flag: '-f, --file', desc: 'Fichier Compose spécifique' },
                                 { flag: '--profile', desc: 'Active un profil' },
                                 { flag: '.override.yml', desc: 'Override automatique' }
                             ],
@@ -563,21 +563,21 @@
                         }
                     },
                     {
-                        cmd: 'Dependances entre services',
+                        cmd: 'Dépendances entre services',
                         desc: 'depends_on, healthcheck',
                         details: {
-                            explanation: 'Controle l\'ordre de demarrage et attend que les services soient prets.',
+                            explanation: 'Contrôle l\'ordre de démarrage et attend que les services soient prêts.',
                             syntax: 'depends_on:\n  service:\n    condition: service_healthy',
                             options: [
-                                { flag: 'depends_on', desc: 'Ordre de demarrage' },
-                                { flag: 'service_started', desc: 'Demarre (defaut)' },
+                                { flag: 'depends_on', desc: 'Ordre de démarrage' },
+                                { flag: 'service_started', desc: 'Démarre (défaut)' },
                                 { flag: 'service_healthy', desc: 'Attend healthcheck OK' }
                             ],
                             examples: [
                                 { code: 'services:\n  api:\n    depends_on:\n      db:\n        condition: service_healthy\n  \n  db:\n    image: postgres:15\n    healthcheck:\n      test: pg_isready -U postgres\n      interval: 5s\n      retries: 5', desc: 'Avec healthcheck' }
                             ],
-                            tips: ['service_healthy attend que la DB soit vraiment prete'],
-                            warnings: ['depends_on simple n\'attend pas que le service soit pret']
+                            tips: ['service_healthy attend que la DB soit vraiment prête'],
+                            warnings: ['depends_on simple n\'attend pas que le service soit prêt']
                         }
                     },
                     {
@@ -595,7 +595,7 @@
                                 { code: 'services:\n  web:\n    deploy:\n      replicas: 3', desc: 'Replicas fichier' }
                             ],
                             tips: ['Utilisez un load balancer devant les replicas'],
-                            warnings: ['Chaque replica a besoin d\'un port different si expose']
+                            warnings: ['Chaque replica a besoin d\'un port différent si exposé']
                         }
                     },
                     {
@@ -606,15 +606,15 @@
                             syntax: 'docker compose logs [OPTIONS] [SERVICE...]',
                             options: [
                                 { flag: '-f, --follow', desc: 'Suit les logs en continu' },
-                                { flag: '--tail', desc: 'Dernieres N lignes' }
+                                { flag: '--tail', desc: 'Dernières N lignes' }
                             ],
                             examples: [
                                 { code: 'docker compose logs -f', desc: 'Tous les services' },
-                                { code: 'docker compose logs -f api db', desc: 'Services specifiques' },
-                                { code: 'docker compose logs --tail=100 api', desc: 'Dernieres 100 lignes' },
+                                { code: 'docker compose logs -f api db', desc: 'Services spécifiques' },
+                                { code: 'docker compose logs --tail=100 api', desc: 'Dernières 100 lignes' },
                                 { code: 'docker compose ps', desc: 'Status des services' }
                             ],
-                            tips: ['Ctrl+C pour arreter le suivi'],
+                            tips: ['Ctrl+C pour arrêter le suivi'],
                             warnings: []
                         }
                     }
@@ -622,7 +622,7 @@
             },
             {
                 id: 'debug-monitor',
-                title: '🔍 Deboguer et Monitorer',
+                title: '🔍 Déboguer et Monitorer',
                 icon: 'fa-bug',
                 color: 'border-l-4 border-red-500',
                 commands: [
@@ -633,46 +633,46 @@
                             explanation: 'Affiche les logs (stdout/stderr) d\'un conteneur.',
                             syntax: 'docker logs [OPTIONS] CONTAINER',
                             options: [
-                                { flag: '-f, --follow', desc: 'Suit en temps reel' },
-                                { flag: '--tail', desc: 'Dernieres N lignes' },
+                                { flag: '-f, --follow', desc: 'Suit en temps réel' },
+                                { flag: '--tail', desc: 'Dernières N lignes' },
                                 { flag: '--since', desc: 'Depuis (ex: 10m, 2h)' }
                             ],
                             examples: [
                                 { code: 'docker logs mycontainer', desc: 'Tous les logs' },
-                                { code: 'docker logs -f mycontainer', desc: 'Suivre en temps reel' },
-                                { code: 'docker logs --tail 100 mycontainer', desc: 'Dernieres 100 lignes' },
-                                { code: 'docker logs --since 1h mycontainer', desc: 'Derniere heure' }
+                                { code: 'docker logs -f mycontainer', desc: 'Suivre en temps réel' },
+                                { code: 'docker logs --tail 100 mycontainer', desc: 'Dernières 100 lignes' },
+                                { code: 'docker logs --since 1h mycontainer', desc: 'Dernière heure' }
                             ],
                             tips: ['Les logs sont stdout et stderr du PID 1'],
-                            warnings: ['Les logs peuvent devenir tres volumineux']
+                            warnings: ['Les logs peuvent devenir très volumineux']
                         }
                     },
                     {
                         cmd: 'Inspecter un conteneur',
                         desc: 'docker inspect, stats',
                         details: {
-                            explanation: 'Examine la configuration complete et l\'etat d\'un conteneur.',
+                            explanation: 'Examine la configuration complète et l\'état d\'un conteneur.',
                             syntax: 'docker inspect CONTAINER\ndocker stats [CONTAINER...]',
                             options: [
-                                { flag: 'inspect', desc: 'Configuration complete (JSON)' },
+                                { flag: 'inspect', desc: 'Configuration complète (JSON)' },
                                 { flag: '--format', desc: 'Template Go' },
-                                { flag: 'stats', desc: 'Ressources en temps reel' }
+                                { flag: 'stats', desc: 'Ressources en temps réel' }
                             ],
                             examples: [
-                                { code: 'docker inspect mycontainer', desc: 'Details complets' },
+                                { code: 'docker inspect mycontainer', desc: 'Détails complets' },
                                 { code: 'docker inspect -f "{{.State.Status}}" mycontainer', desc: 'Status' },
                                 { code: 'docker inspect -f "{{.NetworkSettings.IPAddress}}" mycontainer', desc: 'Adresse IP' },
-                                { code: 'docker stats', desc: 'Ressources temps reel' }
+                                { code: 'docker stats', desc: 'Ressources temps réel' }
                             ],
                             tips: ['jq est pratique pour parser le JSON'],
                             warnings: []
                         }
                     },
                     {
-                        cmd: 'Executer une commande dans un conteneur',
+                        cmd: 'Exécuter une commande dans un conteneur',
                         desc: 'docker exec -it bash',
                         details: {
-                            explanation: 'Execute une commande dans un conteneur en cours d\'execution.',
+                            explanation: 'Exécute une commande dans un conteneur en cours d\'exécution.',
                             syntax: 'docker exec [OPTIONS] CONTAINER COMMAND [ARG...]',
                             options: [
                                 { flag: '-i, --interactive', desc: 'STDIN interactif' },
@@ -693,12 +693,12 @@
                         cmd: 'Surveiller les ressources',
                         desc: 'docker stats, ctop',
                         details: {
-                            explanation: 'Monitore l\'utilisation CPU, memoire, reseau et I/O.',
+                            explanation: 'Monitore l\'utilisation CPU, mémoire, réseau et I/O.',
                             syntax: 'docker stats [OPTIONS] [CONTAINER...]',
                             options: [
-                                { flag: 'docker stats', desc: 'Stats temps reel' },
+                                { flag: 'docker stats', desc: 'Stats temps réel' },
                                 { flag: '--no-stream', desc: 'Une seule mesure' },
-                                { flag: '--format', desc: 'Format personnalise' }
+                                { flag: '--format', desc: 'Format personnalisé' }
                             ],
                             examples: [
                                 { code: 'docker stats', desc: 'Tous les conteneurs' },
@@ -710,22 +710,22 @@
                         }
                     },
                     {
-                        cmd: 'Deboguer un build echoue',
+                        cmd: 'Déboguer un build échoué',
                         desc: '--progress=plain, --no-cache',
                         details: {
-                            explanation: 'Options pour diagnostiquer les problemes de build d\'image.',
+                            explanation: 'Options pour diagnostiquer les problèmes de build d\'image.',
                             syntax: 'docker build --progress=plain --no-cache .',
                             options: [
                                 { flag: '--progress=plain', desc: 'Output complet' },
                                 { flag: '--no-cache', desc: 'Sans cache' },
-                                { flag: '--target', desc: 'Arrete a un stage' }
+                                { flag: '--target', desc: 'Arrête à un stage' }
                             ],
                             examples: [
-                                { code: 'docker build --progress=plain -t myapp .', desc: 'Output detaille' },
+                                { code: 'docker build --progress=plain -t myapp .', desc: 'Output détaillé' },
                                 { code: 'docker build --no-cache -t myapp .', desc: 'Sans cache' },
                                 { code: 'docker build --target builder -t myapp:debug .', desc: 'Jusqu\'au stage builder' }
                             ],
-                            tips: ['--progress=plain montre les commandes RUN completes'],
+                            tips: ['--progress=plain montre les commandes RUN complètes'],
                             warnings: []
                         }
                     }
@@ -733,7 +733,7 @@
             },
             {
                 id: 'security',
-                title: '🔐 Securiser les Conteneurs',
+                title: '🔐 Sécuriser les Conteneurs',
                 icon: 'fa-shield-alt',
                 color: 'border-l-4 border-orange-500',
                 commands: [
@@ -741,7 +741,7 @@
                         cmd: 'Utilisateur non-root',
                         desc: 'USER directive, --user',
                         details: {
-                            explanation: 'Execute le conteneur avec un utilisateur non-privilegie.',
+                            explanation: 'Exécute le conteneur avec un utilisateur non-privilégié.',
                             syntax: 'USER username\ndocker run --user 1000:1000 IMAGE',
                             options: [
                                 { flag: 'USER', desc: 'Directive Dockerfile' },
@@ -750,29 +750,29 @@
                             examples: [
                                 { code: '# Dockerfile\nFROM python:3.11-slim\nRUN useradd -m -u 1000 appuser\nWORKDIR /app\nCOPY --chown=appuser:appuser . .\nUSER appuser\nCMD ["python", "app.py"]', desc: 'Utilisateur dans Dockerfile' },
                                 { code: 'docker run --user 1000:1000 myapp', desc: 'Override runtime' },
-                                { code: 'docker run --user $(id -u):$(id -g) myapp', desc: 'UID/GID de l\'hote' }
+                                { code: 'docker run --user $(id -u):$(id -g) myapp', desc: 'UID/GID de l\'hôte' }
                             ],
                             tips: ['Toujours utiliser un user non-root en production'],
-                            warnings: ['Certaines images requierent root']
+                            warnings: ['Certaines images requièrent root']
                         }
                     },
                     {
-                        cmd: 'Scanner les vulnerabilites',
+                        cmd: 'Scanner les vulnérabilités',
                         desc: 'docker scout, trivy',
                         details: {
-                            explanation: 'Analyse les images pour detecter les CVE.',
+                            explanation: 'Analyse les images pour détecter les CVE.',
                             syntax: 'docker scout cves IMAGE\ntrivy image IMAGE',
                             options: [
-                                { flag: 'docker scout', desc: 'Scanner integre Docker' },
+                                { flag: 'docker scout', desc: 'Scanner intégré Docker' },
                                 { flag: 'trivy', desc: 'Scanner open source' }
                             ],
                             examples: [
                                 { code: 'docker scout cves myapp:latest', desc: 'Docker Scout' },
                                 { code: 'trivy image myapp:latest', desc: 'Trivy scan' },
-                                { code: 'trivy image --severity HIGH,CRITICAL myapp:latest', desc: 'Trivy severite' },
+                                { code: 'trivy image --severity HIGH,CRITICAL myapp:latest', desc: 'Trivy sévérité' },
                                 { code: 'trivy image --exit-code 1 --severity CRITICAL myapp:latest', desc: 'Fail si critique' }
                             ],
-                            tips: ['Integrez le scan dans votre CI/CD'],
+                            tips: ['Intégrez le scan dans votre CI/CD'],
                             warnings: []
                         }
                     },
@@ -780,36 +780,36 @@
                         cmd: 'Secrets et configs',
                         desc: 'docker secret, configs',
                         details: {
-                            explanation: 'Gere les donnees sensibles de maniere securisee.',
+                            explanation: 'Gère les données sensibles de manière sécurisée.',
                             syntax: 'docker secret create NAME FILE',
                             options: [
-                                { flag: 'secret', desc: 'Donnees sensibles (chiffrees)' },
+                                { flag: 'secret', desc: 'Données sensibles (chiffrées)' },
                                 { flag: 'config', desc: 'Fichiers de configuration' }
                             ],
                             examples: [
                                 { code: 'services:\n  db:\n    environment:\n      POSTGRES_PASSWORD_FILE: /run/secrets/db_password\n    secrets:\n      - db_password\n\nsecrets:\n  db_password:\n    file: ./secrets/db_password.txt', desc: 'Secret depuis fichier' }
                             ],
-                            tips: ['Les secrets sont montes dans /run/secrets/'],
+                            tips: ['Les secrets sont montés dans /run/secrets/'],
                             warnings: ['Ne commitez jamais les fichiers de secrets']
                         }
                     },
                     {
-                        cmd: 'Capacites et permissions',
+                        cmd: 'Capacités et permissions',
                         desc: '--cap-drop, --read-only',
                         details: {
-                            explanation: 'Reduit les privileges et capacites Linux du conteneur.',
+                            explanation: 'Réduit les privilèges et capacités Linux du conteneur.',
                             syntax: 'docker run --cap-drop=ALL --cap-add=NEEDED IMAGE',
                             options: [
-                                { flag: '--cap-drop', desc: 'Retire une capacite' },
-                                { flag: '--cap-add', desc: 'Ajoute une capacite' },
+                                { flag: '--cap-drop', desc: 'Retire une capacité' },
+                                { flag: '--cap-add', desc: 'Ajoute une capacité' },
                                 { flag: '--read-only', desc: 'Filesystem read-only' }
                             ],
                             examples: [
                                 { code: 'docker run --cap-drop=ALL --cap-add=NET_BIND_SERVICE myapp', desc: 'Minimum de caps' },
                                 { code: 'docker run --read-only --tmpfs /tmp myapp', desc: 'Read-only avec tmpfs' },
-                                { code: 'docker run --security-opt=no-new-privileges myapp', desc: 'Pas de privilege escalation' }
+                                { code: 'docker run --security-opt=no-new-privileges myapp', desc: 'Pas de privilège escalation' }
                             ],
-                            tips: ['--cap-drop=ALL puis ajoutez seulement le necessaire'],
+                            tips: ['--cap-drop=ALL puis ajoutez seulement le nécessaire'],
                             warnings: []
                         }
                     }
@@ -822,10 +822,10 @@
                 color: 'border-l-4 border-indigo-500',
                 commands: [
                     {
-                        cmd: 'Se connecter a un registry',
+                        cmd: 'Se connecter à un registry',
                         desc: 'docker login',
                         details: {
-                            explanation: 'Authentifie Docker aupres d\'un registry.',
+                            explanation: 'Authentifie Docker auprès d\'un registry.',
                             syntax: 'docker login [OPTIONS] [SERVER]',
                             options: [
                                 { flag: '-u, --username', desc: 'Nom d\'utilisateur' },
@@ -835,7 +835,7 @@
                                 { code: 'docker login', desc: 'Docker Hub (interactif)' },
                                 { code: 'docker login ghcr.io', desc: 'GitHub Container Registry' },
                                 { code: 'echo $DOCKER_TOKEN | docker login -u username --password-stdin', desc: 'Non-interactif (CI)' },
-                                { code: 'docker logout', desc: 'Se deconnecter' }
+                                { code: 'docker logout', desc: 'Se déconnecter' }
                             ],
                             tips: ['Utilisez --password-stdin en CI'],
                             warnings: ['Ne passez jamais le password en argument -p']
@@ -859,10 +859,10 @@
                         }
                     },
                     {
-                        cmd: 'Registry prive',
+                        cmd: 'Registry privé',
                         desc: 'Harbor, AWS ECR, Azure ACR',
                         details: {
-                            explanation: 'Configure et utilise des registries prives.',
+                            explanation: 'Configure et utilise des registries privés.',
                             syntax: 'docker login REGISTRY_URL\ndocker push REGISTRY_URL/image:tag',
                             options: [
                                 { flag: 'Harbor', desc: 'Registry open source' },
@@ -874,7 +874,7 @@
                                 { code: 'az acr login --name myregistry\ndocker push myregistry.azurecr.io/myapp:latest', desc: 'Azure ACR' }
                             ],
                             tips: ['Utilisez les outils cloud pour l\'authentification'],
-                            warnings: ['Les tokens ECR expirent apres 12h']
+                            warnings: ['Les tokens ECR expirent après 12h']
                         }
                     },
                     {
@@ -891,9 +891,9 @@
                                 { code: 'docker save -o myapp.tar myapp:latest', desc: 'Sauvegarder' },
                                 { code: 'docker save myapp:latest | gzip > myapp.tar.gz', desc: 'Compresse' },
                                 { code: 'docker load -i myapp.tar', desc: 'Charger' },
-                                { code: 'gunzip -c myapp.tar.gz | docker load', desc: 'Charger compresse' }
+                                { code: 'gunzip -c myapp.tar.gz | docker load', desc: 'Charger compressé' }
                             ],
-                            tips: ['Utile pour les environnements sans acces internet'],
+                            tips: ['Utile pour les environnements sans accès internet'],
                             warnings: []
                         }
                     }
@@ -906,10 +906,10 @@
                 color: 'border-l-4 border-teal-500',
                 commands: [
                     {
-                        cmd: 'Supprimer conteneurs arretes',
+                        cmd: 'Supprimer conteneurs arrêtés',
                         desc: 'docker container prune',
                         details: {
-                            explanation: 'Supprime tous les conteneurs qui ne sont pas en cours d\'execution.',
+                            explanation: 'Supprime tous les conteneurs qui ne sont pas en cours d\'exécution.',
                             syntax: 'docker container prune [OPTIONS]',
                             options: [
                                 { flag: '-f, --force', desc: 'Sans confirmation' },
@@ -920,27 +920,27 @@
                                 { code: 'docker container prune -f', desc: 'Sans confirmation' },
                                 { code: 'docker container prune --filter "until=24h"', desc: 'Plus de 24h' }
                             ],
-                            tips: ['Utilisez --filter pour etre selectif'],
+                            tips: ['Utilisez --filter pour être sélectif'],
                             warnings: []
                         }
                     },
                     {
-                        cmd: 'Supprimer images inutilisees',
+                        cmd: 'Supprimer images inutilisées',
                         desc: 'docker image prune -a',
                         details: {
-                            explanation: 'Supprime les images non utilisees par des conteneurs.',
+                            explanation: 'Supprime les images non utilisées par des conteneurs.',
                             syntax: 'docker image prune [OPTIONS]',
                             options: [
                                 { flag: 'prune', desc: 'Images dangling (sans tag)' },
-                                { flag: '-a, --all', desc: 'Toutes les images inutilisees' },
+                                { flag: '-a, --all', desc: 'Toutes les images inutilisées' },
                                 { flag: '-f, --force', desc: 'Sans confirmation' }
                             ],
                             examples: [
                                 { code: 'docker image prune', desc: 'Images dangling' },
-                                { code: 'docker image prune -a', desc: 'Toutes inutilisees' },
+                                { code: 'docker image prune -a', desc: 'Toutes inutilisées' },
                                 { code: 'docker image prune -a --filter "until=168h"', desc: 'Plus d\'une semaine' }
                             ],
-                            tips: ['-a supprime aussi les images taggees non utilisees'],
+                            tips: ['-a supprime aussi les images taggées non utilisées'],
                             warnings: ['prune -a peut supprimer des images que vous voulez garder']
                         }
                     },
@@ -948,10 +948,10 @@
                         cmd: 'Nettoyer tout',
                         desc: 'docker system prune',
                         details: {
-                            explanation: 'Supprime toutes les ressources Docker non utilisees.',
+                            explanation: 'Supprime toutes les ressources Docker non utilisées.',
                             syntax: 'docker system prune [OPTIONS]',
                             options: [
-                                { flag: '-a, --all', desc: 'Inclut images non utilisees' },
+                                { flag: '-a, --all', desc: 'Inclut images non utilisées' },
                                 { flag: '--volumes', desc: 'Inclut les volumes' },
                                 { flag: '-f, --force', desc: 'Sans confirmation' }
                             ],
@@ -960,8 +960,8 @@
                                 { code: 'docker system prune -a', desc: 'Avec images' },
                                 { code: 'docker system prune -a --volumes', desc: 'Tout (ATTENTION!)' }
                             ],
-                            tips: ['Ideal pour recuperer de l\'espace disque rapidement'],
-                            warnings: ['--volumes supprime les donnees des volumes!']
+                            tips: ['Idéal pour récupérer de l\'espace disque rapidement'],
+                            warnings: ['--volumes supprime les données des volumes!']
                         }
                     },
                     {
@@ -971,15 +971,15 @@
                             explanation: 'Affiche l\'utilisation de l\'espace disque par Docker.',
                             syntax: 'docker system df [OPTIONS]',
                             options: [
-                                { flag: 'df', desc: 'Resume de l\'espace' },
-                                { flag: '-v, --verbose', desc: 'Details par ressource' }
+                                { flag: 'df', desc: 'Résumé de l\'espace' },
+                                { flag: '-v, --verbose', desc: 'Détails par ressource' }
                             ],
                             examples: [
-                                { code: 'docker system df', desc: 'Resume' },
-                                { code: 'docker system df -v', desc: 'Details' },
+                                { code: 'docker system df', desc: 'Résumé' },
+                                { code: 'docker system df -v', desc: 'Détails' },
                                 { code: 'docker images --format "{{.Size}}\\t{{.Repository}}:{{.Tag}}" | sort -h', desc: 'Images par taille' }
                             ],
-                            tips: ['RECLAIMABLE montre ce que prune peut liberer'],
+                            tips: ['RECLAIMABLE montre ce que prune peut libérer'],
                             warnings: []
                         }
                     }
@@ -992,7 +992,7 @@
                 color: 'border-l-4 border-emerald-500',
                 commands: [
                     {
-                        cmd: 'Etape 1: Backend (Python/Node)',
+                        cmd: 'Étape 1: Backend (Python/Node)',
                         desc: 'Dockerfile, requirements/package.json',
                         details: {
                             explanation: 'Dockerise une application backend Python ou Node.js.',
@@ -1002,12 +1002,12 @@
                                 { code: '# Dockerfile.backend (Python FastAPI)\nFROM python:3.11-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nRUN useradd -m appuser && chown -R appuser:appuser /app\nUSER appuser\nEXPOSE 8000\nCMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]', desc: 'Python FastAPI' },
                                 { code: '# Dockerfile.backend (Node.js Express)\nFROM node:20-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --only=production\nCOPY . .\nRUN adduser -D appuser && chown -R appuser:appuser /app\nUSER appuser\nEXPOSE 3000\nCMD ["node", "server.js"]', desc: 'Node.js Express' }
                             ],
-                            tips: ['Copiez les fichiers de dependances en premier pour le cache'],
+                            tips: ['Copiez les fichiers de dépendances en premier pour le cache'],
                             warnings: []
                         }
                     },
                     {
-                        cmd: 'Etape 2: Frontend (React/Vue)',
+                        cmd: 'Étape 2: Frontend (React/Vue)',
                         desc: 'Multi-stage build, nginx',
                         details: {
                             explanation: 'Build le frontend et sert les fichiers statiques avec Nginx.',
@@ -1022,10 +1022,10 @@
                         }
                     },
                     {
-                        cmd: 'Etape 3: Base de donnees',
+                        cmd: 'Étape 3: Base de données',
                         desc: 'PostgreSQL/MySQL, volumes',
                         details: {
-                            explanation: 'Configure la base de donnees avec persistance des donnees.',
+                            explanation: 'Configure la base de données avec persistance des données.',
                             syntax: 'image: postgres:15\nvolumes:\n  - pgdata:/var/lib/postgresql/data',
                             options: [],
                             examples: [
@@ -1033,11 +1033,11 @@
                                 { code: '  redis:\n    image: redis:7-alpine\n    command: redis-server --appendonly yes\n    volumes:\n      - redisdata:/data', desc: 'Redis' }
                             ],
                             tips: ['Utilisez healthcheck pour depends_on condition'],
-                            warnings: ['Protegez toujours le mot de passe de la DB']
+                            warnings: ['Protégez toujours le mot de passe de la DB']
                         }
                     },
                     {
-                        cmd: 'Etape 4: Compose orchestration',
+                        cmd: 'Étape 4: Compose orchestration',
                         desc: 'docker-compose.yml complet',
                         details: {
                             explanation: 'Assemble tous les services dans un fichier docker-compose.yml.',
@@ -1046,22 +1046,22 @@
                             examples: [
                                 { code: 'services:\n  frontend:\n    build: ./frontend\n    ports:\n      - "80:80"\n    depends_on:\n      - api\n    networks:\n      - frontend\n\n  api:\n    build: ./backend\n    environment:\n      DATABASE_URL: postgres://app:${DB_PASSWORD}@db:5432/appdb\n      REDIS_URL: redis://redis:6379\n    depends_on:\n      db:\n        condition: service_healthy\n    networks:\n      - frontend\n      - backend\n\n  db:\n    image: postgres:15-alpine\n    volumes:\n      - pgdata:/var/lib/postgresql/data\n    healthcheck:\n      test: pg_isready -U app -d appdb\n      interval: 10s\n    networks:\n      - backend\n\n  redis:\n    image: redis:7-alpine\n    networks:\n      - backend\n\nnetworks:\n  frontend:\n  backend:\n\nvolumes:\n  pgdata:', desc: 'Compose complet' }
                             ],
-                            tips: ['Separarez les reseaux frontend/backend pour l\'isolation'],
+                            tips: ['Séparez les réseaux frontend/backend pour l\'isolation'],
                             warnings: []
                         }
                     },
                     {
-                        cmd: 'Etape 5: CI/CD integration',
+                        cmd: 'Étape 5: CI/CD intégration',
                         desc: 'GitHub Actions, GitLab CI',
                         details: {
-                            explanation: 'Automatise le build et le deploiement avec CI/CD.',
+                            explanation: 'Automatise le build et le déploiement avec CI/CD.',
                             syntax: 'workflow ou .gitlab-ci.yml',
                             options: [],
                             examples: [
                                 { code: '# .github/workflows/deploy.yml\nname: Build and Deploy\n\non:\n  push:\n    branches: [main]\n\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      \n      - name: Login to Registry\n        uses: docker/login-action@v3\n        with:\n          registry: ghcr.io\n          username: ${{ github.actor }}\n          password: ${{ secrets.GITHUB_TOKEN }}\n      \n      - name: Build and push\n        uses: docker/build-push-action@v5\n        with:\n          context: .\n          push: true\n          tags: |\n            ghcr.io/${{ github.repository }}:${{ github.sha }}\n            ghcr.io/${{ github.repository }}:latest', desc: 'GitHub Actions' },
                                 { code: '# .gitlab-ci.yml\nstages:\n  - build\n  - deploy\n\nbuild:\n  stage: build\n  image: docker:24\n  services:\n    - docker:24-dind\n  script:\n    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY\n    - docker build -t $CI_REGISTRY_IMAGE:$CI_COMMIT_SHA .\n    - docker push $CI_REGISTRY_IMAGE:$CI_COMMIT_SHA', desc: 'GitLab CI' }
                             ],
-                            tips: ['Taggez avec le SHA du commit pour la tracabilite'],
+                            tips: ['Taggez avec le SHA du commit pour la traçabilité'],
                             warnings: ['Ne stockez jamais de secrets dans le code']
                         }
                     }
