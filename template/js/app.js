@@ -21,9 +21,9 @@ function initFilterButtons() {
     filterButtons.forEach(button => {
         button.addEventListener('click', () => {
             // Remove active from all
-            filterButtons.forEach(btn => btn.classList.remove('active'));
+            filterButtons.forEach(btn => btn.setAttribute('aria-pressed', 'false'));
             // Add active to clicked
-            button.classList.add('active');
+            button.setAttribute('aria-pressed', 'true');
             
             // Trigger custom event for filtering
             const filterValue = button.textContent.trim();
@@ -94,8 +94,8 @@ function openModal(content) {
     const overlay = document.createElement('div');
     overlay.className = 'modal-overlay';
     overlay.innerHTML = `
-        <div class="modal-content" role="dialog" aria-modal="true">
-            <button type="button" class="btn-icon" aria-label="Fermer" style="position: absolute; top: 1rem; right: 1rem;" onclick="closeModal()">
+        <div class="lx-carte lx-carte--grande modal-content" role="dialog" aria-modal="true">
+            <button type="button" class="lx-touche lx-touche--petite btn-icon modal-fermer" aria-label="Fermer" onclick="closeModal()">
                 <i class="fas fa-times" aria-hidden="true"></i>
             </button>
             ${content}

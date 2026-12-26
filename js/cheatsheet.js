@@ -1,5 +1,5 @@
 /* ========================================
-   IT Cheatsheets - Logique commune des fiches (Dark Theme)
+   IT Cheatsheets - Logique commune des fiches
    ======================================== */
 
 /**
@@ -51,7 +51,7 @@ function pageInactive(inactive) {
 }
 
 /**
- * Affiche les détails d'une commande dans la modale (Dark Theme)
+ * Affiche les détails d'une commande dans la modale
  * @param {string} categoryId - ID de la catégorie
  * @param {number} cmdIndex - Index de la commande dans la catégorie
  */
@@ -74,17 +74,17 @@ function showDetails(categoryId, cmdIndex) {
     let optionsHtml = '';
     if (command.details.options && command.details.options.length > 0) {
         optionsHtml = `
-            <div class="mb-6">
-                <h4 class="font-semibold text-slate-200 mb-3 flex items-center">
-                    <i class="fas fa-sliders-h mr-2 text-sky-400"></i>${typeof titreOptions !== 'undefined' ? titreOptions : 'Options / Paramètres'}
+            <div class="bloc-fiche">
+                <h4>
+                    <i class="fas fa-sliders-h" aria-hidden="true"></i>${typeof titreOptions !== 'undefined' ? titreOptions : 'Options / Paramètres'}
                 </h4>
-                <div class="bg-slate-800/50 rounded-lg overflow-hidden border border-white/5">
+                <div class="lx-creux encart">
                     <table class="w-full table-options">
                         <tbody>
                             ${command.details.options.map(opt => `
-                                <tr class="border-b border-white/5 last:border-0">
-                                    <td class="p-3 font-mono text-sky-400 font-semibold option-nom">${motsEntiers(escapeHtml(opt.flag))}</td>
-                                    <td class="p-3 text-slate-300">${texteSur(opt.desc)}</td>
+                                <tr>
+                                    <td class="option-nom">${motsEntiers(escapeHtml(opt.flag))}</td>
+                                    <td>${texteSur(opt.desc)}</td>
                                 </tr>
                             `).join('')}
                         </tbody>
@@ -98,15 +98,15 @@ function showDetails(categoryId, cmdIndex) {
     let examplesHtml = '';
     if (command.details.examples && command.details.examples.length > 0) {
         examplesHtml = `
-            <div class="mb-6">
-                <h4 class="font-semibold text-slate-200 mb-3 flex items-center">
-                    <i class="fas fa-code mr-2 text-sky-400"></i>Exemples pratiques
+            <div class="bloc-fiche">
+                <h4>
+                    <i class="fas fa-code" aria-hidden="true"></i>Exemples pratiques
                 </h4>
-                <div class="space-y-2">
+                <div class="exemples">
                     ${command.details.examples.map(ex => `
-                        <div class="bg-slate-950 rounded-lg p-3 border border-white/5">
-                            <pre class="bloc-code text-emerald-400"><code>${escapeHtml(ex.code)}</code></pre>
-                            <span class="texte-fiche text-slate-300">${texteSur(ex.desc)}</span>
+                        <div class="lx-creux encart">
+                            <pre class="bloc-code"><code>${escapeHtml(ex.code)}</code></pre>
+                            <span class="texte-fiche">${texteSur(ex.desc)}</span>
                         </div>
                     `).join('')}
                 </div>
@@ -118,14 +118,14 @@ function showDetails(categoryId, cmdIndex) {
     let tipsHtml = '';
     if (command.details.tips && command.details.tips.length > 0) {
         tipsHtml = `
-            <div class="mb-4">
-                <h4 class="font-semibold text-slate-200 mb-3 flex items-center">
-                    <i class="fas fa-lightbulb mr-2 text-yellow-400"></i>Conseils
+            <div class="bloc-fiche">
+                <h4>
+                    <i class="fas fa-lightbulb" aria-hidden="true"></i>Conseils
                 </h4>
-                <ul class="space-y-2">
+                <ul class="liste-avis">
                     ${command.details.tips.map(tip => `
-                        <li class="flex items-start texte-fiche text-slate-300">
-                            <span class="text-yellow-400 mr-2 mt-0.5">💡</span>
+                        <li class="texte-fiche">
+                            <span>💡</span>
                             <span class="min-w-0 flex-1 defile">${texteSur(tip)}</span>
                         </li>
                     `).join('')}
@@ -138,14 +138,14 @@ function showDetails(categoryId, cmdIndex) {
     let warningsHtml = '';
     if (command.details.warnings && command.details.warnings.length > 0) {
         warningsHtml = `
-            <div class="mb-4 bg-red-500/10 border border-red-500/30 rounded-lg p-4">
-                <h4 class="font-semibold text-red-400 mb-2 flex items-center">
-                    <i class="fas fa-exclamation-triangle mr-2"></i>Attention
+            <div class="lx-creux lx-creux--garde encart avis bloc-fiche">
+                <h4>
+                    <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>Attention
                 </h4>
-                <ul class="space-y-2">
+                <ul class="liste-avis">
                     ${command.details.warnings.map(warn => `
-                        <li class="flex items-start texte-fiche text-red-300">
-                            <span class="mr-2 mt-0.5">⚠️</span>
+                        <li class="texte-fiche">
+                            <span>⚠️</span>
                             <span class="min-w-0 flex-1 defile">${texteSur(warn)}</span>
                         </li>
                     `).join('')}
@@ -158,14 +158,14 @@ function showDetails(categoryId, cmdIndex) {
     let notesHtml = '';
     if (command.details.notes && command.details.notes.length > 0) {
         notesHtml = `
-            <div class="mb-4 bg-blue-500/10 border border-blue-500/30 rounded-lg p-4">
-                <h4 class="font-semibold text-blue-400 mb-2 flex items-center">
-                    <i class="fas fa-info-circle mr-2"></i>Note importante
+            <div class="lx-creux encart avis bloc-fiche">
+                <h4>
+                    <i class="fas fa-info-circle" aria-hidden="true"></i>Note importante
                 </h4>
-                <ul class="space-y-2">
+                <ul class="liste-avis">
                     ${command.details.notes.map(note => `
-                        <li class="flex items-start texte-fiche text-blue-300">
-                            <span class="mr-2 mt-0.5">📝</span>
+                        <li class="texte-fiche">
+                            <span>📝</span>
                             <span class="min-w-0 flex-1 defile">${texteSur(note)}</span>
                         </li>
                     `).join('')}
@@ -175,37 +175,37 @@ function showDetails(categoryId, cmdIndex) {
     }
 
     content.innerHTML = `
-        <div class="sticky top-0 z-10 bg-slate-800 border-b border-white/10 p-4 flex items-center justify-between">
-            <h3 id="modalTitre" class="font-bold text-lg text-slate-100 flex items-center">
-                <i class="fas ${category.icon} mr-2 text-sky-400" aria-hidden="true"></i>
+        <div class="tete-fenetre">
+            <h3 id="modalTitre">
+                <i class="fas ${category.icon}" aria-hidden="true"></i>
                 Détails de la commande
             </h3>
-            <button type="button" onclick="closeModal()" class="btn-icon-dark btn-44 rounded-full" aria-label="Fermer">
-                <i class="fas fa-times text-lg" aria-hidden="true"></i>
+            <button type="button" onclick="closeModal()" class="lx-touche lx-touche--petite btn-44" aria-label="Fermer">
+                <i class="fas fa-times" aria-hidden="true"></i>
             </button>
         </div>
 
         <div class="corps-fiche">
             <!-- Commande principale -->
-            <div class="bg-slate-950 rounded-lg p-4 mb-6 border border-white/10">
-                <code id="modalCommande" class="titre-entree text-orange-400 text-lg font-mono">${motsEntiers(escapeHtml(command.cmd))}</code>
-                <p class="texte-fiche text-slate-300 mt-2">${texteSur(command.desc)}</p>
+            <div class="lx-creux encart fiche-commande">
+                <code id="modalCommande" class="titre-entree">${motsEntiers(escapeHtml(command.cmd))}</code>
+                <p class="texte-fiche">${texteSur(command.desc)}</p>
             </div>
 
             <!-- Explication -->
-            <div class="mb-6">
-                <h4 class="font-semibold text-slate-200 mb-3 flex items-center">
-                    <i class="fas fa-book-open mr-2 text-sky-400"></i>Explication
+            <div class="bloc-fiche">
+                <h4>
+                    <i class="fas fa-book-open" aria-hidden="true"></i>Explication
                 </h4>
-                <p class="texte-fiche text-slate-300 leading-relaxed defile">${texteSur(command.details.explanation)}</p>
+                <p class="texte-fiche defile">${texteSur(command.details.explanation)}</p>
             </div>
 
             <!-- Syntaxe -->
-            <div class="mb-6">
-                <h4 class="font-semibold text-slate-200 mb-3 flex items-center">
-                    <i class="fas fa-terminal mr-2 text-sky-400"></i>Syntaxe
+            <div class="bloc-fiche">
+                <h4>
+                    <i class="fas fa-terminal" aria-hidden="true"></i>Syntaxe
                 </h4>
-                <div class="bg-slate-800/50 rounded-lg p-3 border border-white/5 syntax-content text-slate-200">
+                <div class="lx-creux encart syntax-content">
                     ${blocSyntaxe(command.details.syntax)}
                 </div>
             </div>
@@ -217,10 +217,10 @@ function showDetails(categoryId, cmdIndex) {
             ${warningsHtml}
 
             <!-- Bouton copier -->
-            <div class="mt-6 pt-4 border-t border-white/10">
+            <div class="bloc-copie">
                 <button type="button" onclick="copyModalCommand(this)" data-cmd="${escapeHtml(command.cmd)}"
-                        class="btn-primary-dark w-full py-3 flex items-center justify-center">
-                    <i class="far fa-copy mr-2"></i>Copier la commande
+                        class="lx-touche lx-touche--pleine">
+                    <i class="far fa-copy" aria-hidden="true"></i>Copier la commande
                 </button>
             </div>
         </div>
@@ -314,7 +314,7 @@ function annonce(message) {
  */
 function showCopyFeedback(bouton) {
     annonce('Commande copiée');
-    bouton.innerHTML = '<i class="fas fa-check text-emerald-400" aria-hidden="true"></i>';
+    bouton.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i>';
     setTimeout(() => {
         bouton.innerHTML = '<i class="far fa-copy" aria-hidden="true"></i>';
     }, 1000);
@@ -326,15 +326,15 @@ function showCopyFeedback(bouton) {
 function copyModalCommand(bouton) {
     copyText(bouton.dataset.cmd, () => {
         annonce('Commande copiée');
-        bouton.innerHTML = '<i class="fas fa-check mr-2" aria-hidden="true"></i>Copié !';
+        bouton.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i>Copié !';
         setTimeout(() => {
-            bouton.innerHTML = '<i class="far fa-copy mr-2" aria-hidden="true"></i>Copier la commande';
+            bouton.innerHTML = '<i class="far fa-copy" aria-hidden="true"></i>Copier la commande';
         }, 1500);
     });
 }
 
 /**
- * Rendu des catégories de commandes (Dark Theme)
+ * Rendu des catégories de commandes
  * @param {string} filter - Terme de recherche optionnel
  */
 function renderCategories(filter = '') {
@@ -360,27 +360,27 @@ function renderCategories(filter = '') {
 
         if (filteredCommands.length > 0) {
             const card = document.createElement('div');
-            card.className = `glass-card rounded-xl overflow-hidden ${category.color} command-card`;
+            card.className = 'lx-carte command-card';
 
             let commandsHtml = filteredCommands.map(c => {
                 const safeCmd = escapeHtml(c.cmd);
                 return `
-                <div class="command-row group flex items-center gap-2 p-2 hover:bg-white/5 rounded-lg border-b border-white/5 last:border-0 transition-all">
+                <div class="command-row">
                     <button type="button" class="entree" data-entree="${category.id}:${c.originalIndex}" aria-haspopup="dialog"
                             onclick="showDetails('${category.id}', ${c.originalIndex})">
-                        <code class="titre-entree font-mono text-slate-200 bg-slate-800/50 p-1.5 rounded px-2 group-hover:text-sky-400 transition-colors border border-white/5">${motsEntiers(safeCmd)}</code>
+                        <code class="titre-entree">${motsEntiers(safeCmd)}</code>
                         <span class="desc-entree">${texteSur(c.desc)}</span>
                     </button>
-                    <button type="button" onclick="copyToClipboard(this.getAttribute('data-cmd'), this)" data-cmd="${safeCmd}" class="btn-icon-dark btn-44" title="Copier" aria-label="Copier : ${safeCmd}">
+                    <button type="button" onclick="copyToClipboard(this.getAttribute('data-cmd'), this)" data-cmd="${safeCmd}" class="lx-touche lx-touche--petite btn-44" title="Copier" aria-label="Copier : ${safeCmd}">
                         <i class="far fa-copy" aria-hidden="true"></i>
                     </button>
                 </div>
             ` }).join('');
 
             card.innerHTML = `
-                <div class="p-4 bg-slate-800/50 border-b border-white/5 flex items-center justify-between">
-                    <h2 class="font-semibold text-slate-200 flex items-center">
-                        <i class="fas ${category.icon} w-6 text-center mr-2 text-sky-400" aria-hidden="true"></i>
+                <div class="tete-categorie">
+                    <h2>
+                        <i class="fas ${category.icon}" aria-hidden="true"></i>
                         ${category.title}
                     </h2>
                 </div>
@@ -405,11 +405,11 @@ function renderCategories(filter = '') {
     // Message si aucun résultat
     if (grid.children.length === 0) {
         grid.innerHTML = `
-            <div class="col-span-full text-center py-12 text-slate-500 glass-card rounded-xl border border-dashed border-white/10">
-                <i class="fas fa-search text-4xl mb-4 opacity-30"></i>
+            <div class="lx-carte vide col-span-full">
+                <i class="fas fa-search" aria-hidden="true"></i>
                 <p>Aucune commande trouvée.</p>
-                <button onclick="document.getElementById('searchInput').value=''; renderCategories();" class="btn-link-dark mt-4 text-sm">
-                    <i class="fas fa-undo mr-1"></i>Réinitialiser
+                <button type="button" onclick="document.getElementById('searchInput').value=''; renderCategories();" class="lx-touche">
+                    <i class="fas fa-undo" aria-hidden="true"></i>Réinitialiser
                 </button>
             </div>
         `;

@@ -1,0 +1,114 @@
+/* Le thème sombre de la page en relief : les mêmes pièces, le soir. Facultatif : un site qui a un thème sombre charge
+   ce fichier après jetons.css et luxe.css. Un site qui ne le charge pas reste clair.
+
+   Le thème suit l'appareil. Un bouton de thème écrit data-theme="dark" ou data-theme="light" sur <html>. Les 2 blocs
+   portent les mêmes valeurs : le CSS ne sait pas réunir un réglage de l'appareil et un attribut. Un essai les compare.
+   À l'écran seulement : l'impression reste claire. */
+
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    /* Le papier devient un drap sombre, l'encre devient claire. --feuille reste l'ivoire du texte posé sur l'émail. */
+    --encre: #f3eee2;
+    --encre-2: #cbd5d2;
+    --encre-3: #b3bfbc;
+    --lien: #a9c8ff;
+    --lien-vu: #d5b8f2;
+    --lx-papier: #0f1f23;
+    --lx-blanc: rgba(255, 255, 255, 0.12);
+    --lx-creux: #0a171a;
+    --lx-bord: rgba(203, 213, 210, 0.6);
+    --lx-petrole: #9ad6d9;
+    --lx-brique-pale: #43241b;
+    --lx-encre-inactive: #a3aeab;
+    --lx-encre-bande: #f6f3ec;
+
+    /* Le chant d'une plaque : clair en haut, noir en bas. */
+    --lx-chant-clair: #35535a;
+    --lx-chant: #0c1c20;
+    --lx-chant-fonce: #050d0f;
+    --lx-chant-touche: #0c1c20;
+    --lx-chant-choix: #091619;
+
+    /* Les fonds : une ardoise pour l'ivoire, un émail plus clair pour l'action de l'écran. */
+    --lx-fond-ivoire: linear-gradient(180deg, #2a464c 0%, #203940 100%);
+    --lx-fond-email: linear-gradient(180deg, #0c4a4e, #11646a);
+    --lx-fond-pleine:
+      radial-gradient(120% 90% at 22% 0%, rgba(255, 255, 255, 0.16), transparent 55%),
+      linear-gradient(180deg, #1c777c 0%, #146469 45%, #0d4f53 100%);
+    --lx-fond-carte: linear-gradient(170deg, #1c343a 0%, #172c31 100%);
+    --lx-fond-choix: linear-gradient(180deg, #29444a, #213a40);
+    --lx-fond-niche: radial-gradient(90% 70% at 50% 38%, #37545a 0%, #243d43 70%, #1a2f34 100%);
+    --lx-fond-encart: #11242a;
+    --lx-fond-champ: #0c1b1f;
+    --lx-fond-clou: #11242a;
+    --lx-fond-piste: #0a171a;
+    --lx-fond-plein: linear-gradient(180deg, #a5dcde 0%, #5fb0b4 28%, #3f9498 58%, #2b7479 100%);
+    --lx-fond-bande: linear-gradient(180deg, #0c4347, #093639);
+    --lx-fond-socle: linear-gradient(180deg, #1c343a, #142529);
+
+    /* Les ombres : le sol est sombre, l'ombre devient noire et le liseré de laiton fait le bord. */
+    --lx-biseau-ivoire:
+      inset 0 1.5px 0 var(--lx-blanc), inset 0 0 0 1px rgba(214, 174, 90, 0.2), inset 0 -2px 3px rgba(0, 0, 0, 0.2);
+    --lx-sol-carte: 0 8px 12px -5px rgba(0, 0, 0, 0.5), 0 30px 44px -26px rgba(0, 0, 0, 0.8);
+    --lx-enfonce: inset 0 2px 5px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(214, 174, 90, 0.14), 0 1px 0 var(--lx-blanc);
+    --lx-ombre-clou:
+      inset 0 2px 3px rgba(0, 0, 0, 0.5), inset 0 0 0 1.5px rgba(203, 213, 210, 0.7), 0 1px 0 var(--lx-blanc);
+    --lx-ombre-onglet:
+      inset 0 1.5px 0 var(--lx-blanc), inset 0 0 0 1px rgba(214, 174, 90, 0.2), 0 2px 0 var(--lx-chant-fonce);
+  }
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    /* Le papier devient un drap sombre, l'encre devient claire. --feuille reste l'ivoire du texte posé sur l'émail. */
+    --encre: #f3eee2;
+    --encre-2: #cbd5d2;
+    --encre-3: #b3bfbc;
+    --lien: #a9c8ff;
+    --lien-vu: #d5b8f2;
+    --lx-papier: #0f1f23;
+    --lx-blanc: rgba(255, 255, 255, 0.12);
+    --lx-creux: #0a171a;
+    --lx-bord: rgba(203, 213, 210, 0.6);
+    --lx-petrole: #9ad6d9;
+    --lx-brique-pale: #43241b;
+    --lx-encre-inactive: #a3aeab;
+    --lx-encre-bande: #f6f3ec;
+
+    /* Le chant d'une plaque : clair en haut, noir en bas. */
+    --lx-chant-clair: #35535a;
+    --lx-chant: #0c1c20;
+    --lx-chant-fonce: #050d0f;
+    --lx-chant-touche: #0c1c20;
+    --lx-chant-choix: #091619;
+
+    /* Les fonds : une ardoise pour l'ivoire, un émail plus clair pour l'action de l'écran. */
+    --lx-fond-ivoire: linear-gradient(180deg, #2a464c 0%, #203940 100%);
+    --lx-fond-email: linear-gradient(180deg, #0c4a4e, #11646a);
+    --lx-fond-pleine:
+      radial-gradient(120% 90% at 22% 0%, rgba(255, 255, 255, 0.16), transparent 55%),
+      linear-gradient(180deg, #1c777c 0%, #146469 45%, #0d4f53 100%);
+    --lx-fond-carte: linear-gradient(170deg, #1c343a 0%, #172c31 100%);
+    --lx-fond-choix: linear-gradient(180deg, #29444a, #213a40);
+    --lx-fond-niche: radial-gradient(90% 70% at 50% 38%, #37545a 0%, #243d43 70%, #1a2f34 100%);
+    --lx-fond-encart: #11242a;
+    --lx-fond-champ: #0c1b1f;
+    --lx-fond-clou: #11242a;
+    --lx-fond-piste: #0a171a;
+    --lx-fond-plein: linear-gradient(180deg, #a5dcde 0%, #5fb0b4 28%, #3f9498 58%, #2b7479 100%);
+    --lx-fond-bande: linear-gradient(180deg, #0c4347, #093639);
+    --lx-fond-socle: linear-gradient(180deg, #1c343a, #142529);
+
+    /* Les ombres : le sol est sombre, l'ombre devient noire et le liseré de laiton fait le bord. */
+    --lx-biseau-ivoire:
+      inset 0 1.5px 0 var(--lx-blanc), inset 0 0 0 1px rgba(214, 174, 90, 0.2), inset 0 -2px 3px rgba(0, 0, 0, 0.2);
+    --lx-sol-carte: 0 8px 12px -5px rgba(0, 0, 0, 0.5), 0 30px 44px -26px rgba(0, 0, 0, 0.8);
+    --lx-enfonce: inset 0 2px 5px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(214, 174, 90, 0.14), 0 1px 0 var(--lx-blanc);
+    --lx-ombre-clou:
+      inset 0 2px 3px rgba(0, 0, 0, 0.5), inset 0 0 0 1.5px rgba(203, 213, 210, 0.7), 0 1px 0 var(--lx-blanc);
+    --lx-ombre-onglet:
+      inset 0 1.5px 0 var(--lx-blanc), inset 0 0 0 1px rgba(214, 174, 90, 0.2), 0 2px 0 var(--lx-chant-fonce);
+  }
+}

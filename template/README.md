@@ -1,24 +1,23 @@
 # 🎨 Dark Theme Template
 
-Un template de design moderne avec **glassmorphism**, **effets de glow**, et une palette **sky/slate** cohérente.
+Le template prend ses boutons, cartes et champs en relief du socle commun (copie dans `vendor/socle/`), en clair et en sombre selon l'appareil.
 
 ## ✨ Caractéristiques
 
-- 🌙 **Dark Theme** élégant avec dégradés subtils
-- 🪟 **Glassmorphism** (effets de verre translucide)
-- ✨ **Shine Effects** (reflets au survol)
-- 💡 **Glow Effects** (halos lumineux)
+- 🧱 **Relief** : registre luxe du socle (`lx-*`)
+- 🌙 **Thème sombre** : suit l'appareil
 - 📱 **Responsive** (mobile-first)
-- ♿ **Accessible** (focus visible, contraste optimal)
+- ♿ **Accessible** (focus visible, contraste, mouvement réduit)
 
 ## 📁 Structure
 
 ```
 template/
 ├── css/
-│   └── styles.css      # Design system complet
+│   └── styles.css      # Ce qui est propre aux pages
 ├── js/
 │   └── app.js          # Utilitaires JS
+├── vendor/socle/       # Copie du socle, à ne pas modifier à la main
 ├── index.html          # Page démo
 └── README.md           # Documentation
 ```
@@ -38,10 +37,17 @@ Copiez ce dossier `template/` dans votre nouveau projet.
     <!-- Font Awesome (optionnel) -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     
+    <!-- Socle, dans cet ordre -->
+    <link rel="stylesheet" href="vendor/socle/polices/polices.css">
+    <link rel="stylesheet" href="vendor/socle/jetons.css">
+    <link rel="stylesheet" href="vendor/socle/base.css">
+    <link rel="stylesheet" href="vendor/socle/luxe.css">
+    <link rel="stylesheet" href="vendor/socle/luxe-nuit.css">
+
     <!-- Styles du template -->
     <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
+<body class="luxe">
     <!-- Votre contenu -->
     
     <script src="js/app.js"></script>
@@ -51,10 +57,10 @@ Copiez ce dossier `template/` dans votre nouveau projet.
 
 ## 🎯 Composants disponibles
 
-### Cartes Glass
+### Cartes
 
 ```html
-<div class="glass-card card-glow shine-effect">
+<div class="lx-carte">
     <h3>Titre</h3>
     <p>Contenu de la carte</p>
 </div>
@@ -62,60 +68,48 @@ Copiez ce dossier `template/` dans votre nouveau projet.
 
 ### Boutons
 
+Un seul bouton plein par écran.
+
 ```html
-<button class="btn-primary">Primaire</button>
-<button class="btn-secondary">Secondaire</button>
-<button class="btn-ghost">Ghost</button>
-<button class="btn-icon"><i class="fas fa-heart"></i></button>
+<button class="lx-touche lx-touche--pleine">Primaire</button>
+<button class="lx-touche">Secondaire</button>
+<button class="lx-touche lx-touche--petite">Petit</button>
+<button class="lx-touche lx-touche--petite btn-icon" aria-label="Aimer"><i class="fas fa-heart" aria-hidden="true"></i></button>
 ```
 
 ### Filtres
 
 ```html
-<button class="filter-btn active">Actif</button>
-<button class="filter-btn">Inactif</button>
+<button class="lx-touche lx-touche--petite filter-btn" aria-pressed="true">Choisi</button>
+<button class="lx-touche lx-touche--petite filter-btn" aria-pressed="false">Autre</button>
 ```
 
-### Inputs
+### Champs
 
 ```html
 <div class="input-with-icon">
-    <i class="fas fa-search icon"></i>
-    <input type="text" class="input" placeholder="Rechercher...">
+    <i class="fas fa-search icon" aria-hidden="true"></i>
+    <input type="text" class="lx-champ input" placeholder="Rechercher...">
 </div>
 ```
 
-### Badges
+### Étiquettes
 
 ```html
-<span class="badge badge-primary">Primary</span>
-<span class="badge badge-success">Success</span>
-<span class="badge badge-warning">Warning</span>
-<span class="badge badge-danger">Danger</span>
+<span class="lx-plaque">Actif</span>
 ```
 
-### Header avec Glow
+### Haut de page
 
 ```html
-<header class="header-glow">
-    <div class="relative z-10 text-center">
-        <h1 class="gradient-text">Titre</h1>
-    </div>
+<header class="lx-bande lx-bande--haut entete">
+    <h1>Titre</h1>
 </header>
 ```
 
-## 🎨 Variables CSS
+## 🎨 Couleurs et polices
 
-Personnalisez facilement les couleurs dans `css/styles.css` :
-
-```css
-:root {
-    --color-primary: #0ea5e9;        /* Couleur principale */
-    --color-bg-dark: #0f172a;        /* Fond sombre */
-    --color-text-primary: #f8fafc;   /* Texte clair */
-    /* ... voir le fichier pour toutes les variables */
-}
-```
+Elles viennent des jetons du socle (`vendor/socle/jetons.css`) : le socle se change dans son dépôt, puis se recopie avec `python3 outils/copie.py <dossier du template>`.
 
 ## 📝 License
 

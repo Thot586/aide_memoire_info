@@ -1,0 +1,413 @@
+/* Jetons du village. Les composants ne prennent leurs couleurs, leurs corps de texte, leurs traits et leurs tracés
+   qu'ici : changer une valeur la change partout. */
+:root {
+  /* Encre et papier */
+  --encre: #141818;
+  --encre-2: #3d4545;
+  --encre-3: #4a4f4f;
+  --papier: #fbfaf6;
+  --feuille: #fffefb;
+  --filet: rgba(20, 24, 24, 0.14);
+  --filet-fort: rgba(20, 24, 24, 0.35);
+  --voile: rgba(251, 250, 246, 0.62);
+
+  /* Surligneur : ce qu'on peut consulter, l'élément courant, l'option choisie */
+  --surligneur: #f6e05e;
+  --surligneur-trait: rgba(246, 224, 94, 0.72);
+
+  /* Teintes pastel. Aucune ne porte seule une information : un mot ou un pictogramme la double toujours. */
+  --ciel: #b6d3f0;
+  --lilas: #d3c8ec;
+  --rose: #f0c7d2;
+  --paille: #f1e3a6;
+  --sauge: #c1decb;
+  --perle: #dadce0;
+  --corail: #f2a7a0;
+  --brique: #9c3a1e;
+
+  /* Sens des teintes */
+  --teinte: var(--ciel);
+  /* Un lien dans une phrase : bleu et souligné, violet une fois visité. C'est la forme que demandent les règles
+     du facile à lire pour un site, et la seule chose soulignée. */
+  --lien: #1b4db3;
+  --lien-vu: #6a2c9c;
+  --teinte-rappel: var(--perle);
+  --teinte-reussite: var(--sauge);
+  --teinte-urgence: var(--rose);
+  --teinte-alerte: var(--corail);
+  --encre-alerte: var(--brique);
+
+  /* Texte */
+  --police-texte: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+  --police-titre: 'Jost Variable', sans-serif;
+  /* Facile à lire : aucun texte sous 19 px, l'équivalent du corps 14 à l'impression. Les quatre rôles gardent
+     leur nom ; la graisse et l'encre les distinguent, plus la taille. */
+  --corps-rubrique: 1.1875rem;
+  --corps-detail: 1.1875rem;
+  --corps-touche: 1.1875rem;
+  --corps-texte: 1.1875rem;
+  --corps-intertitre: 1.375rem;
+  --corps-titre: 1.625rem;
+  --corps-grand-titre: 1.875rem;
+  --interligne: 1.4;
+  --interligne-lecture: 1.45;
+  --interligne-titre: 1.15;
+  --graisse-titre: 620;
+  --graisse-appui: 650;
+  --graisse-forte: 700;
+
+  /* Traits de feutre */
+  --trait: 2.5px;
+  --trait-fin: 2px;
+  --trait-filet: 1.5px;
+
+  /* Tracés : des contours à main levée. Deux pièces voisines ne prennent pas le même. */
+  --trace-grand: 18px 14px 20px 13px / 14px 19px 13px 18px;
+  --trace-grand-bis: 16px 20px 15px 21px / 20px 15px 21px 16px;
+  --trace-moyen: 13px 15px 12px 16px / 15px 12px 16px 13px;
+  --trace-moyen-bis: 15px 12px 16px 13px / 12px 16px 13px 15px;
+  --trace-petit: 13px 11px 14px 10px / 11px 14px 10px 13px;
+  --trace-fin: 8px 10px 7px 9px / 9px 7px 10px 8px;
+
+  /* Aplat décalé derrière une pièce (la seule ombre du village), et appui d'encre de la touche principale */
+  --aplat-grand: 7px 6px 0 0;
+  --aplat: 6px 5px 0 0;
+  --aplat-petit: 4px 4px 0 0;
+  --appui: 3px 3px 0 0;
+
+  /* Relief. La lumière vient d'en haut à gauche, comme dans le décor. Un champ est en creux : son bord du haut
+     et son bord de gauche lui font de l'ombre. Aucune ombre n'est floue. */
+  --relief: 3px;
+  --ombre: rgb(104 124 158 / 0.3);
+  --creux: rgb(104 124 158 / 0.24);
+  --hachures: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='15' viewBox='0 0 26 15'%3E%3Cg fill='none' stroke='rgb%2858,74,104%29' stroke-opacity='.5' stroke-linecap='round'%3E%3Cpath stroke-width='1' d='M-26 -15L52 30M-26 -30L52 15M-26 0L52 45'/%3E%3Cpath stroke-width='1.2' d='M-26 -9.7L52 35.3M-26 -24.7L52 20.3'/%3E%3Cpath stroke-width='.9' d='M-26 -5.4L52 39.6M-26 -20.4L52 24.6'/%3E%3C/g%3E%3C/svg%3E");
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='rgb%2820,24,24%29' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' d='M5.2 2.6C7.4 4.6 9.3 6.3 11.2 8.3 9.2 10.2 7.2 11.9 4.9 13.6'/%3E%3C/svg%3E");
+
+  /* Espacements des composants */
+  --pas-0: 2px;
+  --pas-1: 4px;
+  --pas-2: 6px;
+  --pas-3: 12px;
+  --pas-4: 16px;
+  --pas-5: 20px;
+  --pas-6: 28px;
+
+  --hauteur-touche: 44px;
+
+  /* Mouvement : court, sur la position seulement, coupé en mouvement réduit */
+  --duree: 100ms;
+  --duree-glisse: 150ms;
+  --sortie: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (max-width: 560px) {
+  :root {
+    --corps-titre: 1.4375rem;
+    --corps-grand-titre: 1.625rem;
+  }
+}
+
+/* Ajouts du socle. Les composants du village écrivent ces valeurs en dur ; le socle les nomme, pour qu'aucun
+   composant n'en écrive. Les valeurs sont celles du village, au pixel près. */
+:root {
+  /* Curseur du clavier : un contour d'encre de 3 px, écarté de 3 px, et de 6 px autour d'une touche (--pas-2) */
+  --focus: 3px;
+  --focus-ecart: 3px;
+
+  /* Soulignement d'un lien */
+  --soulignement: 2px;
+  --soulignement-ecart: 3px;
+
+  /* Le plus petit écart : la course d'une touche au survol */
+  --pixel: 1px;
+
+  /* Blancs d'un message, réglés à l'œil sur la maquette validée le 4 décembre 2026 */
+  --interphrase: 3px;
+  --blanc-suite: 7px;
+  --blanc-message: 8px;
+  --blanc-apres: 9px;
+  --blanc-titre-carnet: 10px;
+  --ecart-touches: 14px;
+
+  /* Feuilles et page */
+  --marge-ecran: 12px;
+  --pose-boite: 22px;
+  --bord-boite-telephone: 14px;
+  --largeur-boite: 800px;
+  --largeur-carnet: 960px;
+  /* Le carnet d'une seule page, celui du monde (fenohasina-village/web/src/monde/ile.css, `.une-page`) */
+  --largeur-une-page: 560px;
+  --page-haut: 26px;
+  --page-bas: 30px;
+  --page-bas-telephone: 22px;
+  --colonne: 800px;
+  --pied-atelier: 72px;
+  --retrait-liste: 1.4em;
+
+  /* Pièces */
+  --picto: 28px;
+  --picto-erreur: 20px;
+  --picto-titre: 42px;
+  --trait-picto: 2.2;
+  --taille-chevron: 14px;
+  --lignes-champ: 9;
+  --graisse-texte: 400;
+
+  /* Les touches dessinées : l'étiquette au feutre et l'écriteau de bois, repris du village. */
+  /* Les contours partagés, dessinés une fois. Étiquette : 120 sur 48, le trait à 3 px du bord, arrondi de 7 ; le
+     feutre repasse sur le haut à droite et le bas à gauche. Dessous : le même papier, d'un trait plus fin. Écriteau :
+     132 sur 52, le contour à 4 px du bord ; une pointe de 22 px pour un passage. Bois clair et chant sont ceux des
+     bancs de la place. */
+  /* Les mesures des dessins. Le trait d'une étiquette est à 3 px du bord de son image, celui d'un écriteau à 4 : le
+     tour fait passer le trait sur le bord de la touche. Les coins de l'image font 16 px ; la pointe d'un écriteau,
+     28. La 2e feuille et le liseré de papier sont décalés de 3 px ; l'étiquette glisse de 2 px au survol, la
+     planche se soulève de 1 px. Le pictogramme d'une touche, la traverse d'une route fermée et ses raies. */
+  --tour-etiquette: 3px;
+  --tour-ecriteau: 4px;
+  --coin-dessin: 16px;
+  --pointe-dessin: 28px;
+  --arrondi-etiquette: 7px;
+  --decale-feuille: 3px;
+  --penche-feuille: -0.8deg;
+  --glisse-etiquette: -2px;
+  --leve-ecriteau: -1px;
+  --picto-touche: 24px;
+  --traverse: 11px;
+  --raie: 7px;
+  --contour-etiquette: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='48' viewBox='0 0 120 48'%3E%3Cpath d='M8.5 3.2Q10 3 14.5 3.1Q19.1 3.2 23.6 3Q28.2 2.9 32.7 2.9Q37.3 2.8 41.8 2.7Q46.4 2.6 50.9 2.7Q55.5 2.9 60 3Q64.5 3.2 69.1 3.3Q73.6 3.3 78.2 3.1Q82.7 3 87.3 3.1Q91.8 3.2 96.4 3.3Q100.9 3.3 105.5 3.2Q110 3 111.5 3.2Q113.1 3.4 114.2 4.1Q115.2 4.8 115.9 5.8Q116.6 6.9 116.8 8.5Q117 10 117.2 14.7Q117.3 19.3 117.4 24Q117.5 28.7 117.2 33.3Q117 38 116.8 39.5Q116.6 41.1 115.9 42.2Q115.2 43.2 114.2 43.9Q113.1 44.6 111.5 44.8Q110 45 105.5 45.1Q100.9 45.2 96.4 45.3Q91.8 45.4 87.3 45.3Q82.7 45.1 78.2 44.8Q73.6 44.5 69.1 44.7Q64.5 45 60 45.2Q55.5 45.4 50.9 45Q46.4 44.7 41.8 45Q37.3 45.3 32.7 45Q28.2 44.7 23.6 45Q19.1 45.3 14.5 45.2Q10 45 8.5 44.8Q6.9 44.6 5.8 43.9Q4.8 43.2 4.1 42.2Q3.4 41.1 3.2 39.5Q3 38 3.2 33.3Q3.3 28.7 3.1 24Q2.8 19.3 2.9 14.7Q3 10 3.2 8.5Q3.4 6.9 4.1 5.8Q4.8 4.8 5.8 4.1Q6.9 3.4 8.5 3.2Z' fill='none' stroke='%23141818' stroke-width='2.4'/%3E%3Cpath d='M74.1 3.1L83.2 3.9L92.3 3.6L101.4 3.9L110.5 3.4L113.6 3.8L115.8 5.2L117.1 7.3L117.5 10.4L118 19.7L116.8 29.1' fill='none' stroke='%23141818' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M65 44.7L56 46.1L46.9 44.8L37.8 44.9L28.7 45.8L19.6 45.4L10.5 45.4L7.4 45L5.2 43.6L3.9 41.5' fill='none' stroke='%23141818' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --contour-dessous: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='48' viewBox='0 0 120 48'%3E%3Cpath d='M8.5 3.2Q10 3 14.5 3.2Q19.1 3.4 23.6 3.3Q28.2 3.3 32.7 3.1Q37.3 2.9 41.8 3Q46.4 3.1 50.9 3Q55.5 3 60 3Q64.5 3 69.1 3.1Q73.6 3.2 78.2 3.2Q82.7 3.2 87.3 3.3Q91.8 3.5 96.4 3.2Q100.9 2.9 105.5 3Q110 3 111.5 3.2Q113.1 3.4 114.2 4.1Q115.2 4.8 115.9 5.8Q116.6 6.9 116.8 8.5Q117 10 116.8 14.7Q116.5 19.3 116.9 24Q117.3 28.7 117.2 33.3Q117 38 116.8 39.5Q116.6 41.1 115.9 42.2Q115.2 43.2 114.2 43.9Q113.1 44.6 111.5 44.8Q110 45 105.5 45.1Q100.9 45.3 96.4 45.2Q91.8 45.2 87.3 45.1Q82.7 45 78.2 45Q73.6 45.1 69.1 45Q64.5 45 60 45.1Q55.5 45.2 50.9 45.2Q46.4 45.3 41.8 45.1Q37.3 45 32.7 45.1Q28.2 45.1 23.6 45.1Q19.1 45.1 14.5 45Q10 45 8.5 44.8Q6.9 44.6 5.8 43.9Q4.8 43.2 4.1 42.2Q3.4 41.1 3.2 39.5Q3 38 3 33.3Q2.9 28.7 2.7 24Q2.6 19.3 2.8 14.7Q3 10 3.2 8.5Q3.4 6.9 4.1 5.8Q4.8 4.8 5.8 4.1Q6.9 3.4 8.5 3.2Z' fill='none' stroke='%23141818' stroke-width='1.6'/%3E%3C/svg%3E");
+  --ecriteau-plaque: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='52' viewBox='0 0 132 52'%3E%3Cdefs%3E%3Cpath id='c' d='M6.3 4.1Q7 4 11.9 4Q16.8 4.1 21.8 3.9Q26.7 3.7 31.6 3.7Q36.5 3.8 41.4 4.2Q46.3 4.6 51.2 4.2Q56.2 3.8 61.1 4.1Q66 4.4 70.9 4.2Q75.8 4.1 80.8 4.2Q85.7 4.3 90.6 4.4Q95.5 4.6 100.4 4.4Q105.3 4.1 110.2 4.3Q115.2 4.5 120.1 4.3Q125 4 125.7 4.1Q126.3 4.2 126.8 4.5Q127.2 4.8 127.5 5.2Q127.8 5.7 127.9 6.3Q128 7 127.9 11.8Q127.8 16.5 127.8 21.2Q127.8 26 127.8 30.8Q127.8 35.5 127.9 40.2Q128 45 127.9 45.7Q127.8 46.3 127.5 46.8Q127.2 47.2 126.8 47.5Q126.3 47.8 125.7 47.9Q125 48 120.1 48.1Q115.2 48.2 110.2 48.1Q105.3 48 100.4 47.8Q95.5 47.5 90.6 48.1Q85.7 48.6 80.8 48Q75.8 47.4 70.9 47.6Q66 47.7 61.1 47.8Q56.2 47.9 51.2 47.8Q46.3 47.7 41.4 48Q36.5 48.2 31.6 48Q26.7 47.8 21.8 47.7Q16.8 47.6 11.9 47.8Q7 48 6.3 47.9Q5.7 47.8 5.2 47.5Q4.8 47.2 4.5 46.8Q4.2 46.3 4.1 45.7Q4 45 3.9 40.2Q3.7 35.5 4.1 30.8Q4.4 26 4 21.2Q3.6 16.5 3.8 11.8Q4 7 4.1 6.3Q4.2 5.7 4.5 5.2Q4.8 4.8 5.2 4.5Q5.7 4.2 6.3 4.1Z'/%3E%3CclipPath id='p'%3E%3Cuse href='%23c'/%3E%3C/clipPath%3E%3C/defs%3E%3Cpath d='M8.5 6.5Q9.2 6.4 14.1 6.2Q19 6.1 23.9 6.4Q28.9 6.7 33.8 6.5Q38.7 6.3 43.6 6.4Q48.5 6.4 53.4 6.6Q58.4 6.7 63.3 6.6Q68.2 6.6 73.1 6.4Q78 6.2 82.9 6.3Q87.9 6.5 92.8 6.4Q97.7 6.3 102.6 6.2Q107.5 6.2 112.4 6.1Q117.4 6 122.3 6.2Q127.2 6.4 127.9 6.5Q128.5 6.6 129 6.9Q129.4 7.2 129.7 7.6Q130 8.1 130.1 8.7Q130.2 9.4 130.3 14.1Q130.3 18.9 130.5 23.6Q130.6 28.4 130.3 33.1Q129.9 37.9 130.1 42.6Q130.2 47.4 130.1 48.1Q130 48.7 129.7 49.2Q129.4 49.6 129 49.9Q128.5 50.2 127.9 50.3Q127.2 50.4 122.3 50.5Q117.4 50.5 112.4 50.4Q107.5 50.2 102.6 50.4Q97.7 50.6 92.8 50.5Q87.9 50.3 82.9 50.2Q78 50.1 73.1 50.3Q68.2 50.4 63.3 50.5Q58.4 50.6 53.4 50.5Q48.5 50.4 43.6 50.6Q38.7 50.7 33.8 50.6Q28.9 50.4 24 50.2Q19 50.1 14.1 50.2Q9.2 50.4 8.5 50.3Q7.9 50.2 7.4 49.9Q7 49.6 6.7 49.2Q6.4 48.7 6.3 48.1Q6.2 47.4 6 42.6Q5.8 37.9 5.8 33.1Q5.8 28.4 5.9 23.6Q6 18.9 6.1 14.1Q6.2 9.4 6.3 8.7Q6.4 8.1 6.7 7.6Q7 7.2 7.4 6.9Q7.9 6.6 8.5 6.5Z' fill='%23d9bd8c'/%3E%3Cuse href='%23c' fill='%23f0e0c0'/%3E%3Cg clip-path='url(%23p)' fill='none' stroke='%237a562c' stroke-opacity='.32' stroke-width='.9' stroke-linecap='round'%3E%3Cpath d='M0 11.2 L8 11.5 L16 11.5 L24 11.3 L32 10.9 L40 10.6 L48 10.5 L56 10.6 L64 11 L72 11.3 L80 11.5 L88 11.5 L96 11.2 L104 10.8 L112 10.5 L120 10.5 L128 10.7'/%3E%3Cpath d='M0 20 L8 20 L16 19.8 L24 19.5 L32 19.2 L40 19 L48 19 L56 19.1 L64 19.4 L72 19.7 L80 19.9 L88 20 L96 19.9 L104 19.7 L112 19.4 L120 19.1 L128 19'/%3E%3Cpath d='M0 27.2 L8 27.6 L16 28 L24 28.5 L32 28.8 L40 28.8 L48 28.5 L56 28 L64 27.5 L72 27.2 L80 27.2 L88 27.5 L96 27.9 L104 28.4 L112 28.7 L120 28.8 L128 28.6'/%3E%3Cpath d='M0 37 L8 37 L16 36.8 L24 36.4 L32 36 L40 35.9 L48 36.2 L56 36.5 L64 36.9 L72 37.1 L80 36.9 L88 36.6 L96 36.2 L104 35.9 L112 36 L120 36.3 L128 36.7'/%3E%3Cpath d='M70.3 22.6 Q74.3 20.4 78.3 22.6 Q74.3 24.6 70.3 22.6Z'/%3E%3C/g%3E%3Cpath d='M9 6.4 Q42.2 5.9 73.9 6.3' fill='none' stroke='%23fffefb' stroke-opacity='.85' stroke-width='1.3' stroke-linecap='round'/%3E%3Ccircle cx='11' cy='11.7' r='2.2' fill='%233d4545'/%3E%3Ccircle cx='10.3' cy='11' r='0.7' fill='%23fffefb'/%3E%3Ccircle cx='121' cy='11.5' r='2.2' fill='%233d4545'/%3E%3Ccircle cx='120.3' cy='10.8' r='0.7' fill='%23fffefb'/%3E%3Cuse href='%23c' fill='none' stroke='%23141818' stroke-width='2.3'/%3E%3C/svg%3E");
+  --ecriteau-droite: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='52' viewBox='0 0 132 52'%3E%3Cdefs%3E%3Cpath id='c' d='M6.3 4.1Q7 4 11.9 4.1Q16.8 4.3 21.6 4.1Q26.5 4 31.4 3.9Q36.2 3.8 41.1 3.8Q46 3.7 50.9 3.8Q55.8 3.9 60.6 4Q65.5 4.2 70.4 3.9Q75.2 3.5 80.1 3.6Q85 3.7 89.9 3.8Q94.8 4 99.6 4Q104.5 4 104.9 4Q105.2 4.1 105.6 4.2Q105.9 4.3 106.2 4.4Q106.5 4.6 106.8 4.8Q107.1 5.1 110.6 8.2Q114.2 11.4 117.4 14.9Q120.6 18.5 123.9 21.9Q127.3 25.3 127.4 25.5Q127.6 25.6 127.6 25.8Q127.6 26 127.6 26.2Q127.6 26.4 127.4 26.5Q127.3 26.7 124 30.1Q120.6 33.5 117 36.7Q113.4 39.8 110.2 43.4Q107.1 46.9 106.8 47.2Q106.5 47.4 106.2 47.6Q105.9 47.7 105.6 47.8Q105.2 47.9 104.9 48Q104.5 48 99.6 48Q94.8 48 89.9 48.1Q85 48.1 80.1 48.1Q75.2 48 70.4 48.2Q65.5 48.3 60.6 48.4Q55.8 48.4 50.9 48.1Q46 47.9 41.1 47.8Q36.2 47.8 31.4 47.6Q26.5 47.4 21.6 47.7Q16.8 47.9 11.9 48Q7 48 6.3 47.9Q5.7 47.8 5.2 47.5Q4.8 47.2 4.5 46.8Q4.2 46.3 4.1 45.7Q4 45 3.9 40.2Q3.8 35.5 4.2 30.8Q4.5 26 4.1 21.2Q3.7 16.5 3.8 11.8Q4 7 4.1 6.3Q4.2 5.7 4.5 5.2Q4.8 4.8 5.2 4.5Q5.7 4.2 6.3 4.1Z'/%3E%3CclipPath id='p'%3E%3Cuse href='%23c'/%3E%3C/clipPath%3E%3C/defs%3E%3Cpath d='M8.5 6.5Q9.2 6.4 14.1 6.3Q18.9 6.2 23.8 6.1Q28.7 6.1 33.6 6.2Q38.5 6.3 43.3 6.5Q48.2 6.7 53.1 6.7Q58 6.7 62.8 6.6Q67.7 6.5 72.6 6.5Q77.5 6.6 82.3 6.3Q87.2 6.1 92.1 6.4Q97 6.7 101.8 6.5Q106.7 6.4 107.1 6.4Q107.4 6.5 107.8 6.6Q108.1 6.7 108.4 6.8Q108.7 7 109 7.2Q109.3 7.5 112.6 10.9Q115.9 14.3 119.3 17.6Q122.7 21 126.1 24.3Q129.5 27.7 129.6 27.9Q129.8 28 129.8 28.2Q129.8 28.4 129.8 28.6Q129.8 28.8 129.6 28.9Q129.5 29.1 126.2 32.6Q123 36.1 119.6 39.4Q116.1 42.7 112.7 46Q109.3 49.3 109 49.6Q108.7 49.8 108.4 50Q108.1 50.1 107.8 50.2Q107.4 50.3 107.1 50.4Q106.7 50.4 101.8 50.3Q97 50.2 92.1 50.3Q87.2 50.4 82.3 50.3Q77.5 50.2 72.6 50.3Q67.7 50.4 62.8 50.3Q58 50.2 53.1 50.3Q48.2 50.4 43.3 50.4Q38.5 50.5 33.6 50.4Q28.7 50.3 23.8 50.5Q19 50.6 14.1 50.5Q9.2 50.4 8.5 50.3Q7.9 50.2 7.4 49.9Q7 49.6 6.7 49.2Q6.4 48.7 6.3 48.1Q6.2 47.4 6.1 42.6Q5.9 37.9 6.1 33.1Q6.3 28.4 6.2 23.6Q6.1 18.9 6.1 14.1Q6.2 9.4 6.3 8.7Q6.4 8.1 6.7 7.6Q7 7.2 7.4 6.9Q7.9 6.6 8.5 6.5Z' fill='%23d9bd8c'/%3E%3Cuse href='%23c' fill='%23f0e0c0'/%3E%3Cg clip-path='url(%23p)' fill='none' stroke='%237a562c' stroke-opacity='.32' stroke-width='.9' stroke-linecap='round'%3E%3Cpath d='M0 11.7 L8 11.3 L16 10.6 L24 10.2 L32 10.2 L40 10.7 L48 11.3 L56 11.8 L64 11.8 L72 11.4 L80 10.7 L88 10.3 L96 10.2 L104 10.6 L112 11.2 L120 11.7 L128 11.8'/%3E%3Cpath d='M0 19.6 L8 19.1 L16 18.8 L24 18.8 L32 19.2 L40 19.7 L48 20.2 L56 20.2 L64 19.9 L72 19.4 L80 19 L88 18.7 L96 18.9 L104 19.4 L112 19.9 L120 20.2 L128 20.2'/%3E%3Cpath d='M0 28.4 L8 28.3 L16 28.1 L24 27.8 L32 27.6 L40 27.6 L48 27.6 L56 27.9 L64 28.1 L72 28.3 L80 28.4 L88 28.4 L96 28.2 L104 27.9 L112 27.7 L120 27.6 L128 27.6'/%3E%3Cpath d='M0 36.3 L8 37 L16 37.5 L24 37.3 L32 36.6 L40 35.8 L48 35.5 L56 35.8 L64 36.6 L72 37.3 L80 37.5 L88 37.1 L96 36.3 L104 35.6 L112 35.6 L120 36.1 L128 36.9'/%3E%3Cpath d='M79.7 22.6 Q83.7 20.4 87.7 22.6 Q83.7 24.6 79.7 22.6Z'/%3E%3C/g%3E%3Cpath d='M9 6.4 Q42.2 5.9 73.9 6.3' fill='none' stroke='%23fffefb' stroke-opacity='.85' stroke-width='1.3' stroke-linecap='round'/%3E%3Ccircle cx='11' cy='12.5' r='2.2' fill='%233d4545'/%3E%3Ccircle cx='10.3' cy='11.8' r='0.7' fill='%23fffefb'/%3E%3Ccircle cx='110' cy='12.9' r='2.2' fill='%233d4545'/%3E%3Ccircle cx='109.3' cy='12.2' r='0.7' fill='%23fffefb'/%3E%3Cuse href='%23c' fill='none' stroke='%23141818' stroke-width='2.3'/%3E%3C/svg%3E");
+  --ecriteau-gauche: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='52' viewBox='0 0 132 52'%3E%3Cdefs%3E%3Cpath id='c' d='M4.6 25.5Q4.7 25.3 8.2 22.1Q11.7 18.8 15 15.4Q18.3 11.9 21.6 8.5Q24.9 5.1 25.2 4.8Q25.5 4.6 25.8 4.4Q26.1 4.3 26.4 4.2Q26.8 4.1 27.1 4Q27.5 4 32.4 3.9Q37.2 3.9 42.1 3.9Q47 3.9 51.9 3.9Q56.8 3.9 61.6 4Q66.5 4.1 71.4 4Q76.2 3.9 81.1 4.2Q86 4.5 90.9 4.1Q95.8 3.7 100.6 3.7Q105.5 3.7 110.4 4Q115.2 4.2 120.1 4.1Q125 4 125.7 4.1Q126.3 4.2 126.8 4.5Q127.2 4.8 127.5 5.2Q127.8 5.7 127.9 6.3Q128 7 127.8 11.8Q127.6 16.5 127.8 21.2Q127.9 26 127.7 30.8Q127.5 35.5 127.8 40.2Q128 45 127.9 45.7Q127.8 46.3 127.5 46.8Q127.2 47.2 126.8 47.5Q126.3 47.8 125.7 47.9Q125 48 120.1 48Q115.2 48 110.4 47.8Q105.5 47.5 100.6 47.5Q95.8 47.5 90.9 47.9Q86 48.3 81.1 48.2Q76.2 48.1 71.4 48.3Q66.5 48.5 61.6 48.4Q56.8 48.4 51.9 47.9Q47 47.4 42.1 47.5Q37.2 47.5 32.4 47.8Q27.5 48 27.1 48Q26.8 47.9 26.4 47.8Q26.1 47.7 25.8 47.6Q25.5 47.4 25.2 47.2Q24.9 46.9 21.6 43.6Q18.2 40.2 14.8 36.9Q11.4 33.5 8 30.1Q4.7 26.7 4.6 26.5Q4.4 26.4 4.4 26.2Q4.4 26 4.4 25.8Q4.4 25.6 4.6 25.5Z'/%3E%3CclipPath id='p'%3E%3Cuse href='%23c'/%3E%3C/clipPath%3E%3C/defs%3E%3Cpath d='M6.8 27.9Q6.9 27.7 10.2 24.3Q13.6 20.9 16.9 17.4Q20.2 14 23.7 10.7Q27.1 7.5 27.4 7.2Q27.7 7 28 6.8Q28.3 6.7 28.6 6.6Q29 6.5 29.3 6.4Q29.7 6.4 34.6 6.4Q39.5 6.3 44.3 6.2Q49.2 6 54.1 6.4Q58.9 6.8 63.8 6.6Q68.7 6.4 73.6 6.2Q78.4 6 83.3 6.3Q88.2 6.7 93.1 6.6Q97.9 6.5 102.8 6.6Q107.7 6.7 112.6 6.7Q117.4 6.7 122.3 6.5Q127.2 6.4 127.9 6.5Q128.5 6.6 129 6.9Q129.4 7.2 129.7 7.6Q130 8.1 130.1 8.7Q130.2 9.4 130.2 14.1Q130.2 18.9 130 23.6Q129.9 28.4 130.2 33.1Q130.5 37.9 130.4 42.6Q130.2 47.4 130.1 48.1Q130 48.7 129.7 49.2Q129.4 49.6 129 49.9Q128.5 50.2 127.9 50.3Q127.2 50.4 122.3 50.4Q117.4 50.4 112.6 50.5Q107.7 50.7 102.8 50.6Q97.9 50.6 93.1 50.4Q88.2 50.2 83.3 50.3Q78.4 50.5 73.6 50.3Q68.7 50.2 63.8 50.2Q59 50.2 54.1 50.2Q49.2 50.2 44.3 50.3Q39.5 50.3 34.6 50.3Q29.7 50.4 29.3 50.4Q29 50.3 28.6 50.2Q28.3 50.1 28 50Q27.7 49.8 27.4 49.6Q27.1 49.3 23.7 46Q20.3 42.7 17 39.3Q13.7 35.8 10.3 32.5Q6.9 29.1 6.8 28.9Q6.6 28.8 6.6 28.6Q6.6 28.4 6.6 28.2Q6.6 28 6.8 27.9Z' fill='%23d9bd8c'/%3E%3Cuse href='%23c' fill='%23f0e0c0'/%3E%3Cg clip-path='url(%23p)' fill='none' stroke='%237a562c' stroke-opacity='.32' stroke-width='.9' stroke-linecap='round'%3E%3Cpath d='M0 10.6 L8 10.9 L16 11.2 L24 11.5 L32 11.5 L40 11.3 L48 10.9 L56 10.6 L64 10.5 L72 10.6 L80 10.9 L88 11.2 L96 11.5 L104 11.5 L112 11.2 L120 10.9 L128 10.6'/%3E%3Cpath d='M0 19 L8 19 L16 19.5 L24 20 L32 20 L40 19.5 L48 19 L56 19 L64 19.4 L72 19.9 L80 20 L88 19.6 L96 19.1 L104 19 L112 19.3 L120 19.9 L128 20'/%3E%3Cpath d='M0 27.6 L8 27.8 L16 28.1 L24 28.4 L32 28.4 L40 28.1 L48 27.8 L56 27.6 L64 27.7 L72 27.9 L80 28.3 L88 28.4 L96 28.3 L104 28 L112 27.7 L120 27.6 L128 27.7'/%3E%3Cpath d='M0 36.6 L8 36.9 L16 37 L24 36.8 L32 36.5 L40 36.2 L48 36 L56 36.1 L64 36.3 L72 36.7 L80 36.9 L88 37 L96 36.8 L104 36.5 L112 36.2 L120 36 L128 36.1'/%3E%3Cpath d='M74.7 22.6 Q78.7 20.4 82.7 22.6 Q78.7 24.6 74.7 22.6Z'/%3E%3C/g%3E%3Cpath d='M30 6.4 Q42.2 5.9 73.9 6.3' fill='none' stroke='%23fffefb' stroke-opacity='.85' stroke-width='1.3' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='12.7' r='2.2' fill='%233d4545'/%3E%3Ccircle cx='21.3' cy='12' r='0.7' fill='%23fffefb'/%3E%3Ccircle cx='121' cy='13.1' r='2.2' fill='%233d4545'/%3E%3Ccircle cx='120.3' cy='12.4' r='0.7' fill='%23fffefb'/%3E%3Cuse href='%23c' fill='none' stroke='%23141818' stroke-width='2.3'/%3E%3C/svg%3E");
+}
+
+@media (max-width: 560px) {
+  :root {
+    --pied-atelier: 56px;
+  }
+}
+
+
+/* Registre luxe : la page en relief (luxe.css), accepté par le propriétaire le 26 décembre 2026. Il ne vient pas du
+   village. Les valeurs sont celles de la planche acceptée, au pixel près ; celles que le socle avait déjà
+   (--encre, --encre-2, --feuille, --police-titre, --trait-filet...) sont reprises de plus haut. */
+:root {
+  /* Papier, creux et bords. Le papier en relief est plus chaud que celui du village. */
+  --lx-papier: #f6f3ec;
+  --lx-blanc: #fff;
+  --lx-ivoire-bas: #faf6ec;
+  --lx-creux: #ece6d8;
+  --lx-bord: rgba(20, 24, 24, 0.52);
+
+  /* Une couleur, un sens. Pétrole : agir, le choix fait. Laiton : ce qui relie et ce qui tient. Brique : une mise en
+     garde. */
+  --lx-petrole: #0f5a5e;
+  --lx-petrole-clair: #1b7378;
+  --lx-petrole-fonce: #0a4346;
+  --lx-petrole-tranche: #062e31;
+  --lx-brique-pale: #f8e9e3;
+  --lx-laiton-clair: #ecd08a;
+  --lx-laiton-vif: #c99f4a;
+  --lx-laiton-fonce: #7d5a1c;
+  --lx-laiton-plaque: #d6ae5a;
+  /* Le texte gravé sur le laiton, et celui d'une touche inactive */
+  --lx-gravure: #2b1e06;
+  --lx-encre-inactive: #5a5b55;
+  --lx-encre-bande: var(--lx-papier);
+  /* Le chant d'une plaque d'ivoire, du haut vers le bas */
+  --lx-chant-clair: #efe7d5;
+  --lx-chant: #dccfb3;
+  --lx-chant-fonce: #b9a57c;
+  --lx-chant-touche: #d8caab;
+  --lx-chant-choix: #cdbd99;
+
+  /* Fonds */
+  --lx-fond-ivoire: linear-gradient(180deg, var(--feuille) 0%, #f7f1e3 100%);
+  /* L'émail d'un choix fait : touche, onglet, réponse */
+  --lx-fond-email: linear-gradient(180deg, var(--lx-petrole-fonce), var(--lx-petrole));
+  --lx-fond-pleine:
+    radial-gradient(120% 90% at 22% 0%, rgba(255, 255, 255, 0.2), transparent 60%),
+    linear-gradient(180deg, var(--lx-petrole-clair) 0%, var(--lx-petrole) 45%, var(--lx-petrole-fonce) 100%);
+  --lx-fond-sombre: linear-gradient(180deg, #1a6469, #0f4c50);
+  --lx-fond-sombre-survol: linear-gradient(180deg, #21747a, #12585d);
+  --lx-fond-carte: linear-gradient(170deg, var(--feuille) 0%, var(--lx-ivoire-bas) 100%);
+  --lx-fond-choix: linear-gradient(180deg, var(--feuille), #f8f3e7);
+  --lx-fond-niche: radial-gradient(90% 70% at 50% 38%, #fbf6ea 0%, #ebe1cb 70%, #dccfb2 100%);
+  --lx-fond-plaque: linear-gradient(180deg, #f6e2ac, var(--lx-laiton-plaque) 60%, #c0964a);
+  --lx-fond-medaillon:
+    radial-gradient(circle at 34% 26%, #fff3cf 0%, var(--lx-laiton-clair) 34%, var(--lx-laiton-plaque) 72%, #b98e3c 100%);
+  --lx-fond-encart: #f3eee1;
+  --lx-fond-champ: var(--feuille);
+  --lx-fond-clou: #e9e1cd;
+  --lx-fond-clou-choisi:
+    radial-gradient(circle at 34% 28%, #fff6d8 0%, var(--lx-laiton-clair) 28%, var(--lx-laiton-vif) 60%, var(--lx-laiton-fonce) 100%);
+  --lx-fond-piste: #e2d9c4;
+  --lx-fond-plein:
+    linear-gradient(180deg, #4f9fa2 0%, var(--lx-petrole-clair) 28%, var(--lx-petrole) 58%, var(--lx-petrole-fonce) 100%);
+  --lx-fond-bande: linear-gradient(180deg, #0d4f53, var(--lx-petrole-fonce));
+  --lx-fond-socle: linear-gradient(180deg, var(--feuille), #f3ecdb);
+
+  /* Ombres. Le jonc de laiton : une tige ronde, claire en haut, sombre en bas. */
+  --lx-jonc: 0 4px 0 1.5px var(--lx-laiton-clair), 0 5px 0 1.5px var(--lx-laiton-vif), 0 7px 0 1.5px var(--lx-laiton-fonce);
+  --lx-jonc-bas:
+    0 1px 0 1.5px var(--lx-laiton-clair), 0 2px 0 1.5px var(--lx-laiton-vif), 0 3px 0 1.5px var(--lx-laiton-fonce);
+  /* Le biseau : la lumière accroche l'arête du haut. */
+  --lx-biseau:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.34), inset 1px 0 0 rgba(255, 255, 255, 0.1),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.28);
+  --lx-biseau-ivoire:
+    inset 0 1.5px 0 var(--lx-blanc), inset 0 0 0 1px rgba(138, 100, 32, 0.2), inset 0 -2px 3px rgba(138, 100, 32, 0.1);
+  /* L'épaisseur d'une plaque d'ivoire, et celle d'une touche, sur un jonc plus fin */
+  --lx-tranche: 0 1px 0 var(--lx-chant-clair), 0 3px 0 var(--lx-chant), 0 4px 0 var(--lx-chant-fonce);
+  --lx-tranche-touche:
+    0 1px 0 var(--lx-chant-clair), 0 3px 0 var(--lx-chant-touche), 0 5px 0 1px var(--lx-laiton-vif),
+    0 6px 0 1px var(--lx-laiton-fonce);
+  --lx-sol-carte: 0 8px 12px -5px rgba(58, 42, 14, 0.2), 0 34px 50px -28px rgba(58, 42, 14, 0.42);
+  --lx-enfonce:
+    inset 0 2px 5px rgba(58, 42, 14, 0.26), inset 0 0 0 1px rgba(58, 42, 14, 0.13), 0 1px 0 var(--lx-blanc);
+  --lx-ombre-touche:
+    var(--lx-biseau-ivoire), var(--lx-tranche-touche), 0 11px 10px -5px rgba(58, 42, 14, 0.38),
+    0 22px 28px -14px rgba(58, 42, 14, 0.38);
+  --lx-ombre-touche-survol:
+    var(--lx-biseau-ivoire), 0 1px 0 var(--lx-chant-clair), 0 5px 0 var(--lx-chant-touche),
+    0 7px 0 1px var(--lx-laiton-vif), 0 8px 0 1px var(--lx-laiton-fonce), 0 16px 13px -6px rgba(58, 42, 14, 0.34),
+    0 30px 34px -14px rgba(58, 42, 14, 0.36);
+  --lx-ombre-touche-appui:
+    inset 0 2px 4px rgba(58, 42, 14, 0.2), inset 0 0 0 1px rgba(138, 100, 32, 0.25), 0 2px 0 1px var(--lx-laiton-vif),
+    0 3px 0 1px var(--lx-laiton-fonce), 0 5px 5px -1px rgba(58, 42, 14, 0.34);
+  --lx-ombre-touche-choisie:
+    inset 0 3px 6px rgba(0, 0, 0, 0.42), 0 2px 0 1px var(--lx-laiton-vif), 0 3px 0 1px var(--lx-laiton-fonce);
+  --lx-ombre-pleine:
+    var(--lx-biseau), 0 2px 0 var(--lx-petrole-tranche), var(--lx-jonc), 0 13px 12px -5px rgba(40, 30, 10, 0.42),
+    0 28px 34px -16px rgba(40, 30, 10, 0.5);
+  --lx-ombre-pleine-survol:
+    var(--lx-biseau), 0 4px 0 var(--lx-petrole-tranche), 0 6px 0 1.5px var(--lx-laiton-clair),
+    0 7px 0 1.5px var(--lx-laiton-vif), 0 9px 0 1.5px var(--lx-laiton-fonce), 0 18px 16px -6px rgba(40, 30, 10, 0.4),
+    0 36px 40px -16px rgba(40, 30, 10, 0.5);
+  --lx-ombre-pleine-appui:
+    inset 0 3px 6px rgba(0, 0, 0, 0.4), var(--lx-jonc-bas), 0 6px 7px -2px rgba(40, 30, 10, 0.45);
+  --lx-ombre-sombre:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.25), 0 1px 0 var(--lx-petrole-tranche), 0 3px 0 1px var(--lx-laiton-vif),
+    0 4px 0 1px var(--lx-laiton-fonce), 0 8px 8px -3px rgba(0, 0, 0, 0.5);
+  --lx-ombre-sombre-survol:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.25), 0 2px 0 var(--lx-petrole-tranche), 0 4px 0 1px var(--lx-laiton-vif),
+    0 5px 0 1px var(--lx-laiton-fonce), 0 10px 9px -3px rgba(0, 0, 0, 0.5);
+  --lx-ombre-sombre-appui:
+    inset 0 2px 4px rgba(0, 0, 0, 0.45), 0 1px 0 1px var(--lx-laiton-vif), 0 2px 0 1px var(--lx-laiton-fonce);
+  --lx-ombre-texte-pleine: 0 1px 1px rgba(0, 0, 0, 0.35);
+  --lx-ombre-carte: var(--lx-biseau-ivoire), var(--lx-tranche), var(--lx-sol-carte);
+  --lx-ombre-carte-grande:
+    var(--lx-biseau-ivoire), 0 2px 0 var(--lx-chant), var(--lx-jonc), 0 16px 18px -8px rgba(58, 42, 14, 0.26),
+    0 50px 70px -36px rgba(58, 42, 14, 0.5);
+  --lx-ombre-carte-survol:
+    var(--lx-biseau-ivoire), 0 1px 0 var(--lx-chant-clair), 0 5px 0 var(--lx-chant), 0 6px 0 var(--lx-chant-fonce),
+    0 14px 16px -6px rgba(58, 42, 14, 0.24), 0 42px 54px -28px rgba(58, 42, 14, 0.46);
+  --lx-ombre-carte-appui:
+    inset 0 0 0 2px var(--lx-petrole), 0 1px 0 var(--lx-chant-fonce), 0 4px 6px -2px rgba(58, 42, 14, 0.3);
+  --lx-ombre-niche:
+    inset 0 5px 10px rgba(58, 42, 14, 0.3), inset 0 -1px 0 rgba(255, 255, 255, 0.8),
+    0 0 0 1.5px var(--lx-laiton-fonce), 0 0 0 3px var(--lx-laiton-vif), 0 0 0 4px var(--lx-laiton-clair),
+    0 2px 0 4px var(--lx-blanc);
+  --lx-ombre-niche-petite:
+    inset 0 3px 6px rgba(58, 42, 14, 0.3), 0 0 0 1px var(--lx-laiton-fonce), 0 0 0 2px var(--lx-laiton-vif),
+    0 1px 0 2px var(--lx-blanc);
+  --lx-ombre-plaque:
+    inset 0 1px 0 rgba(255, 250, 230, 0.8), inset 0 0 0 1px rgba(125, 90, 28, 0.5), 0 2px 0 var(--lx-laiton-fonce),
+    0 4px 5px -1px rgba(20, 14, 2, 0.4);
+  --lx-ombre-garde:
+    inset 0 2px 5px rgba(110, 40, 20, 0.2), inset 0 0 0 1px rgba(156, 58, 30, 0.3), 0 1px 0 var(--lx-blanc);
+  --lx-ombre-choix:
+    inset 0 1.5px 0 var(--lx-blanc), inset 0 0 0 1px rgba(138, 100, 32, 0.24), 0 2px 0 var(--lx-chant-choix),
+    0 5px 6px -3px rgba(58, 42, 14, 0.3);
+  --lx-ombre-choix-survol:
+    inset 0 1.5px 0 var(--lx-blanc), inset 0 0 0 1.5px var(--lx-petrole), 0 3px 0 var(--lx-chant-choix),
+    0 8px 8px -4px rgba(58, 42, 14, 0.32);
+  --lx-ombre-choix-choisi:
+    inset 0 3px 6px rgba(0, 0, 0, 0.42), inset 0 -1px 0 rgba(255, 255, 255, 0.16), 0 0 0 1px var(--lx-laiton-fonce),
+    0 1px 0 1px var(--lx-laiton-vif);
+  --lx-ombre-clou:
+    inset 0 2px 3px rgba(58, 42, 14, 0.4), inset 0 0 0 1.5px rgba(20, 24, 24, 0.5), 0 1px 0 var(--lx-blanc);
+  --lx-ombre-clou-choisi: 0 2px 3px rgba(0, 0, 0, 0.5);
+  --lx-ombre-onglet:
+    inset 0 1.5px 0 var(--lx-blanc), inset 0 0 0 1px rgba(138, 100, 32, 0.22), 0 2px 0 #c6b590,
+    0 5px 6px -3px rgba(58, 42, 14, 0.36);
+  --lx-ombre-onglet-choisi:
+    inset 0 3px 6px rgba(0, 0, 0, 0.42), 0 0 0 1px var(--lx-laiton-fonce), 0 1px 0 1px var(--lx-laiton-vif);
+  --lx-ombre-piste:
+    inset 0 3px 5px rgba(58, 42, 14, 0.38), inset 0 0 0 1px rgba(58, 42, 14, 0.2), 0 1px 0 var(--lx-blanc);
+  --lx-ombre-plein: 2px 0 3px rgba(20, 20, 10, 0.4);
+  --lx-ombre-medaillon:
+    inset 0 0 0 2px rgba(255, 246, 216, 0.6), inset 0 0 0 3px rgba(125, 90, 28, 0.5), 0 2px 0 var(--lx-laiton-fonce),
+    0 6px 7px -2px rgba(58, 42, 14, 0.45);
+  --lx-ombre-texte-medaillon: 0 1px 0 rgba(255, 246, 216, 0.7);
+  --lx-ombre-champ: inset 0 3px 5px rgba(58, 42, 14, 0.16), 0 1px 0 var(--lx-blanc);
+  --lx-ombre-bande-haut:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 2px 0 var(--lx-laiton-clair), 0 3px 0 var(--lx-laiton-vif),
+    0 5px 0 var(--lx-laiton-fonce), 0 12px 18px -8px rgba(40, 30, 10, 0.5);
+  --lx-ombre-bande-bas:
+    inset 0 2px 0 var(--lx-laiton-clair), inset 0 3px 0 var(--lx-laiton-vif), inset 0 5px 0 var(--lx-laiton-fonce);
+  --lx-ombre-socle:
+    inset 0 1.5px 0 var(--lx-blanc), 0 -1px 0 var(--lx-laiton-vif), 0 -14px 26px -12px rgba(58, 42, 14, 0.35);
+
+  /* Texte */
+  --lx-corps-plaque: 1rem;
+  --lx-corps-petit: 1.0625rem;
+  --lx-corps: 1.125rem;
+  --lx-corps-fort: 1.25rem;
+  --lx-interligne: 1.55;
+  --lx-interligne-titre: 1.2;
+  --lx-interligne-choix: 1.25;
+  --lx-interligne-plaque: 1.3;
+  --lx-graisse: 600;
+  --lx-graisse-choix: 500;
+
+  /* Arrondis */
+  --lx-rayon-plaque: 6px;
+  --lx-rayon-petit: 8px;
+  --lx-rayon-choix: 9px;
+  --lx-rayon: 10px;
+  --lx-rayon-creux: 12px;
+  --lx-rayon-plateau: 13px;
+  --lx-rayon-niche: 14px;
+  --lx-rayon-carte: 16px;
+  --lx-rayon-grande: 20px;
+
+  /* Pièces. Chaque cible fait 44 px au moins : 2.75rem. */
+  --lx-hauteur-petite: 2.75rem;
+  --lx-hauteur-touche: 3rem;
+  --lx-hauteur-pleine: 3.75rem;
+  --lx-clou: 1.25rem;
+  --lx-hauteur-piste: 16px;
+
+  /* Blancs */
+  --lx-blanc-touche: 0.6rem 1.35rem;
+  --lx-blanc-pleine: 0.85rem 2.25rem;
+  --lx-blanc-petite: 0.4rem 1rem;
+  --lx-blanc-serre: 0.35rem 0.95rem;
+  --lx-blanc-plaque: 0.25rem 0.75rem;
+  --lx-blanc-choix: 0.4rem 0.9rem;
+  --lx-blanc-plateau: 0.6rem 0.6rem 0.8rem;
+  --lx-blanc-champ: 0.65rem 0.9rem;
+  --lx-blanc-bande: 1.25rem clamp(1rem, 4vw, 3rem);
+  --lx-marge-touche: 0 2px 12px;
+  --lx-marge-pleine: 14px;
+  --lx-marge-sombre: 0 0 5px;
+  --lx-marge-pied: 2rem;
+  --lx-ecart-plateau: 0.5rem;
+  --lx-ecart-touche: 0.6rem;
+  --lx-ecart-choix: 0.75rem;
+  --lx-ecart-pied: 0.5rem 2.5rem;
+  --lx-ecart-liens: 1.75rem;
+
+  /* Curseur du clavier autour d'une pièce en relief, et soulignement d'un lien dans une bande */
+  --lx-ecart-focus-choix: 5px;
+  --lx-ecart-focus-touche: 10px;
+  --lx-soulignement-ecart: 0.3em;
+
+  /* Course d'une pièce : elle se soulève au survol, elle s'enfonce à l'appui. */
+  --lx-leve: -2px;
+  --lx-leve-petit: -1px;
+  --lx-course-petite: 2px;
+  --lx-course: 3px;
+  --lx-course-pleine: 4px;
+}

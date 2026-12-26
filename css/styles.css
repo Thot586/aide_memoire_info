@@ -1,236 +1,270 @@
 /* ========================================
-   IT Cheatsheets - Styles Globaux (Dark Theme)
+   IT Cheatsheets : ce qui est propre au site.
+   Couleurs, polices, touches, cartes, champs et bandes viennent de vendor/socle (registre luxe).
    ======================================== */
 
-/* Variables CSS */
 :root {
-    --color-primary: #0ea5e9;
-    --color-primary-dark: #0284c7;
-    --color-primary-light: #e0f2fe;
-    --color-bg-dark: #0f172a;
-    --color-bg-dark-secondary: #1e293b;
-    --color-text-light: #e2e8f0;
-    --color-text-muted: #94a3b8;
-    --color-border-dark: rgba(255, 255, 255, 0.1);
-    --color-success: #22c55e;
-    --color-warning: #f59e0b;
-    --color-danger: #ef4444;
-    --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    --shadow-glow: 0 0 40px rgba(56, 189, 248, 0.1);
-    --radius-sm: 0.375rem;
-    --radius-md: 0.5rem;
-    --radius-lg: 0.75rem;
-    --radius-xl: 1rem;
+    --police-code: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --separe: color-mix(in srgb, var(--lx-bord) 40%, transparent);
 }
 
-/* Base */
-body {
-    font-family: var(--font-family);
+/* Le code et les commandes : chasse fixe, sans ligatures */
+code,
+pre,
+.option-nom {
+    font-family: var(--police-code);
+    font-variant-ligatures: none;
 }
 
 /* ========================================
-   Dark Theme Base
+   Haut de page
    ======================================== */
 
-.dark-theme {
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
-    min-height: 100vh;
+.entete {
+    padding: var(--lx-blanc-bande);
+    text-align: center;
 }
 
-/* Subtle grid pattern overlay */
-.dark-theme::before {
-    content: '';
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image:
-        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
-    background-size: 50px 50px;
+.entete-accueil {
+    padding-top: 3rem;
+    padding-bottom: 2.5rem;
+}
+
+:is(#lx, .luxe) .entete h1 {
+    margin: 0 0 0.5rem;
+    color: inherit;
+    font-size: clamp(1.75rem, 6vw, 2.25rem);
+}
+
+:is(#lx, .luxe) .entete-accueil h1 {
+    margin: 1.25rem 0 1rem;
+    font-size: clamp(1.75rem, 8vw, 3rem);
+}
+
+.sous-titre {
+    margin: 0;
+}
+
+:is(#lx, .luxe) .lx-niche.embleme {
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    margin: 0 auto 1rem;
+    color: var(--lx-petrole);
+    font-size: 1.875rem;
+}
+
+:is(#lx, .luxe) .lx-plaque {
+    display: inline-block;
+}
+
+/* ========================================
+   Recherche
+   ======================================== */
+
+.loupe {
+    position: absolute;
+    top: 50%;
+    left: 1.1rem;
+    transform: translateY(-50%);
+    color: var(--encre-3);
     pointer-events: none;
-    z-index: 0;
+}
+
+:is(#lx, .luxe) .lx-champ.champ-recherche {
+    padding-left: 2.85rem;
+    text-overflow: ellipsis;
+}
+
+.champ-recherche::placeholder {
+    color: var(--encre-3);
+    font-size: 1rem;
 }
 
 /* ========================================
-   Glass Morphism Cards
+   Accueil : les fiches
    ======================================== */
 
-.glass-card {
-    background: linear-gradient(145deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.9));
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    transition: all 0.3s ease;
+:is(#lx, .luxe) .lx-carte.fiche {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 1.25rem;
+    color: inherit;
+    text-decoration: none;
 }
 
-.glass-card:hover {
-    border-color: rgba(56, 189, 248, 0.3);
-    transform: translateY(-4px);
+.fiche-tete {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
 }
 
-/* Shine effect on cards */
-.shine-effect {
-    position: relative;
-    overflow: hidden;
+.fiche-tete > div:last-child {
+    min-width: 0;
 }
 
-.shine-effect::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 50%;
-    height: 100%;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255, 255, 255, 0.05),
-        transparent
-    );
-    transition: left 0.5s ease;
+:is(#lx, .luxe) .lx-niche.pictogramme {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    color: var(--lx-petrole);
+    font-size: 1.375rem;
 }
 
-.shine-effect:hover::before {
-    left: 100%;
+:is(#lx, .luxe) .fiche h3 {
+    margin: 0 0 0.375rem;
+    font-size: 1.25rem;
+    overflow-wrap: break-word;
 }
 
-/* Card glow on hover */
-.card-glow:hover {
-    box-shadow:
-        0 20px 40px rgba(0, 0, 0, 0.4),
-        0 0 30px rgba(56, 189, 248, 0.1),
-        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+.desc-fiche {
+    margin: 0 0 1.25rem;
+    font-size: 1rem;
 }
 
-/* ========================================
-   Page d'accueil - Cartes de topics
-   ======================================== */
-
-.topic-card {
-    transition: transform 0.2s ease-out, box-shadow 0.2s ease-out, border-color 0.2s ease;
+.voir {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: auto;
+    color: var(--lx-petrole);
+    font-family: var(--police-titre);
+    font-weight: var(--lx-graisse);
 }
 
-.topic-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 20px -3px rgba(14, 165, 233, 0.15), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-    border-color: var(--color-primary);
+/* Aucun résultat */
+:is(#lx, .luxe) .lx-carte.vide {
+    padding: 3rem 1rem;
+    text-align: center;
 }
 
-.topic-card:focus-visible {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 4px;
+.vide > i {
+    margin-bottom: 1rem;
+    color: var(--encre-3);
+    font-size: 2.25rem;
 }
 
-/* Boutons de filtre - Dark - Enhanced */
-.filter-btn-dark {
-    background: rgba(30, 41, 59, 0.8);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: #94a3b8;
-    transition: all 0.2s ease;
-    position: relative;
-    overflow: hidden;
-}
-
-.filter-btn-dark::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-    transition: left 0.3s ease;
-}
-
-.filter-btn-dark:hover {
-    background: rgba(51, 65, 85, 0.8);
-    border-color: rgba(255, 255, 255, 0.2);
-    color: #e2e8f0;
-    transform: translateY(-1px);
-}
-
-.filter-btn-dark:hover::before {
-    left: 100%;
-}
-
-.filter-btn-dark.active {
-    background: linear-gradient(135deg, #0ea5e9, #0284c7);
-    border-color: #0ea5e9;
-    color: white;
-    box-shadow: 0 4px 15px rgba(14, 165, 233, 0.4);
-    transform: translateY(-1px);
-}
-
-.filter-btn-dark.active:hover {
-    background: linear-gradient(135deg, #38bdf8, #0ea5e9);
-    box-shadow: 0 6px 20px rgba(14, 165, 233, 0.5);
-}
-
-/* Search input dark */
-.search-dark {
-    background: rgba(30, 41, 59, 0.8);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: #e2e8f0;
-}
-
-.search-dark::placeholder {
-    color: #94a3b8;
-}
-
-.search-dark:focus {
-    border-color: rgba(56, 189, 248, 0.5);
-    box-shadow: 0 0 20px rgba(56, 189, 248, 0.15);
-}
-
-/* ========================================
-   Animated gradient text
-   ======================================== */
-
-.gradient-text {
-    background: linear-gradient(135deg, #f8fafc 0%, #94a3b8 50%, #f8fafc 100%);
-    background-size: 200% auto;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-
-/* Icon glow on hover */
-.icon-glow:hover i {
-    filter: drop-shadow(0 0 8px currentColor);
+:is(#lx, .luxe) .vide .lx-touche {
+    margin-top: 1rem;
 }
 
 /* ========================================
    Fiches de commandes
    ======================================== */
 
-.command-card {
-    transition: all 0.2s ease;
+#categoriesGrid > *,
+#detailModal > div,
+#modalContent {
+    min-width: 0;
 }
 
-.command-card:hover {
-    transform: translateY(-2px);
+.tete-categorie {
+    padding: 1rem 1rem 0.75rem;
+    border-bottom: var(--trait-filet) solid var(--separe);
+}
+
+:is(#lx, .luxe) .tete-categorie h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.tete-categorie i,
+.bloc-fiche h4 > i,
+.tete-fenetre h3 > i {
+    flex: none;
+    color: var(--lx-petrole);
 }
 
 .command-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 0;
+    border-bottom: var(--trait-filet) solid var(--separe);
+}
+
+.command-row:last-child {
+    border-bottom: 0;
+}
+
+/* Entrée de la liste : un bouton qui ouvre le détail */
+.entree {
+    display: block;
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0.25rem;
+    border-radius: var(--lx-rayon-petit);
+    text-align: left;
     cursor: pointer;
-    transition: background-color 0.15s ease;
+}
+
+@media (hover: hover) {
+    .entree:hover {
+        background: var(--lx-creux);
+    }
+}
+
+/* Titre : coupé entre les mots, un mot trop long défile */
+.titre-entree {
+    display: block;
+    overflow-x: auto;
+    padding: 0.375rem 0.625rem;
+    border-radius: var(--lx-rayon-petit);
+    background: var(--lx-fond-encart);
+    box-shadow: var(--lx-enfonce);
+    color: var(--encre);
+    white-space: pre-wrap;
+    overflow-wrap: normal;
+    word-break: normal;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.mot {
+    white-space: nowrap;
+}
+
+.desc-entree {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    overflow-wrap: break-word;
+}
+
+/* Touche à pictogramme seul : copier, fermer */
+:is(#lx, .luxe) .lx-touche.btn-44 {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    margin: 0 2px 8px;
+    padding: 0;
 }
 
 /* ========================================
-   Modal - Dark Theme
+   Fenêtre de détail
    ======================================== */
 
+.voile {
+    background: rgba(8, 18, 20, 0.68);
+}
+
 .modal-overlay {
-    backdrop-filter: blur(8px);
+    backdrop-filter: blur(6px);
 }
 
 .modal-content {
     animation: modalSlideIn 0.25s ease-out;
-}
-
-.modal-content-dark {
-    background: linear-gradient(145deg, #1e293b, #0f172a);
-    border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 @keyframes modalSlideIn {
@@ -244,256 +278,123 @@ body {
     }
 }
 
-/* ========================================
-   Navigation commune
-   ======================================== */
-
-.nav-back {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    text-decoration: none;
-    font-size: 0.875rem;
-    font-weight: 500;
-    transition: color 0.2s ease;
-}
-
-.nav-back i {
-    transition: transform 0.2s ease;
-}
-
-.nav-back:hover i {
-    transform: translateX(-3px);
-}
-
-/* ========================================
-   Utilitaires
-   ======================================== */
-
-/* Scrollbar personnalisée - Dark */
-::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-}
-
-::-webkit-scrollbar-track {
-    background: rgba(15, 23, 42, 0.5);
-    border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb {
-    background: rgba(100, 116, 139, 0.5);
-    border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-    background: rgba(148, 163, 184, 0.5);
-}
-
-/* ========================================
-   Buttons - Dark Theme
-   ======================================== */
-
-/* Bouton primaire - gradient sky */
-.btn-primary-dark {
-    background: linear-gradient(135deg, #0ea5e9, #0284c7);
-    color: white;
-    border: none;
-    padding: 0.75rem 1.5rem;
-    border-radius: 0.5rem;
-    font-weight: 500;
-    transition: all 0.2s ease;
-    box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3);
-}
-
-.btn-primary-dark:hover {
-    background: linear-gradient(135deg, #38bdf8, #0ea5e9);
-    box-shadow: 0 6px 20px rgba(14, 165, 233, 0.4);
-    transform: translateY(-1px);
-}
-
-.btn-primary-dark:active {
-    transform: translateY(0);
-}
-
-/* Bouton secondaire - ghost dark */
-.btn-secondary-dark {
-    background: rgba(30, 41, 59, 0.8);
-    color: #94a3b8;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    padding: 0.75rem 1.5rem;
-    border-radius: 0.5rem;
-    font-weight: 500;
-    transition: all 0.2s ease;
-}
-
-.btn-secondary-dark:hover {
-    background: rgba(51, 65, 85, 0.8);
-    border-color: rgba(255, 255, 255, 0.2);
-    color: #e2e8f0;
-}
-
-/* Bouton icon - cercle subtil */
-.btn-icon-dark {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    border-radius: 0.5rem;
-    color: #64748b;
-    background: transparent;
-    border: 1px solid transparent;
-    transition: all 0.2s ease;
-}
-
-.btn-icon-dark:hover {
-    color: #38bdf8;
-    background: rgba(56, 189, 248, 0.1);
-    border-color: rgba(56, 189, 248, 0.2);
-}
-
-.btn-icon-dark:active {
-    transform: scale(0.95);
-}
-
-/* Bouton ghost - text only */
-.btn-ghost-dark {
-    color: #94a3b8;
-    background: transparent;
-    border: none;
-    padding: 0.5rem 1rem;
-    border-radius: 0.5rem;
-    font-weight: 500;
-    transition: all 0.2s ease;
-}
-
-.btn-ghost-dark:hover {
-    color: #38bdf8;
-    background: rgba(56, 189, 248, 0.1);
-}
-
-/* Bouton lien - text style */
-.btn-link-dark {
-    color: #38bdf8;
-    background: transparent;
-    border: none;
-    padding: 0;
-    font-weight: 500;
-    transition: all 0.2s ease;
-    text-decoration: none;
-}
-
-.btn-link-dark:hover {
-    color: #7dd3fc;
-    text-decoration: underline;
-}
-
-/* Focus visible pour l'accessibilité */
-button:focus-visible,
-a:focus-visible,
-input:focus-visible {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 2px;
-}
-
-/* Sélection de texte - Dark */
-::selection {
-    background-color: rgba(14, 165, 233, 0.3);
-    color: #e2e8f0;
-}
-
-/* ========================================
-   Header glow effect
-   ======================================== */
-
-.header-glow {
-    position: relative;
-}
-
-.header-glow::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 600px;
-    height: 300px;
-    background: radial-gradient(ellipse, rgba(14, 165, 233, 0.15) 0%, transparent 70%);
-    pointer-events: none;
-}
-
-/* ========================================
-   Lecture au téléphone
-   ======================================== */
-
-/* Gris trop pâle sur fond sombre (contraste sous 4,5) */
-body .text-slate-500 {
-    color: #94a3b8;
-}
-
-#categoriesGrid > *,
-#detailModal > div,
-#modalContent {
-    min-width: 0;
-}
-
-/* Entrée de la liste : un bouton qui ouvre le détail */
-.entree {
-    display: block;
-    flex: 1 1 0;
-    min-width: 0;
-    min-height: 44px;
-    text-align: left;
-    cursor: pointer;
-    border-radius: var(--radius-md);
-}
-
-/* Titre : coupé entre les mots, un mot trop long défile */
-.titre-entree {
-    display: block;
-    overflow-x: auto;
-    white-space: pre-wrap;
-    overflow-wrap: normal;
-    word-break: normal;
-    font-size: 0.9375rem;
-    line-height: 1.5;
-}
-
-.btn-44 {
-    width: 44px;
-    height: 44px;
-    flex: none;
-    color: #94a3b8;
-}
-
-.mot {
-    white-space: nowrap;
-}
-
-.desc-entree {
-    display: block;
-    margin-top: 0.375rem;
-    font-size: 1rem;
-    line-height: 1.5;
-    color: #cbd5e1;
-    overflow-wrap: break-word;
-}
-
-.desc-fiche {
-    font-size: 1rem;
-    color: #cbd5e1;
-}
-
-/* Fenêtre de détail */
 #detailModal > div {
     max-height: 90vh;
     max-height: 90dvh;
     overscroll-behavior: contain;
 }
 
+.tete-fenetre {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 1rem 1rem 0.5rem;
+    border-bottom: var(--trait-filet) solid var(--separe);
+    background: var(--lx-fond-carte);
+}
+
+:is(#lx, .luxe) .tete-fenetre h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-width: 0;
+    margin: 0 0 8px;
+    font-size: 1.25rem;
+}
+
 .corps-fiche {
     padding: 1.5rem;
+}
+
+:is(#lx, .luxe) .lx-creux.encart {
+    min-width: 0;
+    padding: 0.875rem 1rem;
+}
+
+/* Un tableau trop large défile dans son encart */
+:is(#lx, .luxe) .lx-creux.encart {
+    overflow-x: auto;
+}
+
+.fiche-commande,
+.bloc-fiche {
+    margin-bottom: 1.5rem;
+}
+
+#modalCommande {
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--lx-petrole);
+    font-size: 1.125rem;
+    font-weight: 700;
+}
+
+.fiche-commande p {
+    margin: 0.5rem 0 0;
+}
+
+:is(#lx, .luxe) .bloc-fiche h4 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 0.75rem;
+    font-size: 1.25rem;
+}
+
+.bloc-fiche > p {
+    margin: 0;
+}
+
+.exemples {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+}
+
+.liste-avis {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+}
+
+.liste-avis li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+:is(#lx, .luxe) .avis.bloc-fiche h4 {
+    margin-bottom: 0.5rem;
+}
+
+.table-options td {
+    padding: 0.375rem 0.75rem 0.375rem 0;
+    border-bottom: var(--trait-filet) solid var(--separe);
+}
+
+.table-options tr:last-child td {
+    border-bottom: 0;
+}
+
+.option-nom {
+    color: var(--lx-petrole);
+    font-weight: 700;
+    vertical-align: top;
+}
+
+.bloc-copie {
+    padding-top: 1rem;
+    border-top: var(--trait-filet) solid var(--separe);
+}
+
+:is(#lx, .luxe) .bloc-copie .lx-touche {
+    width: calc(100% - 4px);
+    margin: 0 2px 10px;
 }
 
 @media (max-width: 639px) {
@@ -501,12 +402,20 @@ body .text-slate-500 {
         padding: 1rem;
     }
 
+    .table-options,
+    .table-options tbody,
     .table-options tr,
     .table-options td {
         display: block;
     }
 
+    /* Un nom trop long défile dans son encart */
     .table-options .option-nom {
+        overflow-x: auto;
+    }
+
+    .table-options .option-nom {
+        border-bottom: 0;
         padding-bottom: 0;
     }
 }
@@ -518,10 +427,6 @@ body .text-slate-500 {
     overflow-wrap: break-word;
 }
 
-.option-nom {
-    vertical-align: top;
-}
-
 span.texte-fiche {
     display: block;
 }
@@ -531,7 +436,8 @@ span.texte-fiche {
     margin: 0 0 0.25rem;
     overflow-x: auto;
     white-space: pre;
-    font-size: 0.875rem;
+    color: var(--encre);
+    font-size: 1rem;
     line-height: 1.6;
 }
 
@@ -541,11 +447,24 @@ span.texte-fiche {
     font-size: 1rem;
 }
 
+/* Formules KaTeX */
+.katex {
+    font-size: 1.1em;
+}
+
+.katex-display {
+    margin: 0.5em 0;
+}
+
 #modalContent .katex-display {
     overflow-x: auto;
     overflow-y: hidden;
     padding: 0.25rem 0;
 }
+
+/* ========================================
+   Utilitaires
+   ======================================== */
 
 .hors-ecran {
     position: absolute;
@@ -556,13 +475,32 @@ span.texte-fiche {
     white-space: nowrap;
 }
 
-button:focus-visible,
 pre:focus-visible,
 .bloc-formule:focus-visible {
-    outline: 2px solid var(--color-primary);
+    outline: var(--focus) solid var(--lx-petrole);
     outline-offset: 2px;
 }
 
 .defile {
     overflow-x: auto;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--lx-creux);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--lx-bord);
+    border-radius: 4px;
+}
+
+::selection {
+    background-color: var(--lx-petrole);
+    color: var(--lx-papier);
 }

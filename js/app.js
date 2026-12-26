@@ -1,5 +1,5 @@
 /* ========================================
-   IT Cheatsheets - Page d'accueil (Dark Theme)
+   IT Cheatsheets - Page d'accueil
    ======================================== */
 
 // Données des fiches disponibles
@@ -387,10 +387,9 @@ function setFilter(category, value, btn) {
     // Sauvegarde dans localStorage pour persistance
     localStorage.setItem('cheatsheetFilter', value);
 
-    // Mise à jour de l'UI des boutons (supporte les deux classes)
+    // Mise à jour de l'UI des boutons : le filtre choisi reste enfoncé
     const parent = btn.parentElement;
-    parent.querySelectorAll('.filter-btn, .filter-btn-dark').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+    parent.querySelectorAll('.filtre').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
 
     render();
 }
@@ -403,15 +402,15 @@ function restoreFilterState() {
     currentFilter = savedFilter;
 
     // Mettre à jour l'UI des boutons de filtre
-    const filterButtons = document.querySelectorAll('.filter-btn, .filter-btn-dark');
+    const filterButtons = document.querySelectorAll('.filtre');
     filterButtons.forEach(btn => {
-        btn.classList.remove('active');
+        btn.setAttribute('aria-pressed', 'false');
         // Récupérer la valeur du filtre depuis l'attribut onclick
         const onclickAttr = btn.getAttribute('onclick');
         if (onclickAttr) {
             const match = onclickAttr.match(/setFilter\([^,]+,\s*'([^']+)'/);
             if (match && match[1] === savedFilter) {
-                btn.classList.add('active');
+                btn.setAttribute('aria-pressed', 'true');
             }
         }
     });
@@ -424,7 +423,7 @@ function pourRecherche(texte) {
 }
 
 /**
- * Rendu de la grille de fiches (Dark Theme)
+ * Rendu de la grille de fiches
  */
 function render() {
     const grid = document.getElementById('categoriesGrid');
@@ -440,44 +439,41 @@ function render() {
         return matchesSearch && matchesType;
     });
 
-    // Génération des cartes (Dark Theme)
+    // Génération des cartes
     filtered.forEach(item => {
         const card = document.createElement('a');
         card.href = item.link;
-        card.className = `glass-card shine-effect card-glow rounded-xl p-5 flex flex-col h-full cursor-pointer group relative overflow-hidden`;
+        card.className = 'lx-carte lx-carte--touche fiche';
 
         card.innerHTML = `
-            <div class="flex items-center gap-4 mb-3 relative z-10">
-                <div class="w-11 h-11 rounded-lg ${item.bgGlow} flex items-center justify-center text-xl ${item.color} icon-glow transition-all duration-300">
-                    <i class="${item.icon}"></i>
+            <div class="fiche-tete">
+                <div class="lx-niche lx-niche--petite pictogramme">
+                    <i class="${item.icon}" aria-hidden="true"></i>
                 </div>
                 <div>
-                    <h3 class="font-bold text-slate-100 group-hover:text-sky-400 transition-colors">${item.title}</h3>
-                    <span class="text-xs font-semibold text-slate-300 uppercase tracking-wider bg-white/5 border border-white/10 px-2 py-0.5 rounded-full">${item.type}</span>
+                    <h3>${item.title}</h3>
+                    <span class="lx-plaque">${item.type}</span>
                 </div>
             </div>
 
-            <p class="desc-fiche mb-6 leading-relaxed relative z-10">${item.desc}</p>
+            <p class="desc-fiche">${item.desc}</p>
 
-            <div class="mt-auto flex items-center text-sm font-semibold text-sky-400 transition-all relative z-10 group-hover:translate-x-1">
+            <div class="voir">
                 <span>Voir la fiche</span>
-                <i class="fas fa-arrow-right ml-2 text-xs transition-all duration-300 group-hover:ml-3"></i>
+                <i class="fas fa-arrow-right" aria-hidden="true"></i>
             </div>
-
-            <!-- Subtle corner glow on hover -->
-            <div class="absolute right-0 bottom-0 w-32 h-32 bg-sky-500/10 rounded-tl-full opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-xl pointer-events-none"></div>
         `;
         grid.appendChild(card);
     });
 
-    // Message si aucun résultat (Dark Theme)
+    // Message si aucun résultat
     if (filtered.length === 0) {
         grid.innerHTML = `
-            <div class="col-span-full text-center py-16 text-slate-500 glass-card rounded-xl border border-dashed border-white/10">
-                <i class="fas fa-search text-4xl mb-4 opacity-30"></i>
+            <div class="lx-carte vide col-span-full">
+                <i class="fas fa-search" aria-hidden="true"></i>
                 <p>Aucune fiche trouvée pour cette recherche.</p>
-                <button onclick="document.getElementById('searchInput').value=''; render();" class="btn-link-dark mt-4 text-sm">
-                    <i class="fas fa-undo mr-1"></i>Réinitialiser la recherche
+                <button type="button" onclick="document.getElementById('searchInput').value=''; render();" class="lx-touche">
+                    <i class="fas fa-undo" aria-hidden="true"></i>Réinitialiser la recherche
                 </button>
             </div>
         `;
