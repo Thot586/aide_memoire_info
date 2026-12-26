@@ -1,0 +1,901 @@
+/* Composants du socle, sous les noms de classes du village de fenohasina.fr : texte d'un membre, pictogramme,
+   boîte de texte et avis, carnet, touches, champ, bandeau, billet, page d'atelier.
+   Toute valeur vient de jetons.css. Seule la largeur de 560 px, où la page passe au téléphone, est écrite ici :
+   une requête de média ne lit pas les jetons. */
+
+/* Texte d'un membre : affiché tel qu'il a été écrit, retours à la ligne compris, sans jamais déborder. */
+.texte-membre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Pictogramme au feutre : trait d'encre, aplat de la teinte décalé. Le mot voisin porte le sens.
+   La teinte, l'encre et le trait se posent sur le dessin entier, et ses chemins en héritent : un dessin de
+   pictos.svg posé par <use> ne reçoit que ce qui s'hérite. Un dessin écrit dans la page suit les mêmes règles. */
+.picto {
+  flex: none;
+  width: var(--picto);
+  height: var(--picto);
+  overflow: visible;
+  fill: var(--teinte-picto, var(--teinte));
+  stroke: var(--encre);
+  stroke-width: var(--trait-picto);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.picto .aplat {
+  stroke: none;
+}
+
+.picto .trait {
+  fill: none;
+}
+
+.sans-aplat .picto {
+  fill: none;
+}
+
+/* Surcouche : ce qui se pose par-dessus une page. Le voile de papier passe sous la feuille. */
+.surcouche {
+  position: fixed;
+  inset: 0;
+}
+
+.voile {
+  position: absolute;
+  inset: 0;
+  background: var(--voile);
+  pointer-events: auto;
+}
+
+/* Feuilles posées sur une surcouche : la boîte de texte et le carnet. */
+.boite,
+.carnet {
+  position: absolute;
+  left: 50%;
+  box-sizing: border-box;
+  background: var(--feuille);
+  border: var(--trait) solid var(--encre);
+  pointer-events: auto;
+}
+
+.boite {
+  bottom: var(--pose-boite);
+  width: min(var(--largeur-boite), calc(100% - 2 * var(--marge-ecran)));
+  transform: translateX(-50%);
+  padding: var(--pas-4) var(--pas-5);
+  border-radius: var(--trace-grand);
+  box-shadow: var(--aplat) var(--teinte-feuille, var(--teinte));
+  font-size: var(--corps-texte);
+  line-height: var(--interligne);
+}
+
+:is(.boite, .carnet) h2 {
+  margin: 0 0 var(--blanc-message);
+  font-family: var(--police-titre);
+  font-weight: var(--graisse-titre);
+  font-size: var(--corps-titre);
+  line-height: var(--interligne-titre);
+}
+
+.boite p {
+  margin: 0;
+}
+
+/* Un filet de blanc entre deux phrases : quand une phrase tient sur deux lignes, on voit où commence la suivante. */
+:is(.boite, .phrases, .bandeau > div) > p + p,
+.detail > p + p {
+  margin-top: var(--interphrase);
+}
+
+.detail {
+  color: var(--encre-2);
+  font-size: var(--corps-detail);
+}
+
+/* Le fait, puis ce qui suit : deux blocs, séparés. */
+.boite .detail {
+  margin-top: var(--blanc-message);
+}
+
+/* Titre suivi de son pictogramme, à la hauteur des lettres. */
+.titre-picto {
+  display: flex;
+  align-items: center;
+  gap: var(--pas-3);
+}
+
+.titre-picto .picto {
+  width: var(--picto-titre);
+  height: var(--picto-titre);
+}
+
+/* Carnet : deux pages. Le contenu long défile dans le carnet, jamais hors de l'écran. */
+.carnet {
+  --teinte: var(--lilas);
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: min(var(--largeur-carnet), calc(100% - 2 * var(--marge-ecran)));
+  max-height: calc(100% - 2 * var(--marge-ecran));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: var(--trace-grand-bis);
+  box-shadow: var(--aplat-grand) var(--teinte-feuille, var(--teinte));
+  font-size: var(--corps-texte);
+  line-height: var(--interligne-lecture);
+}
+
+/* Le blanc du bas dépasse celui du haut : à l'œil, les deux s'équilibrent. */
+.carnet .page {
+  min-width: 0;
+  padding: var(--page-haut) var(--pas-6) var(--page-bas);
+}
+
+.carnet .page + .page {
+  border-left: var(--trait-fin) dashed var(--filet-fort);
+}
+
+.carnet h2 {
+  font-size: var(--corps-grand-titre);
+  margin-bottom: var(--blanc-titre-carnet);
+}
+
+.rubrique {
+  margin: 0 0 var(--pas-2);
+  font-size: var(--corps-rubrique);
+  font-weight: var(--graisse-appui);
+  color: var(--encre-3);
+}
+
+.carnet .page > .phrases {
+  margin: var(--pas-3) 0;
+}
+
+/* Liste à filets. La ligne courante est passée au surligneur. Chaque ligne fait 44 px au moins : le blanc au-dessus
+   et au-dessous du texte complète la hauteur d'une ligne de texte. Le village garde encore 6 px, soit 39,5 px. */
+:is(.carnet ul, .lignes) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:is(.carnet li, .lignes > li) {
+  position: relative;
+  padding: calc((var(--hauteur-touche) - 1lh) / 2) 0;
+  border-bottom: var(--trait-filet) solid var(--filet);
+}
+
+/* Une ligne qui ne contient qu'un lien est cliquable sur toute sa surface. */
+:is(.carnet li, .lignes > li) > a:only-child::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+:is(.carnet li, .lignes > li)[aria-current] {
+  font-weight: var(--graisse-forte);
+  background: linear-gradient(
+    transparent 38%,
+    var(--surligneur-trait) 38%,
+    var(--surligneur-trait) 86%,
+    transparent 86%
+  );
+  background-clip: content-box;
+  background-origin: content-box;
+}
+
+/* Une ligne qui tient sur plusieurs lignes de texte est surlignée ligne par ligne, comme au feutre. */
+.lignes > li[aria-current] {
+  background: none;
+}
+
+.lignes > li[aria-current] > a {
+  background: linear-gradient(
+    transparent 38%,
+    var(--surligneur-trait) 38%,
+    var(--surligneur-trait) 86%,
+    transparent 86%
+  );
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.lignes a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.etapes {
+  margin: 0;
+  padding-left: var(--retrait-liste);
+}
+
+/* Les touches dessinées (fenohasina-village, décision 2026-12-11-touches-et-boutons.md). 2 familles, un dessin partagé par forme :
+   chaque touche reprend le même contour, une touche de plus ne coûte que son texte. Le contour est une image SVG
+   découpée en 9 morceaux (border-image) : les coins gardent leur dessin, les côtés s'étirent avec le texte.
+
+   L'étiquette au feutre, la touche de tous les jours : un papier cerné au feutre, teinté par un aplat qui laisse un
+   liseré de papier en haut à gauche, une 2e feuille glissée dessous, décalée de 3 px vers le bas et la gauche, et
+   l'ombre hachurée du décor. Au survol, la feuille du dessus glisse de 2 px vers le haut et celle du dessous reste.
+   Enfoncée, elle descend sur la feuille du dessous. La teinte dit la sorte de touche ; un mot ou un pictogramme le
+   dit aussi.
+
+   L'écriteau de bois, planté dans le décor : une planche au fil du bois, à 2 clous, son chant sous elle, son ombre
+   hachurée au sol. Il pointe du côté où l'on va, ou porte le pictogramme de la porte ; une traverse rayée le barre
+   quand la route est fermée. Au survol, la planche se soulève de 1 px et son ombre s'allonge.
+
+   Les 2 restent de vrais boutons ou de vrais liens, avec leur texte : 44 px de haut au moins, un contraste de 11
+   pour 1 au moins entre l'encre et la teinte, le curseur du clavier visible, lisibles quand le système impose ses
+   couleurs. Le mouvement ne touche que la position, en 100 ms ; il est coupé en mouvement réduit. */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ecart-touches);
+  margin-top: var(--pas-4);
+  /* La place de la 2e feuille, à gauche et en bas, et de l'ombre. */
+  padding: 0 0 var(--pas-1) var(--pas-1);
+}
+
+.actions :is(button, a),
+.feutre {
+  --teinte-touche: var(--perle);
+  --leve: 0px;
+  --vers: 0px;
+  position: relative;
+  /* La touche est son propre empilement : ses 2 feuilles et son ombre passent sous son texte, jamais sous la page. */
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pas-2);
+  box-sizing: border-box;
+  min-height: var(--hauteur-touche);
+  max-width: 100%;
+  margin: 0;
+  /* L'ombre hachurée est le fond de la touche : un bord transparent l'allonge de 4 px à droite et en bas. */
+  padding: var(--pas-1) var(--pas-5);
+  font: inherit;
+  font-size: var(--corps-touche);
+  font-weight: var(--graisse-appui);
+  line-height: var(--interligne-titre);
+  color: var(--encre);
+  text-align: center;
+  text-decoration: none;
+  text-wrap: balance;
+  background: var(--ombre) var(--hachures) border-box;
+  border: 0 solid transparent;
+  border-width: 0 var(--pas-1) var(--pas-1) 0;
+  border-radius: var(--trace-petit);
+  cursor: pointer;
+  translate: var(--vers) var(--leve);
+  transition: translate var(--duree) var(--sortie);
+}
+
+/* La feuille du dessus : la teinte, le liseré de papier, le trait de feutre. */
+.actions :is(button, a)::before,
+.feutre::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--arrondi-etiquette);
+  background: var(--teinte-touche);
+  box-shadow: inset var(--decale-feuille) var(--decale-feuille) 0 0 var(--feuille);
+  border-image: var(--contour-etiquette) 16 / var(--coin-dessin) / var(--tour-etiquette) stretch;
+}
+
+/* La feuille du dessous : elle ne bouge pas quand celle du dessus glisse. */
+.actions :is(button, a)::after,
+.feutre::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: var(--arrondi-etiquette);
+  background: var(--feuille);
+  border-image: var(--contour-dessous) 16 / var(--coin-dessin) / var(--tour-etiquette) stretch;
+  translate: calc(-1 * var(--decale-feuille) - var(--vers)) calc(var(--decale-feuille) - var(--leve));
+  rotate: var(--penche-feuille);
+  transition: translate var(--duree) var(--sortie);
+}
+
+/* Une étiquette hors d'une rangée de touches nomme un lieu ou une chose : son dessin la précède, à gauche. */
+.feutre {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.actions :is(.principal, .retrait) {
+  --teinte-touche: var(--teinte);
+}
+
+.actions .retrait {
+  --teinte-touche: var(--teinte-alerte);
+}
+
+.feutre.teinte-ciel { --teinte-touche: var(--ciel); }
+.feutre.teinte-rose { --teinte-touche: var(--rose); }
+.feutre.teinte-perle { --teinte-touche: var(--perle); }
+.feutre.teinte-paille { --teinte-touche: var(--paille); }
+.feutre.teinte-sauge { --teinte-touche: var(--sauge); }
+
+/* Un pictogramme dans une touche : le dessin est sur la teinte, son aplat est de papier. */
+:is(.actions, .feutre, .ecriteau) .picto {
+  --teinte-picto: var(--feuille);
+  width: var(--picto-touche);
+  height: var(--picto-touche);
+}
+
+.actions :is(button, a):focus-visible,
+.feutre:focus-visible {
+  outline-offset: var(--pas-2);
+}
+
+@media (hover: hover) {
+  .actions :is(button, a):hover,
+  button.feutre:hover {
+    --leve: var(--glisse-etiquette);
+  }
+}
+
+.actions :is(button, a):active,
+button.feutre:active {
+  --leve: var(--decale-feuille);
+  --vers: calc(-1 * var(--decale-feuille));
+}
+
+/* Un envoi en cours : le trait du dessus passe en tirets, le libellé dit l'action en cours. */
+.actions [aria-busy='true'] {
+  cursor: progress;
+}
+
+.actions [aria-busy='true']::before {
+  border: var(--trait-fin) dashed var(--encre);
+  border-image: none;
+}
+
+/* La tête d'une feuille (fenohasina-village/docs/composants.md, « Fermer », « i » et « Retour ») : en haut à droite,
+   « i » quand la chose a une explication, puis « Fermer ». Au téléphone, chacune garde sa largeur, côte à côte. */
+.actions.de-tete {
+  position: relative;
+  flex-wrap: nowrap;
+  gap: var(--pas-3);
+  margin-top: 0;
+}
+
+.actions.de-tete > * {
+  flex: none;
+}
+
+/* « i » : carrée, le dessin seul. Son nom est le texte de la bulle, la dernière pièce de la rangée (`aria-labelledby`).
+   La bulle s'écrit sous la rangée, à partir de son bord droit, au survol et au curseur du clavier : elle reste dans la
+   feuille, à côté de « Fermer » comme seule. Le reste du temps, seul le lecteur d'écran la lit. */
+.actions .explique {
+  width: var(--hauteur-touche);
+  padding: 0;
+}
+
+.de-tete > .bulle {
+  position: absolute;
+  z-index: 2;
+  top: calc(100% + var(--pas-1));
+  right: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .de-tete:has(.explique:hover) > .bulle {
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    padding: var(--pas-1) var(--pas-3);
+    font-size: var(--corps-detail);
+    font-weight: 400;
+    line-height: var(--interligne);
+    background: var(--feuille);
+    border: var(--trait-fin) solid var(--encre);
+    border-radius: var(--trace-petit);
+  }
+}
+
+.de-tete:has(.explique:focus-visible) > .bulle {
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+  padding: var(--pas-1) var(--pas-3);
+  font-size: var(--corps-detail);
+  font-weight: 400;
+  line-height: var(--interligne);
+  background: var(--feuille);
+  border: var(--trait-fin) solid var(--encre);
+  border-radius: var(--trace-petit);
+}
+
+/* Ouverte, la touche reste enfoncée et passe au surligneur : la position le dit aussi, pas la teinte seule. */
+.actions .explique[aria-expanded='true'] {
+  --teinte-touche: var(--surligneur);
+  --leve: var(--decale-feuille);
+  --vers: calc(-1 * var(--decale-feuille));
+}
+
+/* L'explication : un bandeau de rappel, sous la tête. Fermée, elle ne prend aucune place. */
+.explication[hidden] {
+  display: none;
+}
+
+/* L'écriteau de bois. */
+.ecriteau {
+  --leve: 0px;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pas-2);
+  box-sizing: border-box;
+  min-height: var(--hauteur-touche);
+  margin: 0;
+  padding: var(--pas-1) var(--pas-4);
+  font: inherit;
+  font-size: var(--corps-touche);
+  font-weight: var(--graisse-appui);
+  line-height: var(--interligne-titre);
+  color: var(--encre);
+  text-align: left;
+  text-wrap: balance;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  translate: 0 var(--leve);
+  rotate: var(--penche, 0deg);
+  transition: translate var(--duree) var(--sortie);
+}
+
+.ecriteau::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-image: var(--ecriteau-plaque) 16 fill / var(--coin-dessin) / var(--tour-ecriteau) stretch;
+}
+
+/* La pointe est un côté de l'image : 28 px de dessin, que le texte ne couvre pas. */
+.ecriteau.vers-droite {
+  padding-right: calc(var(--pointe-dessin) + var(--pas-2));
+}
+
+.ecriteau.vers-droite::before {
+  border-image: var(--ecriteau-droite) 16 28 16 16 fill / var(--coin-dessin) var(--pointe-dessin) var(--coin-dessin) var(--coin-dessin) / var(--tour-ecriteau) stretch;
+}
+
+.ecriteau.vers-gauche {
+  padding-left: calc(var(--pointe-dessin) + var(--pas-2));
+}
+
+.ecriteau.vers-gauche::before {
+  border-image: var(--ecriteau-gauche) 16 16 16 28 fill / var(--coin-dessin) var(--coin-dessin) var(--coin-dessin) var(--pointe-dessin) / var(--tour-ecriteau) stretch;
+}
+
+/* L'ombre au sol, hachurée comme celles des maisons. Elle a la forme de la planche. */
+.ecriteau::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--ombre) var(--hachures);
+  border-radius: var(--pas-1);
+  translate: var(--decale-feuille) calc(var(--pas-2) - var(--leve));
+  transition: translate var(--duree) var(--sortie);
+}
+
+.ecriteau.vers-droite::after {
+  clip-path: polygon(0 0, calc(100% - var(--pointe-dessin)) 0, 100% 50%, calc(100% - var(--pointe-dessin)) 100%, 0 100%);
+}
+
+.ecriteau.vers-gauche::after {
+  clip-path: polygon(var(--pointe-dessin) 0, 100% 0, 100% 100%, var(--pointe-dessin) 100%, 0 50%);
+}
+
+/* La traverse d'une route fermée : une barre rayée de brique et de papier, clouée en travers du bas. */
+.ecriteau .traverse {
+  position: absolute;
+  right: calc(-1 * var(--pas-2));
+  bottom: calc(var(--pas-0) - var(--traverse));
+  left: calc(-1 * var(--pas-2));
+  height: var(--traverse);
+  background: repeating-linear-gradient(-55deg, var(--brique) 0 var(--raie), var(--feuille) var(--raie) calc(2 * var(--raie)));
+  border: var(--trait-filet) solid var(--encre);
+  border-radius: var(--pas-0);
+  rotate: calc(2 * var(--penche-feuille));
+  box-shadow: var(--decale-feuille) var(--pas-1) 0 0 var(--ombre);
+}
+
+@media (hover: hover) {
+  :hover > .ecriteau,
+  button.ecriteau:hover {
+    --leve: var(--leve-ecriteau);
+  }
+}
+
+:active > .ecriteau,
+button.ecriteau:active {
+  --leve: calc(-1 * var(--leve-ecriteau));
+}
+
+/* Le système impose ses couleurs : les dessins s'effacent, un bord simple les remplace. */
+@media (forced-colors: active) {
+  .actions :is(button, a)::before,
+  .feutre::before,
+  .ecriteau:is(*, .vers-droite, .vers-gauche)::before {
+    border: var(--trait-fin) solid ButtonText;
+    border-image: none;
+  }
+
+  .actions :is(button, a)::after,
+  .feutre::after,
+  .ecriteau::after,
+  .ecriteau .traverse {
+    display: none;
+  }
+}
+
+/* Champ : libellé visible, aide ou erreur dans le même emplacement, saisie, compteur. */
+.champ {
+  display: grid;
+  gap: var(--pas-2);
+  margin-top: var(--pas-4);
+}
+
+.champ-libelle {
+  font-weight: var(--graisse-appui);
+}
+
+.champ-saisie {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--hauteur-touche);
+  padding: var(--pas-3) var(--pas-4);
+  font: inherit;
+  line-height: var(--interligne);
+  color: var(--encre);
+  background: var(--feuille);
+  border: var(--trait) solid var(--encre);
+  border-radius: var(--trace-moyen);
+  /* Un champ est en creux : son bord du haut et son bord de gauche lui font de l'ombre. */
+  box-shadow: inset var(--relief) var(--relief) 0 0 var(--creux);
+}
+
+/* Le programme du site fait grandir le champ avec le texte, jusqu'à 9 lignes ; au-delà, le texte défile dans le
+   champ. La poignée du navigateur n'a plus d'emploi. */
+textarea.champ-saisie {
+  display: block;
+  resize: none;
+  max-height: calc(var(--lignes-champ) * 1em * var(--interligne) + 2 * var(--pas-3) + 2 * var(--trait));
+  overflow-y: auto;
+}
+
+.champ-saisie[aria-invalid='true'] {
+  border-color: var(--encre-alerte);
+  box-shadow:
+    inset var(--relief) var(--relief) 0 0 var(--creux),
+    var(--aplat-petit) var(--teinte-alerte);
+}
+
+.champ-pied {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--pas-3);
+}
+
+:is(.champ-aide, .champ-erreur, .champ-compte) {
+  margin: 0;
+  font-size: var(--corps-detail);
+  line-height: var(--interligne);
+  color: var(--encre-2);
+}
+
+.champ-erreur {
+  display: flex;
+  gap: var(--pas-2);
+  font-weight: var(--graisse-appui);
+  color: var(--encre-alerte);
+}
+
+.champ-phrases > span {
+  display: block;
+}
+
+.champ-erreur .picto {
+  width: var(--picto-erreur);
+  height: var(--picto-erreur);
+  margin-top: var(--pixel);
+  stroke: var(--encre-alerte);
+}
+
+:is(.champ-aide, .champ-erreur)[hidden] {
+  display: none;
+}
+
+.champ-compte {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.champ-compte[data-depasse] {
+  font-weight: var(--graisse-appui);
+  color: var(--encre-alerte);
+}
+
+/* Bandeau : un message dans le fil d'une page, un coup de feutre large derrière lui. La teinte suit le sens ; le
+   pictogramme et le titre le disent. */
+.bandeau {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--pas-3);
+  margin-top: var(--pas-4);
+  padding: var(--pas-3) var(--pas-4);
+  font-size: var(--corps-detail);
+  line-height: var(--interligne);
+  background: var(--teinte-rappel);
+  border-radius: var(--trace-moyen-bis);
+}
+
+.bandeau p {
+  margin: 0;
+}
+
+.bandeau-titre {
+  font-weight: var(--graisse-appui);
+}
+
+.bandeau .picto {
+  --teinte-picto: var(--feuille);
+}
+
+.bandeau.urgence {
+  background: var(--teinte-urgence);
+}
+
+.bandeau.reussite {
+  background: var(--teinte-reussite);
+}
+
+.bandeau.alerte {
+  background: var(--teinte-alerte);
+}
+
+.bandeau p.apres {
+  margin-top: var(--blanc-apres);
+}
+
+.bandeau .suite {
+  margin-top: var(--blanc-suite);
+}
+
+.bandeau .numero {
+  font-family: var(--police-titre);
+  font-size: var(--corps-intertitre);
+  font-weight: var(--graisse-titre);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.bandeau .actions {
+  margin-top: var(--pas-3);
+}
+
+/* Un lien dans une phrase : bleu et souligné, violet une fois visité. Rien d'autre n'est souligné :
+   pour mettre en valeur, le gras, le cadre et le surligneur. */
+:is(.bandeau, .phrases, .detail) a:not(.principal, .mot),
+.retour {
+  color: var(--lien);
+  font-weight: var(--graisse-appui);
+  text-decoration: underline;
+  text-decoration-thickness: var(--soulignement);
+  text-underline-offset: var(--soulignement-ecart);
+}
+
+:is(.bandeau, .phrases, .detail) a:not(.principal, .mot):visited,
+.retour:visited {
+  color: var(--lien-vu);
+}
+
+/* Une suite repliée : une ligne dit ce qu'elle contient, et s'ouvre au clavier comme à la souris. Un écran ne
+   montre que le nécessaire ; le reste est à un geste. La ligne a la hauteur d'une touche. */
+.suite > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--pas-2);
+  width: fit-content;
+  min-height: var(--hauteur-touche);
+  font-weight: var(--graisse-appui);
+  cursor: pointer;
+  border-radius: var(--trace-fin);
+  list-style: none;
+}
+
+.suite > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Le chevron est tracé au feutre ; il pivote quand la suite s'ouvre. */
+.suite > summary::before {
+  content: '';
+  flex: none;
+  width: var(--taille-chevron);
+  height: var(--taille-chevron);
+  background: var(--chevron) center / contain no-repeat;
+  transition: transform var(--duree) var(--sortie);
+}
+
+.suite[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.suite[open] > summary {
+  margin-bottom: var(--pas-1);
+}
+
+/* Facile à lire : une phrase par ligne. Les phrases d'un même bloc se suivent sans blanc. */
+.phrases > p,
+.detail > p,
+.detail .phrases > p {
+  margin: 0;
+}
+
+/* Une phrase qui tient sur deux lignes se coupe en deux moitiés proches, comme à la pause d'une lecture à voix haute. */
+:is(.phrases, .boite, .bandeau, .etapes, .lignes) :is(p, li, span, summary),
+:is(.champ-aide, .champ-erreur) {
+  text-wrap: balance;
+}
+
+.source {
+  font-size: var(--corps-rubrique);
+  color: var(--encre-3);
+}
+
+/* Billet : une petite feuille posée sur une page, là où il n'y a pas déjà une feuille. Dans le carnet, la même
+   information s'écrit en liste à filets. */
+.billet {
+  box-sizing: border-box;
+  padding: var(--pas-4) var(--pas-5);
+  background: var(--feuille);
+  border: var(--trait-fin) solid var(--encre);
+  border-radius: var(--trace-moyen);
+  box-shadow: var(--aplat-petit) var(--teinte);
+}
+
+.billet + .billet {
+  margin-top: var(--pas-5);
+}
+
+.billet p {
+  margin: 0;
+}
+
+.billet-tete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pas-1) var(--pas-3);
+  margin-bottom: var(--pas-2);
+}
+
+/* Lieux et sens. Un lieu donne sa teinte à tout ce qu'il contient ; un sens ne teinte que l'aplat de la feuille et
+   son pictogramme, pour que la touche principale garde la teinte du lieu. Une boîte avec un sens est un avis. */
+.lieu-ecole {
+  --teinte: var(--ciel);
+}
+
+.lieu-bibliotheque {
+  --teinte: var(--lilas);
+}
+
+.lieu-cafe {
+  --teinte: var(--rose);
+}
+
+.lieu-mairie {
+  --teinte: var(--paille);
+}
+
+.lieu-laboratoire {
+  --teinte: var(--sauge);
+}
+
+.lieu-reserve {
+  --teinte: var(--perle);
+}
+
+.sens-alerte {
+  --teinte-feuille: var(--teinte-alerte);
+  --teinte-picto: var(--teinte-alerte);
+}
+
+.sens-rappel {
+  --teinte-feuille: var(--teinte-rappel);
+  --teinte-picto: var(--teinte-rappel);
+}
+
+.sens-reussite {
+  --teinte-feuille: var(--teinte-reussite);
+  --teinte-picto: var(--teinte-reussite);
+}
+
+/* Page d'atelier : une colonne de lecture sur le papier. */
+.atelier {
+  box-sizing: border-box;
+  max-width: var(--colonne);
+  margin: 0 auto;
+  padding: var(--pas-6) var(--pas-5) var(--pied-atelier);
+  font-size: var(--corps-texte);
+  line-height: var(--interligne-lecture);
+}
+
+.atelier h2 {
+  margin: var(--pas-6) 0 var(--pas-3);
+  font-size: var(--corps-intertitre);
+}
+
+.atelier-tete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--pas-3) var(--pas-5);
+  padding-bottom: var(--pas-4);
+  border-bottom: var(--trait-fin) dashed var(--filet-fort);
+}
+
+.atelier-tete p {
+  margin: 0;
+}
+
+/* Le retour a la hauteur d'une touche. */
+.retour {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--hauteur-touche);
+  margin-bottom: var(--pas-3);
+  font-size: var(--corps-detail);
+}
+
+@media (max-width: 560px) {
+  .boite {
+    bottom: var(--marge-ecran);
+    padding: var(--bord-boite-telephone) var(--pas-4);
+  }
+
+  .carnet {
+    grid-template-columns: 1fr;
+  }
+
+  .carnet .page {
+    padding: var(--pas-5) var(--pas-5) var(--page-bas-telephone);
+  }
+
+  .carnet .page + .page {
+    border-left: 0;
+    border-top: var(--trait-fin) dashed var(--filet-fort);
+  }
+
+  /* Au téléphone, les touches d'une rangée se partagent toute la largeur : empilées, elles ont la même longueur. */
+  .actions :is(button, a) {
+    flex: 1 1 auto;
+  }
+
+  .atelier {
+    padding: var(--pas-5) var(--pas-4) var(--pied-atelier);
+  }
+}

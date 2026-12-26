@@ -7,46 +7,53 @@
     <title>Docker et Docker Compose - IT Cheatsheets</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../vendor/socle/polices/polices.css">
+    <link rel="stylesheet" href="../vendor/socle/jetons.css">
+    <link rel="stylesheet" href="../vendor/socle/base.css">
+    <link rel="stylesheet" href="../vendor/socle/luxe.css">
+    <link rel="stylesheet" href="../vendor/socle/luxe-nuit.css">
     <link rel="stylesheet" href="../css/styles.css">
 </head>
-<body class="dark-theme text-slate-200">
+<body class="luxe">
 
-    <header class="bg-slate-900/50 border-b border-white/5 py-8 px-4 relative overflow-hidden header-glow">
-        <div class="max-w-4xl mx-auto relative z-10">
+    <header class="lx-bande lx-bande--haut entete">
+        <div class="max-w-4xl mx-auto">
             <div class="flex items-center justify-between mb-4">
-                <a href="../index.html" class="nav-back inline-flex items-center text-slate-400 hover:text-sky-400 transition">
-                    <i class="fas fa-arrow-left mr-2"></i>Retour
+                <a href="../index.html" class="lx-touche lx-touche--sombre">
+                    <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                    Retour
                 </a>
-                <a href="../index.html" class="inline-flex items-center text-slate-400 hover:text-sky-400 transition">
-                    <i class="fas fa-home mr-2"></i>Accueil
+                <a href="../index.html" class="lx-touche lx-touche--sombre">
+                    <i class="fas fa-home" aria-hidden="true"></i>
+                    Accueil
                 </a>
             </div>
             <div class="text-center">
-                <div class="inline-flex items-center justify-center w-16 h-16 rounded-xl bg-sky-500/20 mb-4 icon-glow">
-                    <i class="fab fa-docker text-3xl text-sky-400"></i>
+                <div class="lx-niche lx-niche--petite embleme">
+                    <i class="fab fa-docker" aria-hidden="true"></i>
                 </div>
-                <h1 class="text-3xl font-bold mb-2 gradient-text">Docker et Docker Compose</h1>
-                <p class="text-slate-400">Images, conteneurs, volumes, réseaux et orchestration</p>
+                <h1>Docker et Docker Compose</h1>
+                <p class="sous-titre">Images, conteneurs, volumes, réseaux et orchestration</p>
             </div>
         </div>
     </header>
 
-    <main class="max-w-4xl mx-auto p-4 relative z-10">
+    <main class="max-w-4xl mx-auto p-4">
         <div class="mb-8 relative">
             <input type="text" id="searchInput" placeholder="Rechercher une commande..."
-                   class="search-dark w-full p-4 pl-12 rounded-lg outline-none transition">
-            <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-500"></i>
+                   class="lx-champ champ-recherche">
+            <i class="fas fa-search loupe" aria-hidden="true"></i>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="categoriesGrid"></div>
     </main>
 
-    <div id="detailModal" class="fixed inset-0 bg-black/70 hidden items-center justify-center z-50 p-4 modal-overlay" onclick="closeModal(event)">
-        <div class="modal-content-dark rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl modal-content" onclick="event.stopPropagation()">
+    <div id="detailModal" class="fixed inset-0 voile hidden items-center justify-center z-50 p-4 modal-overlay" onclick="closeModal(event)">
+        <div class="lx-carte lx-carte--grande fenetre max-w-2xl w-full overflow-y-auto modal-content" onclick="event.stopPropagation()">
             <div id="modalContent"></div>
         </div>
     </div>
 
-    <footer class="border-t border-white/5 text-center text-slate-500 py-8 text-sm relative z-10">
+    <footer class="lx-bande lx-bande--bas lx-pied">
         <p>© 2026 - Dr FENOHASINA Toto Jean Felicien</p>
     </footer>
 

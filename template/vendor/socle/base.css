@@ -1,0 +1,83 @@
+/* La page : fond papier, texte, titres, liens, curseur du clavier, mouvement réduit.
+   À charger après polices/polices.css et jetons.css. */
+
+:root {
+  font-family: var(--police-texte);
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--papier);
+  color: var(--encre);
+}
+
+body {
+  font-size: var(--corps-texte);
+  line-height: var(--interligne-lecture);
+}
+
+/* Les titres d'une page. Une feuille (boîte de texte, carnet) règle les siens dans composants.css. La page en relief
+   (luxe.css) règle ses titres et ses liens elle-même : ces règles-ci ne la touchent pas. */
+h1:where(:not(.luxe *)),
+h2:where(:not(.luxe *)),
+h3:where(:not(.luxe *)) {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-weight: var(--graisse-titre);
+  line-height: var(--interligne-titre);
+}
+
+h1:where(:not(.luxe *)) {
+  font-size: var(--corps-grand-titre);
+}
+
+h2:where(:not(.luxe *)) {
+  font-size: var(--corps-titre);
+}
+
+h3:where(:not(.luxe *)) {
+  font-size: var(--corps-intertitre);
+}
+
+/* Un lien sans classe est un lien dans une phrase : bleu et souligné, violet une fois visité. C'est la seule chose
+   soulignée. Un lien qui porte une classe (touche, mot) prend la forme de sa pièce. */
+:where(a:not([class]):not(.luxe *)) {
+  color: var(--lien);
+  font-weight: var(--graisse-appui);
+  text-decoration: underline;
+  text-decoration-thickness: var(--soulignement);
+  text-underline-offset: var(--soulignement-ecart);
+}
+
+:where(a:not([class]):not(.luxe *)):visited {
+  color: var(--lien-vu);
+}
+
+/* Le curseur du clavier se voit toujours : un contour d'encre, écarté de la pièce. */
+:is(a, button, textarea, input, select, summary, [tabindex]):focus-visible {
+  outline: var(--focus) solid var(--encre);
+  outline-offset: var(--focus-ecart);
+}
+
+/* Lu par le lecteur d'écran, caché à l'œil. */
+.hors-ecran {
+  position: absolute;
+  width: var(--pixel);
+  height: var(--pixel);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Mouvement réduit : l'état change d'un coup, sans glisser ni tourner. La règle vaut aussi pour ce qu'un site
+   ajoute au socle. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

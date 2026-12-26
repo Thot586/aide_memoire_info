@@ -1,0 +1,228 @@
+/* Le mot surligné. Sa définition s'affiche au survol et au focus du clavier, sans programme. Un clic mène à la
+   page du mot. Balisage attendu :
+   <a class="mot" href="..." aria-describedby="def-x"><span>mot</span><span role="tooltip" aria-hidden="true"
+   id="def-x">définition</span></a>
+   « aria-hidden » sort la définition du nom du lien. Sans lui, une fois la définition visible, le lecteur d'écran
+   la lit 2 fois : dans le nom du lien, puis comme description. La description, elle, reste lue.
+
+   La définition se pose sous la ligne du mot, sur toute la largeur du bloc de texte qui le contient : elle ne
+   sort jamais de l'écran, même pour un mot en bord de ligne. Elle part de la place que le texte lui laisse : sa
+   hauteur est celle de la ligne du mot, sa largeur celle du bloc.
+
+   Avec mot.js : au doigt, la définition s'ouvre au 1er appui, avec « Lire l'entrée » dessous ; un clic ouvre
+   l'entrée dans le carnet des mots, en bas de ce fichier, quand la page en a un. */
+
+:where(p, li, dd, dt, td, th, blockquote, figcaption):has(.mot) {
+  position: relative;
+}
+
+.mot {
+  color: inherit;
+  text-decoration: none;
+  background: linear-gradient(
+    transparent 60%,
+    var(--surligneur-trait) 60%,
+    var(--surligneur-trait) 94%,
+    transparent 94%
+  );
+  cursor: help;
+}
+
+.mot > [role='tooltip'] {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  /* Sans « top », la définition reste à la hauteur de la ligne du mot ; elle descend d'une ligne, plus un pas. */
+  margin-top: calc(1lh + var(--pas-2));
+  box-sizing: border-box;
+  padding: var(--pas-3) var(--pas-4);
+  font-size: var(--corps-detail);
+  font-weight: var(--graisse-texte);
+  text-align: left;
+  white-space: normal;
+  color: var(--encre);
+  background: var(--feuille);
+  border: var(--trait-fin) solid var(--encre);
+  border-radius: var(--trace-petit);
+  box-shadow: var(--aplat-petit) var(--paille);
+  cursor: auto;
+  visibility: hidden;
+}
+
+/* Le blanc entre le mot et sa définition fait partie de la définition : la souris passe de l'un à l'autre sans
+   la refermer. */
+.mot > [role='tooltip']::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: calc(var(--pas-2) + var(--trait-fin));
+}
+
+/* Le survol seulement là où un pointeur survole : au doigt, le téléphone garderait le mot « survolé » après
+   l'appui, et la définition ne se refermerait plus. Le doigt a son propre état, posé par mot.js. */
+@media (hover: hover) {
+  .mot:hover > [role='tooltip'] {
+    visibility: visible;
+  }
+}
+
+.mot:is(:focus-visible, [data-au-doigt]) > [role='tooltip'] {
+  visibility: visible;
+}
+
+/* Au doigt, sous la définition : « Lire l'entrée ». Toute la définition est dans le lien : l'appui suivant, sur ces
+   mots ou sur la définition, ouvre l'entrée. Le texte vient du carnet de la page (`data-lire`), posé par mot.js. La
+   feuille de style l'écrit avec un texte de remplacement vide : le lecteur d'écran ne l'ajoute pas à la définition.
+   Un navigateur qui ne connaît pas ce texte de remplacement prend la 1re déclaration. */
+.mot[data-au-doigt] > [role='tooltip'][data-lire]::after {
+  content: attr(data-lire);
+  content: attr(data-lire) / '';
+  display: block;
+  margin-top: var(--pas-2);
+  font-weight: var(--graisse-appui);
+  color: var(--lien);
+  text-decoration: underline;
+  text-decoration-thickness: var(--soulignement);
+  text-underline-offset: var(--soulignement-ecart);
+}
+
+/* Refermée par Échap, avec le module mot.js. Sans le module, l'attribut n'est jamais posé. */
+.mot[data-ferme] > [role='tooltip'] {
+  visibility: hidden;
+}
+
+/* La page du mot se lit : le pointeur attend avec le visiteur. */
+.mot[aria-busy='true'] {
+  cursor: progress;
+}
+
+/* ---- Le carnet des mots : l'entrée d'un mot, par-dessus la page, avec mot.js. Le dessin est celui du carnet du
+   village posé sur le monde (composants.css, `.carnet` ; fenohasina-village/web/src/monde/ile.css, `.ile-carnet`) :
+   le voile de papier, une seule page, la tête collée en haut, avec « Fermer ». Balisage attendu, une fois par page :
+   <dialog class="carnet-des-mots" aria-labelledby="titre-du-carnet" data-lire="Lire l’entrée"><div class="voile">
+   </div><section class="carnet une-page"><div class="page"><div class="tete"><p class="rubrique"
+   data-carnet-rubrique></p><form method="dialog" class="actions de-tete"><button class="fermer">...Fermer</button>
+   </form></div><h2 id="titre-du-carnet" tabindex="-1" data-carnet-titre></h2><div class="entree"
+   data-carnet-entree></div><div class="actions" data-carnet-pied hidden><button type="button"
+   data-carnet-retour>Retour</button></div></div></section></dialog>
+   La fenêtre du navigateur est invisible : le voile et le carnet font le dessin. */
+
+dialog.carnet-des-mots {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  color: var(--encre);
+  font-family: var(--police-texte);
+  background: none;
+  border: 0;
+  overflow: hidden;
+}
+
+dialog.carnet-des-mots::backdrop {
+  background: none;
+}
+
+/* Carnet ouvert, la page derrière ne défile plus : elle reste à l'endroit où on la lisait. */
+html:has(dialog.carnet-des-mots[open]) {
+  overflow: hidden;
+}
+
+.carnet-des-mots .carnet.une-page {
+  grid-template-columns: 1fr;
+  width: min(var(--largeur-une-page), calc(100% - 2 * var(--marge-ecran)));
+}
+
+/* La tête : la rubrique, et « Fermer » en haut à droite. Quand l'entrée défile, elle reste en haut, sur le papier
+   du carnet (fenohasina-village/docs/composants.md, « Fermer », « i » et « Retour »). */
+.carnet-des-mots .tete {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pas-3);
+  margin-bottom: var(--blanc-message);
+  padding-block: var(--pas-1);
+  background: var(--feuille);
+}
+
+/* La rubrique passe à la ligne entre ses pièces, jamais au milieu d'un mot : « Fermer » garde sa place. */
+.carnet-des-mots .tete > .rubrique {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pas-1) var(--pas-2);
+  min-width: 0;
+  margin: 0;
+}
+
+.carnet-des-mots .tete > .rubrique > * {
+  flex: none;
+  overflow-wrap: normal;
+}
+
+.carnet-des-mots .tete > .de-tete {
+  margin-left: auto;
+}
+
+/* Le titre reçoit le curseur quand un mot du carnet en ouvre un autre : il ne montre pas de contour, il est lu. */
+.carnet-des-mots [data-carnet-titre]:focus {
+  outline: none;
+}
+
+/* L'entrée : des blocs séparés d'un pas, à plat sur la page du carnet. Ses listes à puces gardent leurs puces : seule
+   une liste à filets (`.lignes`) prend le dessin des lignes du carnet. */
+.carnet-des-mots .entree > * {
+  margin: 0;
+}
+
+.carnet-des-mots .entree > :not(:first-child) {
+  margin-top: var(--pas-4);
+}
+
+.carnet-des-mots .entree :is(p, dl, dd) {
+  margin: 0;
+}
+
+.carnet-des-mots .entree :is(p, ul, ol) + :is(p, ul, ol) {
+  margin-top: var(--pas-3);
+}
+
+/* Sans poids de balise : la classe d'une liste, posée par le site, garde le dernier mot. */
+.carnet-des-mots .entree :where(ul, ol):not(.lignes) {
+  padding-left: var(--retrait-liste);
+  list-style: disc;
+}
+
+.carnet-des-mots .entree :where(ul, ol):not(.lignes) > li {
+  padding: 0;
+  border: 0;
+}
+
+.carnet-des-mots .entree :is(h3, h4, h5, h6) {
+  margin: var(--pas-5) 0 var(--pas-1);
+  font-family: var(--police-titre);
+  font-size: var(--corps-intertitre);
+  font-weight: var(--graisse-titre);
+  line-height: var(--interligne-titre);
+}
+
+.carnet-des-mots .entree > :is(h3, h4, h5, h6):first-child,
+.carnet-des-mots .entree > * > :is(h3, h4, h5, h6):first-child {
+  margin-top: 0;
+}
+
+.carnet-des-mots .entree + .actions {
+  margin-top: var(--pas-5);
+}

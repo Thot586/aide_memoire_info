@@ -1,0 +1,28 @@
+/* Le second registre : la page de travail, pour les ateliers et les outils. Plus dense et plus sobre que la page
+   illustrée. Il se pose sur <body class="travail"> et ne change que des jetons : les composants gardent leur
+   forme. À charger après composants.css. */
+
+.travail {
+  /* Plus dense : chaque pas à partir du 3e prend la valeur du pas d'en dessous, et le texte courant prend
+     l'interligne des feuilles. */
+  --pas-3: 6px;
+  --pas-4: 12px;
+  --pas-5: 16px;
+  --pas-6: 20px;
+  --interligne-lecture: var(--interligne);
+
+  /* Des titres plus petits : ceux du village au téléphone. Le texte reste à 19 px. */
+  --corps-titre: 1.4375rem;
+  --corps-grand-titre: 1.625rem;
+
+  /* Plus sobre : les tracés et les aplats font la moitié de ceux du village, arrondie au pixel du dessus. */
+  --trace-grand: 9px 7px 10px 7px / 7px 10px 7px 9px;
+  --trace-grand-bis: 8px 10px 8px 11px / 10px 8px 11px 8px;
+  --trace-moyen: 7px 8px 6px 8px / 8px 6px 8px 7px;
+  --trace-moyen-bis: 8px 6px 8px 7px / 6px 8px 7px 8px;
+  --trace-petit: 7px 6px 7px 5px / 6px 7px 5px 7px;
+  --trace-fin: 4px 5px 4px 5px / 5px 4px 5px 4px;
+  --aplat-grand: 4px 3px 0 0;
+  --aplat: 3px 3px 0 0;
+  --aplat-petit: 2px 2px 0 0;
+}

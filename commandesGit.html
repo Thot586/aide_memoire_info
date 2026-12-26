@@ -6,57 +6,20 @@
     <title>Aide-mémoire Git Interactif</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="vendor/socle/polices/polices.css">
+    <link rel="stylesheet" href="vendor/socle/jetons.css">
+    <link rel="stylesheet" href="vendor/socle/base.css">
+    <link rel="stylesheet" href="vendor/socle/luxe.css">
+    <link rel="stylesheet" href="vendor/socle/luxe-nuit.css">
     <link rel="stylesheet" href="css/styles.css">
-    <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        .command-card:hover { transform: translateY(-2px); transition: all 0.2s ease; }
-        .modal-overlay { backdrop-filter: blur(4px); }
-        .modal-content { animation: modalSlideIn 0.2s ease-out; }
-        @keyframes modalSlideIn {
-            from { opacity: 0; transform: scale(0.95) translateY(-10px); }
-            to { opacity: 1; transform: scale(1) translateY(0); }
-        }
-
-        /* Thème clair de cette page, par-dessus les styles communs */
-        body.clair .glass-card { background: #fff; border-color: #e2e8f0; box-shadow: 0 4px 6px rgba(15, 23, 42, 0.08); }
-        body.clair .glass-card.border-l-4 { border-left-width: 4px; }
-        body.clair .glass-card.border-blue-500 { border-left-color: #3b82f6; }
-        body.clair .glass-card.border-green-500 { border-left-color: #22c55e; }
-        body.clair .glass-card.border-purple-500 { border-left-color: #a855f7; }
-        body.clair .glass-card.border-orange-500 { border-left-color: #f97316; }
-        body.clair .glass-card.border-red-500 { border-left-color: #ef4444; }
-        body.clair .glass-card.border-yellow-500 { border-left-color: #eab308; }
-        body.clair .command-row:hover { background: #f8fafc; }
-        body.clair #categoriesGrid h2,
-        body.clair #modalContent h3,
-        body.clair #modalContent h4 { color: #334155; }
-        body.clair .bg-slate-800,
-        body.clair .bg-slate-800\/50 { background: #f1f5f9; border-color: #e2e8f0; }
-        body.clair .titre-entree:not(#modalCommande),
-        body.clair .syntax-content { color: #334155; border-color: #e2e8f0; }
-        body.clair #modalContent .texte-fiche.text-slate-300:not(.bg-slate-950 *),
-        body.clair #modalContent .table-options td,
-        body.clair .desc-entree { color: #334155; }
-        body.clair #categoriesGrid i.text-sky-400,
-        body.clair #modalContent i.text-sky-400,
-        body.clair .option-nom.text-sky-400 { color: #c2410c; }
-        body.clair #modalContent .text-red-400,
-        body.clair #modalContent .text-red-300 { color: #b91c1c; }
-        body.clair #modalContent .text-blue-400,
-        body.clair #modalContent .text-blue-300 { color: #1d4ed8; }
-        body.clair .btn-44 { color: #475569; }
-        body.clair .modal-content-dark { background: #fff; border-color: #e2e8f0; }
-        body.clair .btn-primary-dark { background: #c2410c; box-shadow: none; }
-        body.clair .btn-link-dark { color: #c2410c; }
-    </style>
 </head>
-<body class="clair bg-slate-50 text-slate-800">
+<body class="luxe">
 
     <!-- Header -->
-    <header class="bg-slate-900 text-white py-8 px-4 shadow-lg">
+    <header class="lx-bande lx-bande--haut entete">
         <div class="max-w-4xl mx-auto text-center">
-            <h1 class="text-3xl font-bold mb-2"><i class="fab fa-git-alt text-orange-500 mr-2"></i>Guide Git & GitHub</h1>
-            <p class="text-slate-400">Les commandes essentielles classées par catégorie</p>
+            <h1><i class="fab fa-git-alt mr-2" aria-hidden="true"></i>Guide Git & GitHub</h1>
+            <p class="sous-titre">Les commandes essentielles classées par catégorie</p>
         </div>
     </header>
 
@@ -66,8 +29,8 @@
         <!-- Search -->
         <div class="mb-8 relative">
             <input type="text" id="searchInput" placeholder="Rechercher une commande (ex: commit, push)..."
-                   class="w-full p-4 pl-12 rounded-lg border border-slate-200 shadow-sm focus:ring-2 focus:ring-orange-500 focus:outline-none transition">
-            <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-400"></i>
+                   class="lx-champ champ-recherche">
+            <i class="fas fa-search loupe" aria-hidden="true"></i>
         </div>
 
         <!-- Categories Grid -->
@@ -78,8 +41,8 @@
     </main>
 
     <!-- Modal Détails -->
-    <div id="detailModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4 modal-overlay" onclick="closeModal(event)">
-        <div class="modal-content-dark rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl modal-content" onclick="event.stopPropagation()">
+    <div id="detailModal" class="fixed inset-0 voile hidden items-center justify-center z-50 p-4 modal-overlay" onclick="closeModal(event)">
+        <div class="lx-carte lx-carte--grande fenetre max-w-2xl w-full overflow-y-auto modal-content" onclick="event.stopPropagation()">
             <div id="modalContent">
                 <!-- Contenu injecté dynamiquement -->
             </div>
@@ -87,7 +50,7 @@
     </div>
 
     <!-- Footer -->
-    <footer class="text-center text-slate-500 py-8 text-sm">
+    <footer class="lx-bande lx-bande--bas lx-pied">
         <p>Dr FENOHASINA Toto Jean Felicien</p>
     </footer>
 

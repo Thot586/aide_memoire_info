@@ -1,0 +1,473 @@
+/* Le registre luxe : la page en relief. Touches, cartes et champs ont la matière des objets 3D : émail pétrole posé
+   sur un jonc de laiton, ivoire épais, lumière venue d'en haut à gauche, ombre chaude au sol.
+
+   Emploi : <body class="luxe">, puis les classes lx-*. Pour une page de contenu, un cours, un outil public. Pas pour
+   le décor du village. À charger après base.css et, si la page s'en sert, composants.css. Toute valeur vient de
+   jetons.css. À l'écran seulement : l'impression garde les règles de chaque page.
+
+   « :is(#lx, .luxe) » donne aux pièces la force d'un identifiant : elles passent devant les anciennes règles d'un
+   site (button:not(...)), sans !important. Aucun élément ne porte l'identifiant lx. */
+
+@media screen {
+  /* La page. base.css pose le papier du village sur html : le papier en relief le remplace jusqu'au bas de l'écran. */
+  html:has(> body.luxe) { background: var(--lx-papier); }
+  body.luxe {
+    background: var(--lx-papier);
+    color: var(--encre-2);
+    font-family: var(--police-texte);
+    font-size: var(--lx-corps);
+    line-height: var(--lx-interligne);
+  }
+  body.luxe::before { display: none; }
+  .luxe :is(h1, h2, h3, h4) {
+    font-family: var(--police-titre);
+    font-weight: var(--lx-graisse);
+    line-height: var(--lx-interligne-titre);
+    letter-spacing: 0;
+    color: var(--encre);
+  }
+  .luxe :is(button, input, textarea, select) { font-family: inherit; }
+  .luxe :is(a, button, summary, input, textarea, select, [tabindex]):focus-visible {
+    outline: var(--focus) solid var(--lx-petrole);
+    outline-offset: var(--focus-ecart);
+  }
+
+  /* La hauteur d'une cible comprend son blanc, même sur un lien et sans règle de page. */
+  :is(#lx, .luxe) :is(.lx-touche, .lx-choix, .lx-champ) { box-sizing: border-box; }
+  /* Posée dans une rangée .actions du socle, une touche en relief ne prend rien du dessin au feutre. */
+  :is(#lx, .luxe) .actions :is(.lx-touche, .lx-onglet) {
+    position: static;
+    isolation: auto;
+    flex: 0 1 auto;
+    max-width: none;
+    translate: none;
+    text-wrap: wrap;
+  }
+  :is(#lx, .luxe) .actions :is(.lx-touche, .lx-onglet)::before,
+  :is(#lx, .luxe) .actions :is(.lx-touche, .lx-onglet)::after { content: none; }
+
+  /* Touche */
+  :is(#lx, .luxe) .lx-touche {
+    -webkit-appearance: none;
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--lx-ecart-touche);
+    width: auto;
+    min-height: var(--lx-hauteur-touche);
+    margin: var(--lx-marge-touche);
+    padding: var(--lx-blanc-touche);
+    border: 0;
+    border-radius: var(--lx-rayon);
+    background: var(--lx-fond-ivoire);
+    box-shadow: var(--lx-ombre-touche);
+    color: var(--lx-petrole);
+    font-family: var(--police-titre);
+    font-size: var(--lx-corps);
+    font-weight: var(--lx-graisse);
+    line-height: var(--lx-interligne-titre);
+    letter-spacing: 0;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      transform var(--duree-glisse) ease-out,
+      box-shadow var(--duree-glisse) ease-out,
+      background-color var(--duree-glisse);
+  }
+  :is(#lx, .luxe) .lx-touche:focus-visible { outline-offset: var(--lx-ecart-focus-touche); }
+  :is(#lx, .luxe) .lx-touche i { color: inherit; }
+  /* Pleine : l'action de l'écran. Une seule à la fois. */
+  :is(#lx, .luxe) .lx-touche--pleine {
+    min-height: var(--lx-hauteur-pleine);
+    padding: var(--lx-blanc-pleine);
+    margin-bottom: var(--lx-marge-pleine);
+    background: var(--lx-fond-pleine);
+    box-shadow: var(--lx-ombre-pleine);
+    color: var(--feuille);
+    font-size: var(--lx-corps-fort);
+    text-shadow: var(--lx-ombre-texte-pleine);
+  }
+  :is(#lx, .luxe) .lx-touche--petite {
+    min-height: var(--lx-hauteur-petite);
+    padding: var(--lx-blanc-petite);
+    font-size: var(--lx-corps-petit);
+  }
+  /* Sombre : posée sur le pétrole de la bande du haut */
+  :is(#lx, .luxe) .lx-touche--sombre {
+    min-height: var(--lx-hauteur-petite);
+    margin: var(--lx-marge-sombre);
+    padding: var(--lx-blanc-serre);
+    background: var(--lx-fond-sombre);
+    color: var(--feuille);
+    font-size: var(--lx-corps-petit);
+    box-shadow: var(--lx-ombre-sombre);
+  }
+  @media (hover: hover) {
+    :is(#lx, .luxe) .lx-touche:hover:not(:disabled) {
+      transform: translateY(var(--lx-leve));
+      box-shadow: var(--lx-ombre-touche-survol);
+    }
+    :is(#lx, .luxe) .lx-touche--pleine:hover:not(:disabled) { box-shadow: var(--lx-ombre-pleine-survol); }
+    :is(#lx, .luxe) .lx-touche--sombre:hover:not(:disabled) {
+      transform: translateY(var(--lx-leve-petit));
+      background: var(--lx-fond-sombre-survol);
+      box-shadow: var(--lx-ombre-sombre-survol);
+    }
+  }
+  /* Appui : la plaque descend, le jonc reste */
+  :is(#lx, .luxe) .lx-touche:active:not(:disabled) {
+    transform: translateY(var(--lx-course));
+    box-shadow: var(--lx-ombre-touche-appui);
+  }
+  :is(#lx, .luxe) .lx-touche--pleine:active:not(:disabled) {
+    transform: translateY(var(--lx-course-pleine));
+    box-shadow: var(--lx-ombre-pleine-appui);
+  }
+  :is(#lx, .luxe) .lx-touche--sombre:active:not(:disabled) {
+    transform: translateY(var(--lx-course-petite));
+    box-shadow: var(--lx-ombre-sombre-appui);
+  }
+  /* Choisie : elle reste enfoncée, en émail */
+  :is(#lx, .luxe) .lx-touche.lx-touche[aria-pressed="true"] {
+    transform: translateY(var(--lx-course));
+    color: var(--feuille);
+    background: var(--lx-fond-email);
+    box-shadow: var(--lx-ombre-touche-choisie);
+  }
+  /* Inactive : posée à plat, lisible, sans relief */
+  :is(#lx, .luxe) .lx-touche:disabled {
+    cursor: not-allowed;
+    opacity: 1;
+    transform: none;
+    background: var(--lx-creux);
+    color: var(--lx-encre-inactive);
+    text-shadow: none;
+    box-shadow: var(--lx-enfonce);
+  }
+
+  /* Carte */
+  :is(#lx, .luxe) .lx-carte {
+    border: 0;
+    border-radius: var(--lx-rayon-carte);
+    background: var(--lx-fond-carte);
+    box-shadow: var(--lx-ombre-carte);
+  }
+  /* Grande carte : elle porte le jonc de laiton, une seule par écran */
+  :is(#lx, .luxe) .lx-carte--grande {
+    border-radius: var(--lx-rayon-grande);
+    box-shadow: var(--lx-ombre-carte-grande);
+  }
+  /* Carte qui se touche */
+  :is(#lx, .luxe) .lx-carte--touche {
+    cursor: pointer;
+    transition: transform var(--duree-glisse) ease-out, box-shadow var(--duree-glisse) ease-out;
+  }
+  @media (hover: hover) {
+    :is(#lx, .luxe) .lx-carte--touche:hover {
+      transform: translateY(var(--lx-leve));
+      box-shadow: var(--lx-ombre-carte-survol);
+    }
+  }
+  :is(#lx, .luxe) .lx-carte--touche:active,
+  :is(#lx, .luxe) .lx-carte--touche:has(> .active) {
+    transform: translateY(var(--lx-course));
+    box-shadow: var(--lx-ombre-carte-appui);
+  }
+
+  /* Niche : le creux où un objet 3D est posé */
+  :is(#lx, .luxe) .lx-niche {
+    display: block;
+    border-radius: var(--lx-rayon-niche);
+    background: var(--lx-fond-niche);
+    box-shadow: var(--lx-ombre-niche);
+  }
+  :is(#lx, .luxe) .lx-niche--petite {
+    border-radius: var(--lx-rayon);
+    box-shadow: var(--lx-ombre-niche-petite);
+  }
+
+  /* Plaque de laiton gravée : une rubrique, un état court */
+  :is(#lx, .luxe) .lx-plaque {
+    padding: var(--lx-blanc-plaque);
+    border: 0;
+    border-radius: var(--lx-rayon-plaque);
+    background: var(--lx-fond-plaque);
+    box-shadow: var(--lx-ombre-plaque);
+    color: var(--lx-gravure);
+    font-family: var(--police-titre);
+    font-size: var(--lx-corps-plaque);
+    font-weight: var(--lx-graisse);
+    line-height: var(--lx-interligne-plaque);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  /* Creux : un encart dans une carte */
+  :is(#lx, .luxe) .lx-creux {
+    border: 0;
+    border-radius: var(--lx-rayon-creux);
+    background: var(--lx-fond-encart);
+    box-shadow: var(--lx-enfonce);
+    color: var(--encre-2);
+  }
+  :is(#lx, .luxe) .lx-creux--garde {
+    background: var(--lx-brique-pale);
+    box-shadow: var(--lx-ombre-garde);
+  }
+
+  /* Choix : une petite touche par réponse, un clou de laiton quand c'est choisi. Le bouton radio reste là pour le
+     clavier et le lecteur d'écran, sans se voir : <input type="radio" id="r1"><label class="lx-choix" for="r1">. */
+  :is(#lx, .luxe) input:has(+ .lx-choix) {
+    position: absolute;
+    opacity: 0;
+  }
+  :is(#lx, .luxe) .lx-choix {
+    display: flex;
+    align-items: center;
+    gap: var(--lx-ecart-choix);
+    min-height: var(--lx-hauteur-petite);
+    margin: 0;
+    padding: var(--lx-blanc-choix);
+    border: 0;
+    border-radius: var(--lx-rayon-choix);
+    cursor: pointer;
+    background: var(--lx-fond-choix);
+    box-shadow: var(--lx-ombre-choix);
+    color: var(--encre);
+    font-size: var(--lx-corps-petit);
+    font-weight: var(--lx-graisse-choix);
+    line-height: var(--lx-interligne-choix);
+    transition: transform var(--duree-glisse) ease-out, box-shadow var(--duree-glisse) ease-out;
+  }
+  :is(#lx, .luxe) .lx-clou {
+    flex: none;
+    display: block;
+    width: var(--lx-clou);
+    height: var(--lx-clou);
+    border: 0;
+    border-radius: 50%;
+    background: var(--lx-fond-clou);
+    box-shadow: var(--lx-ombre-clou);
+  }
+  :is(#lx, .luxe) .lx-clou::after { content: none; }
+  @media (hover: hover) {
+    :is(#lx, .luxe) .lx-choix:hover {
+      transform: translateY(var(--lx-leve-petit));
+      box-shadow: var(--lx-ombre-choix-survol);
+    }
+  }
+  :is(#lx, .luxe) input:checked + .lx-choix {
+    transform: translateY(var(--lx-course-petite));
+    color: var(--feuille);
+    font-weight: var(--lx-graisse);
+    background: var(--lx-fond-email);
+    box-shadow: var(--lx-ombre-choix-choisi);
+  }
+  :is(#lx, .luxe) input:checked + .lx-choix .lx-clou {
+    background: var(--lx-fond-clou-choisi);
+    box-shadow: var(--lx-ombre-clou-choisi);
+  }
+  :is(#lx, .luxe) input:focus-visible + .lx-choix {
+    outline: var(--focus) solid var(--lx-petrole);
+    outline-offset: var(--lx-ecart-focus-choix);
+  }
+
+  /* Onglets : des touches dans un plateau creux */
+  :is(#lx, .luxe) .lx-plateau {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--lx-ecart-plateau);
+    padding: var(--lx-blanc-plateau);
+    border: 0;
+    border-radius: var(--lx-rayon-plateau);
+    background: var(--lx-creux);
+    box-shadow: var(--lx-enfonce);
+  }
+  :is(#lx, .luxe) .lx-onglet {
+    min-height: var(--lx-hauteur-petite);
+    margin: 0;
+    padding: var(--lx-blanc-serre);
+    border: 0;
+    border-radius: var(--lx-rayon-petit);
+    cursor: pointer;
+    background: var(--lx-fond-ivoire);
+    color: var(--lx-petrole);
+    box-shadow: var(--lx-ombre-onglet);
+    font-family: var(--police-titre);
+    font-size: var(--lx-corps-petit);
+    font-weight: var(--lx-graisse);
+    line-height: var(--lx-interligne-titre);
+    transform: none;
+    transition: transform var(--duree-glisse) ease-out, box-shadow var(--duree-glisse) ease-out;
+  }
+  @media (hover: hover) {
+    :is(#lx, .luxe) .lx-onglet:hover { transform: translateY(var(--lx-leve-petit)); }
+  }
+  :is(#lx, .luxe) .lx-onglet[aria-selected="true"] {
+    transform: translateY(var(--lx-course-petite));
+    color: var(--feuille);
+    background: var(--lx-fond-email);
+    box-shadow: var(--lx-ombre-onglet-choisi);
+  }
+
+  /* Barre : un tube d'émail dans une rainure */
+  :is(#lx, .luxe) .lx-piste {
+    position: relative;
+    height: var(--lx-hauteur-piste);
+    border: 0;
+    border-radius: var(--lx-rayon-petit);
+    overflow: hidden;
+    background: var(--lx-fond-piste);
+    box-shadow: var(--lx-ombre-piste);
+  }
+  :is(#lx, .luxe) .lx-plein {
+    height: 100%;
+    border-radius: var(--lx-rayon-petit);
+    background: var(--lx-fond-plein);
+    box-shadow: var(--lx-ombre-plein);
+  }
+
+  /* Médaillon de laiton : un rang, un numéro */
+  :is(#lx, .luxe) .lx-medaillon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: var(--lx-hauteur-petite);
+    height: var(--lx-hauteur-petite);
+    border: 0;
+    border-radius: 50%;
+    background: var(--lx-fond-medaillon);
+    box-shadow: var(--lx-ombre-medaillon);
+    color: var(--lx-gravure);
+    font-family: var(--police-titre);
+    font-size: var(--lx-corps-fort);
+    font-weight: var(--graisse-forte);
+    line-height: 1;
+    text-shadow: var(--lx-ombre-texte-medaillon);
+  }
+
+  /* Champ */
+  :is(#lx, .luxe) .lx-champ {
+    width: 100%;
+    min-height: var(--lx-hauteur-touche);
+    padding: var(--lx-blanc-champ);
+    border: var(--trait-filet) solid var(--lx-bord);
+    border-radius: var(--lx-rayon-choix);
+    background: var(--lx-fond-champ);
+    box-shadow: var(--lx-ombre-champ);
+    color: var(--encre);
+    font: inherit;
+  }
+
+  /* Bandes : haut de page, pied de page, barre collée en bas */
+  :is(#lx, .luxe) .lx-bande {
+    background: var(--lx-fond-bande);
+    color: var(--lx-encre-bande);
+  }
+  :is(#lx, .luxe) .lx-bande--haut {
+    border: 0;
+    box-shadow: var(--lx-ombre-bande-haut);
+  }
+  :is(#lx, .luxe) .lx-bande--bas {
+    border: 0;
+    box-shadow: var(--lx-ombre-bande-bas);
+  }
+  :is(#lx, .luxe) .lx-bande a:not(.lx-touche) {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--lx-laiton-vif);
+    text-underline-offset: var(--lx-soulignement-ecart);
+  }
+  :is(#lx, .luxe) .lx-bande :focus-visible { outline-color: var(--lx-encre-bande); }
+  :is(#lx, .luxe) .lx-socle {
+    background: var(--lx-fond-socle);
+    box-shadow: var(--lx-ombre-socle);
+  }
+
+  /* Pied de page signé : le nom et la fonction à gauche, les liens à droite. Au téléphone, les liens passent à la
+     ligne. Sur une page courte, il reste tout en bas de l'écran. */
+  body.luxe:has(> .lx-pied) {
+    display: flow-root;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+  :is(#lx, .luxe) .lx-pied {
+    position: sticky;
+    top: 100vh;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--lx-ecart-pied);
+    margin-top: var(--lx-marge-pied);
+    padding: var(--lx-blanc-bande);
+  }
+  :is(#lx, .luxe) .lx-pied p {
+    margin: 0;
+    line-height: var(--interligne);
+  }
+  :is(#lx, .luxe) .lx-pied :is(strong, p span) { display: block; }
+  :is(#lx, .luxe) .lx-pied strong {
+    font-family: var(--police-titre);
+    font-weight: var(--lx-graisse);
+  }
+  :is(#lx, .luxe) .lx-pied :is(p span, a, button) { font-size: var(--lx-corps-petit); }
+  :is(#lx, .luxe) .lx-pied ul {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--lx-ecart-liens);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* Un bouton dans la liste (une aide qui s'ouvre) a l'allure d'un lien. */
+  :is(#lx, .luxe) .lx-pied :is(a, button) {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--hauteur-touche);
+  }
+  :is(#lx, .luxe) .lx-pied button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    text-align: left;
+    text-decoration: underline;
+    text-decoration-color: var(--lx-laiton-vif);
+    text-underline-offset: var(--lx-soulignement-ecart);
+  }
+  @media (hover: hover) {
+    :is(#lx, .luxe) .lx-pied :is(a, button):hover { text-decoration-thickness: var(--soulignement); }
+  }
+
+  /* Réglages de la personne */
+  @media (prefers-reduced-motion: reduce) {
+    :is(#lx, .luxe) :is(.lx-touche, .lx-carte--touche, .lx-choix, .lx-onglet) { transition: none; }
+    :is(#lx, .luxe) :is(.lx-touche, .lx-carte--touche, .lx-choix, .lx-onglet):hover { transform: none !important; }
+  }
+  @media (prefers-contrast: more) {
+    :is(#lx, .luxe) :is(.lx-touche, .lx-carte, .lx-choix, .lx-onglet, .lx-creux) {
+      border: var(--trait-fin) solid var(--encre);
+    }
+    .luxe { --encre-2: var(--encre); }
+  }
+  @media (forced-colors: active) {
+    :is(#lx, .luxe) :is(.lx-touche, .lx-carte, .lx-choix, .lx-onglet, .lx-creux, .lx-piste) {
+      border: var(--pixel) solid ButtonText;
+    }
+    :is(#lx, .luxe) input:checked + .lx-choix,
+    :is(#lx, .luxe) .lx-onglet[aria-selected="true"] {
+      background: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
+    }
+  }
+}
+
+@media print {
+  :is(#lx, .luxe) .lx-pied { display: none; }
+}
