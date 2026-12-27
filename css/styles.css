@@ -111,6 +111,8 @@ pre,
     color: var(--lx-petrole);
     font-size: 1.875rem;
 }
+/* Sur téléphone, l'image décorative laisse la place à la recherche et aux premiers blocs. */
+@media (max-width: 40rem) { :is(#lx, .luxe) .lx-niche.embleme { display: none; } }
 
 /* ========================================
    Recherche
