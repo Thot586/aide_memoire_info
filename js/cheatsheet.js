@@ -46,7 +46,7 @@ let entreeOuverte = null;
 
 /** Rend le reste de la page inactif tant que la fenêtre est ouverte. */
 function pageInactive(inactive) {
-    document.querySelectorAll('body > header, body > main, body > footer')
+    document.querySelectorAll('body > .aller, body > header, body > .entete, body > main, body > footer')
         .forEach(element => { element.inert = inactive; });
 }
 

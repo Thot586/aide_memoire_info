@@ -18,11 +18,21 @@
 
     <!-- Styles du template -->
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="vendor/socle/barre.css">
+    <script type="module" src="vendor/socle/barre.js"></script>
 </head>
 <body class="luxe">
 
+    <a class="aller" href="#contenu">Aller au contenu</a>
+    <header class="lx-bande lx-bande--haut barre-fixe">
+        <nav class="menu" aria-label="Menu principal">
+            <a href="../index.html">Aide-mémoire</a>
+            <a href="index.html" aria-current="page">Titre Principal</a>
+        </nav>
+    </header>
+
     <!-- Haut de page -->
-    <header class="lx-bande lx-bande--haut entete">
+    <div class="lx-bande lx-bande--haut entete">
         <div class="max-w-xl mx-auto text-center">
             <!-- Badge -->
             <span class="lx-plaque">
@@ -39,10 +49,10 @@
                 Description de votre projet ou application. Ce template utilise un design moderne avec glassmorphism et effets de glow.
             </p>
         </div>
-    </header>
+    </div>
 
     <!-- Contenu principal -->
-    <main class="page">
+    <main id="contenu" class="page">
 
         <!-- Section filtres et recherche -->
         <section class="barre">

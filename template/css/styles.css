@@ -11,6 +11,73 @@ pre {
     font-variant-ligatures: none;
 }
 
+/* ========================================
+   Barre fixe : la même sur toutes les pages, une rangée de 56 px.
+   La page ouverte a un fond et un trait.
+   ======================================== */
+
+.aller {
+    position: absolute;
+    inset-block-start: -10rem;
+    inset-inline-start: 0.5rem;
+    z-index: calc(var(--barre-rang) + 1);
+}
+
+:is(#lx, .luxe) .aller:focus {
+    inset-block-start: 0.375rem;
+    padding: 0.625rem 1rem;
+    background: var(--lx-papier);
+    color: var(--encre);
+}
+
+.menu {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    max-width: 80rem;
+    min-height: 3.5rem;
+    margin: 0 auto;
+    padding-inline: clamp(0.5rem, 2.5vw, 2rem);
+}
+
+:is(#lx, .luxe) .barre-fixe .menu a {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+    min-height: 2.75rem;
+    padding-inline: 0.625rem;
+    border-bottom: 0.1875rem solid transparent;
+    border-radius: var(--lx-rayon-petit);
+    font-family: var(--police-titre);
+    font-size: 1.0625rem;
+    font-weight: var(--lx-graisse);
+    line-height: 1.15;
+    text-decoration: none;
+}
+
+:is(#lx, .luxe) .barre-fixe .menu a:first-child {
+    flex: none;
+}
+
+:is(#lx, .luxe) .barre-fixe .menu a:hover {
+    text-decoration: underline;
+}
+
+:is(#lx, .luxe) .barre-fixe .menu a[aria-current="page"] {
+    border-bottom-color: var(--lx-laiton-clair);
+    background: color-mix(in srgb, var(--lx-encre-bande) 16%, transparent);
+}
+
+@media print {
+    .barre-fixe,
+    .aller {
+        display: none;
+    }
+}
+
 .entete {
     padding: 3rem clamp(1rem, 4vw, 3rem) 2.5rem;
     text-align: center;

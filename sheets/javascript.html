@@ -13,21 +13,21 @@
     <link rel="stylesheet" href="../vendor/socle/luxe.css">
     <link rel="stylesheet" href="../vendor/socle/luxe-nuit.css">
     <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../vendor/socle/barre.css">
+    <script type="module" src="../vendor/socle/barre.js"></script>
 </head>
 <body class="luxe">
 
-    <header class="lx-bande lx-bande--haut entete">
+    <a class="aller" href="#contenu">Aller au contenu</a>
+    <header class="lx-bande lx-bande--haut barre-fixe">
+        <nav class="menu" aria-label="Menu principal">
+            <a href="../index.html">Aide-mémoire</a>
+            <a href="javascript.html" aria-current="page">JavaScript</a>
+        </nav>
+    </header>
+
+    <div class="lx-bande lx-bande--haut entete">
         <div class="max-w-4xl mx-auto">
-            <div class="flex items-center justify-between mb-4">
-                <a href="../index.html" class="lx-touche lx-touche--sombre">
-                    <i class="fas fa-arrow-left" aria-hidden="true"></i>
-                    Retour
-                </a>
-                <a href="../index.html" class="lx-touche lx-touche--sombre">
-                    <i class="fas fa-home" aria-hidden="true"></i>
-                    Accueil
-                </a>
-            </div>
             <div class="text-center">
                 <div class="lx-niche lx-niche--petite embleme">
                     <i class="fab fa-js" aria-hidden="true"></i>
@@ -36,9 +36,9 @@
                 <p class="sous-titre">Fondamentaux ES6+, DOM, async/await et manipulation de données</p>
             </div>
         </div>
-    </header>
+    </div>
 
-    <main class="max-w-4xl mx-auto p-4">
+    <main id="contenu" class="max-w-4xl mx-auto p-4">
         <div class="mb-8 relative">
             <input type="text" id="searchInput" placeholder="Rechercher une commande..."
                    class="lx-champ champ-recherche">
