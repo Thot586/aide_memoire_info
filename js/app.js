@@ -7,6 +7,7 @@ const bloc = document.querySelector('.familles');
 const champ = document.getElementById('recherche');
 const compte = document.querySelector('.compte');
 const familles = [...bloc.querySelectorAll('.famille')];
+let famillesAvantRecherche;
 
 /** Forme de recherche : sans accents ni majuscules, apostrophe droite. */
 function forme(texte) {
@@ -20,13 +21,8 @@ function ouvre(oui) {
     regleLEcran();
 }
 
-/** La hauteur et la largeur offertes au premier écran. Elles ne changent pas quand le navigateur replie ses barres. */
-const fenetre = () => `${innerWidth} ${getComputedStyle(premier).minHeight}`;
-let vue = '';
-
 /** Les 36 noms restent ouverts s'ils tiennent dans le premier écran. */
 function range() {
-    vue = fenetre();
     ouvre(true);
     if (premier.offsetHeight > parseFloat(getComputedStyle(premier).minHeight) + 1) ouvre(false);
 }
@@ -35,6 +31,9 @@ const fiches = n => (n === 1 ? '1\u00a0fiche' : `${n}\u00a0fiches`);
 
 function cherche() {
     const mots = forme(champ.value.trim());
+    if (mots && !famillesAvantRecherche) {
+        famillesAvantRecherche = familles.map(famille => famille.open);
+    }
     let total = 0;
     for (const famille of familles) {
         const nom = famille.querySelector('h2').textContent;
@@ -51,10 +50,14 @@ function cherche() {
     }
     if (!mots) {
         compte.textContent = '';
-        range();
+        if (famillesAvantRecherche) {
+            familles.forEach((famille, index) => { famille.open = famillesAvantRecherche[index]; });
+            famillesAvantRecherche = undefined;
+        }
     } else {
-        compte.textContent = total === 0 ? 'Aucune fiche' : fiches(total);
+        compte.textContent = total === 0 ? 'Aucune fiche. Essayez un autre mot.' : fiches(total);
     }
+    regleLEcran();
 }
 
 // Famille fermée : ses 3 premières fiches en exemple, lues dans la liste.
@@ -65,7 +68,5 @@ for (const famille of familles) {
 
 document.querySelector('.recherche').hidden = false;
 champ.addEventListener('input', cherche);
-addEventListener('resize', () => {
-    if (!champ.value && fenetre() !== vue) range();
-});
-document.fonts.ready.then(() => (champ.value ? cherche() : range()));
+range();
+if (champ.value) cherche();

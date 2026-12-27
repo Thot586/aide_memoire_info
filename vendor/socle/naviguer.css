@@ -103,3 +103,69 @@
 @media print {
   :is(.barre-retour, .fenetre-info, .fenetre-fermer) { display: none; }
 }
+
+/* Lire une note ou ouvrir un plan sans déplacer la page. La tête reste visible même à fort grossissement.
+   Une marge garde « Fermer » et la dernière ligne loin du bord du téléphone. */
+@media screen {
+  /* La place de la barre de défilement est gardée : sans elle, la page se décale à chaque ouverture. */
+  html:has(dialog.fenetre-lecture) { scrollbar-gutter: stable; }
+  html:has(dialog.fenetre-lecture[open]) {
+    overflow: hidden;
+    background: color-mix(in srgb, var(--lx-petrole-fonce) 52%, var(--lx-papier));
+  }
+  dialog.fenetre-lecture {
+    box-sizing: border-box;
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    inline-size: var(--largeur-une-page);
+    max-inline-size: calc(100% - 2 * var(--pas-3));
+    container-type: inline-size;
+    max-block-size: calc(100vh - 2 * var(--pas-4));
+    max-block-size: calc(100dvh - 2 * var(--pas-4));
+    padding: var(--pas-2) var(--pas-4) max(var(--pas-4), env(safe-area-inset-bottom));
+    border: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    color: var(--encre);
+    overflow-wrap: anywhere;
+  }
+  dialog.fenetre-lecture:not([open]) { display: none; }
+  /* Un fond uni : le dégradé d'une carte recommencerait dans la tête, et ferait une bande. */
+  .fenetre-lecture { --fenetre-fond: var(--lx-papier); }
+  :is(#lx, .luxe) .fenetre-lecture.lx-carte { background: var(--fenetre-fond); }
+  .fenetre-lecture::backdrop { background: color-mix(in srgb, var(--lx-petrole-fonce) 52%, transparent); }
+  .fenetre-lecture .fenetre-tete { inset-block-start: calc(-1 * var(--pas-2)); }
+  .fenetre-lecture .fenetre-tete > :first-child {
+    min-inline-size: min(100%, 8ch);
+    overflow-wrap: anywhere;
+  }
+  /* Un mot long garde toute la ligne. Les commandes restent ensemble sous le titre. */
+  @container (max-width: 20rem) {
+    .fenetre-lecture .fenetre-tete > :first-child { flex-basis: 100%; }
+    :is(#lx, .luxe) .fenetre-lecture .fenetre-fermer.lx-touche {
+      min-inline-size: var(--hauteur-touche);
+      padding-inline: var(--pas-2);
+      margin-inline: 0;
+    }
+  }
+  .fenetre-lecture [data-contenu] { margin-block-start: var(--pas-3); }
+  .fenetre-lecture [data-contenu] a, [data-plan] a {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--hauteur-touche);
+  }
+  [data-plan] [aria-current='location'] {
+    padding-inline-start: var(--pas-3);
+    border-inline-start: var(--pas-1) solid currentColor;
+    font-weight: bold;
+  }
+  [data-reprise] { background-color: color-mix(in srgb, var(--surligneur) 24%, transparent); }
+  /* Deux appels peuvent partager le même paragraphe. Le contour distingue celui qu'on vient de lire. */
+  [data-reprise] [data-extrait]:focus, [data-reprise][data-extrait]:focus {
+    outline: var(--pas-0) solid currentColor;
+  }
+}
+@media print {
+  dialog.fenetre-lecture, [data-lecture]:not([data-extrait]) { display: none !important; }
+}

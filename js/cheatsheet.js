@@ -22,7 +22,7 @@ function texteSur(texte) {
     return String(texte).replace(/<(?=[a-zA-Z\/!?])/g, '&lt;');
 }
 
-/** Coupe entre les mots : un mot trop long défile dans son cadre. */
+/** Garde les mots entiers tant que la largeur le permet. */
 function motsEntiers(texteEchappe) {
     return texteEchappe.replace(/\S+/g, '<span class="mot">$&</span>');
 }
@@ -354,6 +354,7 @@ function renderCategories(filter = '') {
     grid.innerHTML = '';
 
     const cherche = pourRecherche(filter);
+    let total = 0;
 
     cheatsheetData.forEach(category => {
         const categorieTrouvee = pourRecherche(category.title).includes(cherche);
@@ -366,6 +367,7 @@ function renderCategories(filter = '') {
             );
 
         if (filteredCommands.length > 0) {
+            total += filteredCommands.length;
             const card = document.createElement('div');
             card.className = 'lx-carte command-card';
 
@@ -410,17 +412,26 @@ function renderCategories(filter = '') {
     }
 
     // Message si aucun résultat
-    if (grid.children.length === 0) {
+    if (!total) {
         grid.innerHTML = `
             <div class="lx-carte vide col-span-full">
                 <i class="fas fa-search" aria-hidden="true"></i>
-                <p>Aucune commande trouvée.</p>
-                <button type="button" onclick="document.getElementById('searchInput').value=''; renderCategories();" class="lx-touche">
-                    <i class="fas fa-undo" aria-hidden="true"></i>Réinitialiser
+                <p>Aucune commande trouvée. Essayez un autre mot.</p>
+                <button type="button" class="lx-touche">
+                    <i class="fas fa-undo" aria-hidden="true"></i>Effacer la recherche
                 </button>
             </div>
         `;
+        grid.querySelector('button').onclick = () => {
+            const champ = document.getElementById('searchInput');
+            champ.value = '';
+            champ.focus();
+            renderCategories();
+        };
     }
+    document.getElementById('resultats-commandes').textContent = !cherche.trim() ? ''
+        : total === 0 ? 'Aucune commande trouvée'
+        : total === 1 ? '1 commande trouvée' : `${total} commandes trouvées`;
 }
 
 // Écouteur global pour fermer la modale avec Escape
@@ -432,10 +443,17 @@ document.addEventListener('keydown', (e) => {
 document.addEventListener('DOMContentLoaded', () => {
     const searchInput = document.getElementById('searchInput');
     if (searchInput) {
+        searchInput.type = 'search';
         searchInput.setAttribute('aria-label', 'Rechercher une commande');
         searchInput.addEventListener('input', (e) => {
             renderCategories(e.target.value);
         });
     }
+    document.getElementById('contenu').tabIndex = -1;
+    const annonce = document.createElement('p');
+    annonce.id = 'resultats-commandes';
+    annonce.className = 'hors-ecran';
+    annonce.setAttribute('role', 'status');
+    document.getElementById('categoriesGrid').before(annonce);
     renderCategories();
 });
