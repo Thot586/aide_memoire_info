@@ -429,3 +429,20 @@
   --barre-ecart: 0.75rem; /* entre la barre et l'ancre ouverte */
   --barre-rang: 30; /* au-dessus du contenu, sous une boîte de dialogue */
 }
+
+/* Le code QR sous la barre, qr.css. Aucun thème ne change le fond ni les carrés : un téléphone doit les lire. */
+:root {
+  --qr-fond: #fff; /* le fond du code */
+  --qr-carre: #141818; /* ses carrés */
+  --qr-voile: rgba(20, 24, 24, 0.6); /* sur la page, derrière le code agrandi */
+  --qr-cote: 10.5rem; /* le côté du code dans la colonne, qui a sa largeur */
+  --qr-petit: 0.66; /* sa taille quand on est descendu */
+  --qr-course: 9rem; /* ce qu'on descend pour qu'il devienne petit */
+  --qr-grand: 26rem; /* le côté du code agrandi, au plus */
+  --qr-autour: 14rem; /* la hauteur prise autour du code agrandi : titre, lien, « Fermer » et blancs */
+}
+
+/* Retour, accueil, fermer et « i », naviguer.css. */
+:root {
+  --geste-cote: 1.5rem; /* le côté du dessin, dans une cible de 44 px */
+}

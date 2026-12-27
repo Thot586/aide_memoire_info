@@ -1,18 +1,20 @@
 {
-  "version": "0.10.0",
+  "version": "0.12.0",
   "date": "2026-12-27",
   "fichiers": {
-    "barre.css": "a51d8cc4968ff6148a5b90fd48834c74928a8ebd56405c92bbac76dfa6533426",
+    "barre.css": "37f458c15edc013ae0688a69f283a11c7574fac01b1ef6b37ba0dae35c4a604e",
     "barre.js": "4c03d12cc69daefaa899a28b88ad109dc16c9376e2a4e7860a04e22aabce7b38",
     "base.css": "2e360c0bbcb7c6f742eff650793b534eff0baaf48a5c9037eb96249406dfa1d3",
     "composants.css": "1ff987d1f85bf26578686cb3f9a6ce63e2ce3a08237e32bba0d74ddff5518555",
     "ecran.css": "51349d0dd0f45a37005c8f4596d09f4fddc4ec38deb3e85bfb900abf68074195",
     "ecran.js": "a66ee207c64e9a8ae327a5ada46bb390cfeba3965a1c13f3dc51e04c7611556b",
-    "jetons.css": "9f59f3b006a0ad4c7172469afd5689f9c478eb49485e687448af220288943dd3",
+    "jetons.css": "e6a4de3fec06f34a2e7e64a56614bfb8d2e181f4e8e1c79e890b5fe17b03b215",
     "luxe-nuit.css": "995ef2d129b839a6b496400671591c5d7ff3e8c5349786155a3873ca2ce2ac69",
     "luxe.css": "8f94af5932146123977369517aa9297f645a50b3d5480611e0de906c9b348428",
     "mot.css": "4de15c0b539261e77d755de6de76067d5c79e8f6a5fee92757dfac6eda78768e",
     "mot.js": "c557e90afc6c8f92893fc8594b0344b712115123a95fe8e574b330f9a13d9600",
+    "naviguer.css": "17c720b5d3ae24c15d47ee46bfd866a1a6e391e8d5149203df93be5ab2c70f6c",
+    "naviguer.js": "0baceffec469070a329875b6706c843433e753cf54a896d93b7bc6dd845cfa5b",
     "pictos.svg": "665b05e7c78fb98df5d5b7157cd51135dd68f1b71a7432ff046677928b8f7f82",
     "polices/LICENCE-atkinson-hyperlegible-next.txt": "474a034e99845062f661855caaa505880d0e9009deddc2727a92795eab374955",
     "polices/LICENCE-jost.txt": "536533cad95838e13777663c4109b802aa662ef1ef285337f0c7f51d35682fdc",
@@ -21,6 +23,7 @@
     "polices/jost-latin-ext-wght-normal.woff2": "312ef2b80cefd8d6fd0e8553536862e7103f80be117a5aeba333dac68e4c0a6a",
     "polices/jost-latin-wght-normal.woff2": "7726a5cd6f3c0e876c028ea2a643d45f7aad4b0f164b70966c669f4a4668f4b9",
     "polices/polices.css": "d685d390c12a2e4444a4686973cdcdeb0cc05b328d0a0cee276f4b9122c40790",
+    "qr.css": "bb095abcb49a72c7abe6b82cace9cec08f9e2e598623bb1261055450f7ba99fc",
     "travail.css": "1a247628dc9a4f4088a0b79df6553a6b66a3bd0240571389bb622238d5496a85"
   }
 }
