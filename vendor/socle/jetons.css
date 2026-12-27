@@ -411,3 +411,21 @@
   --lx-course: 3px;
   --lx-course-pleine: 4px;
 }
+
+/* L'essentiel sur un écran, ecran.css. Les écarts suivent la fenêtre, entre 2 bornes. */
+:root {
+  --ec-ecart-grille: clamp(0.5rem, 1.6svmin, 1.5rem);
+  --ec-largeur-carte: 15rem;
+  --ec-image-haute: 22rem;
+  --ec-premier-haut: 72rem; /* au-delà, sur un grand écran en hauteur, les cartes seraient démesurées */
+  --ec-image-etroite: 3.5rem;
+}
+
+/* La barre de navigation fixe, barre.css. barre.js remplace les 2 hauteurs par la mesure. */
+:root {
+  --barre-haut: 3.5rem; /* ce qui reste collé en haut de l'écran */
+  --barre-place: 0px; /* ce que la barre prend en haut de la page ; 0 sans barre */
+  --barre-retrait: 0px; /* d'une barre de 2 rangées, ce qui part avec la page */
+  --barre-ecart: 0.75rem; /* entre la barre et l'ancre ouverte */
+  --barre-rang: 30; /* au-dessus du contenu, sous une boîte de dialogue */
+}

@@ -1,0 +1,27 @@
+/* La barre de navigation reste en haut de l'écran quand on descend. Règle du propriétaire du 27 décembre 2026.
+
+   Elle ne cache rien : une ancre et le focus du clavier s'arrêtent sous elle (WCAG 2.2, critère 2.4.11). Elle ne mange
+   pas l'écran : dans une fenêtre basse, comme un téléphone couché ou une page très agrandie, elle défile avec la page
+   (technique C34 du W3C). Avec barre.js, elle est mesurée : elle reste si elle prend un sixième de la hauteur au plus.
+
+   Ce qui se cale sous la barre prend inset-block-start: var(--barre-haut). La page donne à la barre un fond opaque. */
+
+.barre-fixe { z-index: var(--barre-rang); }
+
+@media screen {
+  :root:has(.barre-fixe) {
+    --barre-place: calc(var(--barre-haut) + var(--barre-retrait));
+    scroll-padding-block-start: calc(var(--barre-haut) + var(--barre-ecart));
+  }
+  .barre-fixe {
+    position: sticky;
+    inset-block-start: calc(-1 * var(--barre-retrait));
+  }
+  :root[data-barre='libre'] .barre-fixe { position: static; }
+}
+
+/* Sans le module, la hauteur de la fenêtre décide seule. Le rem suit le texte agrandi dans les réglages du navigateur. */
+@media screen and (max-height: 30rem) {
+  :root:has(.barre-fixe):not([data-barre]) { scroll-padding-block-start: 0; }
+  :root:not([data-barre]) .barre-fixe { position: static; }
+}

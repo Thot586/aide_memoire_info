@@ -17,6 +17,73 @@ pre,
 }
 
 /* ========================================
+   Barre fixe : la même sur toutes les pages, une rangée de 56 px.
+   La page ouverte a un fond et un trait. Rien ici ne dépend d'une bibliothèque extérieure.
+   ======================================== */
+
+.aller {
+    position: absolute;
+    inset-block-start: -10rem;
+    inset-inline-start: 0.5rem;
+    z-index: calc(var(--barre-rang) + 1);
+}
+
+:is(#lx, .luxe) .aller:focus {
+    inset-block-start: 0.375rem;
+    padding: 0.625rem 1rem;
+    background: var(--lx-papier);
+    color: var(--encre);
+}
+
+.menu {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    max-width: 80rem;
+    min-height: 3.5rem;
+    margin: 0 auto;
+    padding-inline: clamp(0.5rem, 2.5vw, 2rem);
+}
+
+:is(#lx, .luxe) .barre-fixe .menu a {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+    min-height: 2.75rem;
+    padding-inline: 0.625rem;
+    border-bottom: 0.1875rem solid transparent;
+    border-radius: var(--lx-rayon-petit);
+    font-family: var(--police-titre);
+    font-size: 1.0625rem;
+    font-weight: var(--lx-graisse);
+    line-height: 1.15;
+    text-decoration: none;
+}
+
+:is(#lx, .luxe) .barre-fixe .menu a:first-child {
+    flex: none;
+}
+
+:is(#lx, .luxe) .barre-fixe .menu a:hover {
+    text-decoration: underline;
+}
+
+:is(#lx, .luxe) .barre-fixe .menu a[aria-current="page"] {
+    border-bottom-color: var(--lx-laiton-clair);
+    background: color-mix(in srgb, var(--lx-encre-bande) 16%, transparent);
+}
+
+@media print {
+    .barre-fixe,
+    .aller {
+        display: none;
+    }
+}
+
+/* ========================================
    Haut de page
    ======================================== */
 
@@ -25,20 +92,10 @@ pre,
     text-align: center;
 }
 
-.entete-accueil {
-    padding-top: 3rem;
-    padding-bottom: 2.5rem;
-}
-
 :is(#lx, .luxe) .entete h1 {
     margin: 0 0 0.5rem;
     color: inherit;
     font-size: clamp(1.75rem, 6vw, 2.25rem);
-}
-
-:is(#lx, .luxe) .entete-accueil h1 {
-    margin: 1.25rem 0 1rem;
-    font-size: clamp(1.75rem, 8vw, 3rem);
 }
 
 .sous-titre {
@@ -54,10 +111,8 @@ pre,
     color: var(--lx-petrole);
     font-size: 1.875rem;
 }
-
-:is(#lx, .luxe) .lx-plaque {
-    display: inline-block;
-}
+/* Sur téléphone, l'image décorative laisse la place à la recherche et aux premiers blocs. */
+@media (max-width: 40rem) { :is(#lx, .luxe) .lx-niche.embleme { display: none; } }
 
 /* ========================================
    Recherche
@@ -83,59 +138,320 @@ pre,
 }
 
 /* ========================================
-   Accueil : les fiches
+   Accueil : le titre, la recherche et les 36 fiches en 4 familles.
+   js/app.js ferme les familles (.plie) quand les 36 noms ne tiennent pas dans la fenêtre. ecran.js pose data-serre.
    ======================================== */
 
-:is(#lx, .luxe) .lx-carte.fiche {
+.accueil .ec-premier {
+    box-sizing: border-box;
+    gap: 0;
+    padding: clamp(0.5rem, 2vw, 1.5rem) clamp(0.5rem, 2.5vw, 2rem);
+}
+
+.accueil .ec-choix {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+}
+
+.tete {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    margin-bottom: clamp(0.75rem, 2vw, 1.25rem);
+}
+
+:is(#lx, .luxe) .tete h1 {
+    margin: 0;
+    font-size: clamp(1.875rem, 1.25rem + 2.5vw, 2.5rem);
+}
+
+.accroche {
+    margin: 0;
+}
+
+.recherche {
+    position: relative;
+    flex: 1 1 16rem;
+    max-width: 26rem;
+}
+
+/* La place du nombre de fiches n'est réservée que pendant une recherche. */
+:is(#lx, .luxe) .recherche:has(.compte:not(:empty)) .lx-champ {
+    padding-right: 7.5rem;
+}
+
+.compte {
+    position: absolute;
+    top: 50%;
+    right: 0.875rem;
+    margin: 0;
+    transform: translateY(-50%);
+    font-size: 1rem;
+    pointer-events: none;
+}
+
+.familles {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: clamp(0.625rem, 1.5vw, 1rem);
+}
+
+:is(#lx, .luxe) .lx-carte.famille {
+    box-sizing: border-box;
     min-width: 0;
-    padding: 1.25rem;
-    color: inherit;
+    padding: 0.25rem clamp(0.5rem, 1.5vw, 1rem) 0.5rem;
+}
+
+.famille summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    align-items: center;
+    column-gap: 0.625rem;
+    min-height: 2.75rem;
+    border-radius: var(--lx-rayon-petit);
+    list-style: none;
+    cursor: pointer;
+}
+
+.famille summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Le chevron dit que la famille s'ouvre et se ferme. */
+.famille summary::after {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    margin: 0 0.25rem;
+    border: solid var(--lx-petrole);
+    border-width: 0 0.125rem 0.125rem 0;
+    transform: rotate(45deg);
+}
+
+.famille[open] summary::after {
+    transform: rotate(225deg);
+}
+
+.famille .picto {
+    --picto: 2rem;
+    --teinte-picto: color-mix(in srgb, var(--lx-petrole) 22%, var(--lx-papier));
+}
+
+:is(#lx, .luxe) .famille h2 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.nombre {
+    font-size: 1rem;
+    white-space: nowrap;
+}
+
+.famille h2 {
+    flex: 1 1 auto;
+}
+
+/* Les exemples prennent leur propre ligne, après le chevron. */
+.exemples {
+    order: 1;
+    flex-basis: 100%;
+    font-size: 1rem;
+    line-height: 1.35;
+    padding-bottom: 0.25rem;
+}
+
+.famille[open] .exemples {
+    display: none;
+}
+
+.famille ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
+    column-gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.famille li {
+    display: grid;
+    min-width: 0;
+}
+
+/* Une famille ou une fiche écartée par la recherche, quelle que soit la disposition. */
+:is(#lx, .luxe) .familles [hidden] {
+    display: none;
+}
+
+:is(#lx, .luxe) .famille a {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.125rem 0.375rem;
+    border-top: var(--trait-filet) solid var(--separe);
+    color: var(--lx-petrole);
+    font-size: 1.0625rem;
+    font-weight: 500;
+    line-height: 1.2;
+    overflow-wrap: break-word;
     text-decoration: none;
 }
 
-.fiche-tete {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 1rem;
+:is(#lx, .luxe) .famille a:hover {
+    background: var(--lx-fond-encart);
+    text-decoration: underline;
 }
 
-.fiche-tete > div:last-child {
-    min-width: 0;
+/* Fenêtre large : le nom de la famille à gauche, ses fiches à côté. */
+@container ec-choix (min-width: 48rem) {
+    :is(#lx, .luxe) .familles:not(.plie) .famille {
+        padding-block: 0.375rem;
+    }
+
+    .familles:not(.plie) .famille::details-content {
+        min-width: 0;
+    }
+
+    .familles:not(.plie) .famille {
+        display: grid;
+        grid-template-columns: 12rem minmax(0, 1fr);
+        align-items: start;
+        column-gap: 0.75rem;
+    }
+
+    /* Le nombre passe sous le nom : la colonne reste étroite, les fiches gagnent une colonne. */
+    .familles:not(.plie) .famille summary {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        grid-template-areas: "dessin nom chevron" "dessin nombre chevron";
+        column-gap: 0.5rem;
+
+        .picto {
+            grid-area: dessin;
+        }
+
+        h2 {
+            grid-area: nom;
+        }
+
+        .nombre {
+            grid-area: nombre;
+            line-height: 1.2;
+        }
+
+        &::after {
+            grid-area: chevron;
+        }
+    }
+
+    :is(#lx, .luxe) .familles:not(.plie) .famille h2 {
+        font-size: 1.125rem;
+    }
+
+    .familles:not(.plie) .famille .picto {
+        --picto: 1.5rem;
+    }
+
+    .familles:not(.plie) .famille ul {
+        grid-template-columns: repeat(auto-fill, minmax(8.75rem, 1fr));
+        column-gap: 0.5rem;
+    }
+
+    :is(#lx, .luxe) .familles:not(.plie) .famille a {
+        padding-inline: 0.25rem;
+        border-top: 0;
+        font-size: 1rem;
+    }
 }
 
-:is(#lx, .luxe) .lx-niche.pictogramme {
-    display: grid;
-    flex: none;
-    place-items: center;
-    width: 3rem;
-    height: 3rem;
-    color: var(--lx-petrole);
-    font-size: 1.375rem;
+/* Grande fenêtre : 4 colonnes, une par famille. */
+@container ec-choix (min-width: 64rem) {
+    .ec-premier[data-serre="0"] .familles:not(.plie) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        align-content: stretch;
+
+        .famille {
+            display: block;
+        }
+
+        ul {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        a {
+            padding-inline: 0.375rem;
+            font-size: 1.0625rem;
+        }
+    }
 }
 
-:is(#lx, .luxe) .fiche h3 {
-    margin: 0 0 0.375rem;
-    font-size: 1.25rem;
-    overflow-wrap: break-word;
+/* Familles fermées : 1 ou 2 blocs par rangée. */
+.familles.plie {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    align-items: start;
 }
 
-.desc-fiche {
-    margin: 0 0 1.25rem;
-    font-size: 1rem;
+:is(#lx, .luxe) .familles.plie .famille {
+    padding-block: 0.375rem;
 }
 
-.voir {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-top: auto;
-    color: var(--lx-petrole);
-    font-family: var(--police-titre);
-    font-weight: var(--lx-graisse);
+.accueil .ec-premier:is([data-serre="2"], [data-serre="3"]) {
+    padding-block: 0.5rem;
+
+    .tete {
+        margin-bottom: 0.5rem;
+    }
+
+    .familles {
+        gap: 0.5rem;
+    }
+
+    :is(.famille) {
+        padding-block: 0.125rem 0.25rem;
+    }
+
+    .exemples {
+        line-height: 1.25;
+        padding-bottom: 0;
+    }
 }
+
+.accueil .ec-premier[data-serre="3"] {
+    .tete h1 {
+        font-size: 1.5rem;
+    }
+
+    /* La phrase ne part que si les 36 noms en ont besoin. */
+    &:has(.familles:not(.plie)) {
+        .accroche {
+            display: none;
+        }
+
+        .titres {
+            flex: none;
+        }
+    }
+
+    /* Les exemples nomment des fiches : retirés de l'écran, ils restent lus à voix haute. */
+    .exemples {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+}
+
+/* ========================================
+   Recherche sans résultat, dans une fiche
+   ======================================== */
 
 /* Aucun résultat */
 :is(#lx, .luxe) .lx-carte.vide {

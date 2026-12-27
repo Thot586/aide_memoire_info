@@ -4,72 +4,126 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Collection d'aide-mémoires pour développeurs et data scientists : Git, Python, SQL, Docker et plus.">
-    <title>IT Cheatsheets - Aide-mémoires</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <title>Aide-mémoire</title>
     <link rel="stylesheet" href="vendor/socle/polices/polices.css">
     <link rel="stylesheet" href="vendor/socle/jetons.css">
     <link rel="stylesheet" href="vendor/socle/base.css">
+    <link rel="stylesheet" href="vendor/socle/composants.css">
     <link rel="stylesheet" href="vendor/socle/luxe.css">
     <link rel="stylesheet" href="vendor/socle/luxe-nuit.css">
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="vendor/socle/ecran.css">
+    <link rel="stylesheet" href="vendor/socle/barre.css">
+    <script type="module" src="vendor/socle/barre.js"></script>
+    <script type="module" src="js/app.js"></script>
 </head>
-<body class="luxe">
-
-    <!-- Hero Section -->
-    <header class="lx-bande lx-bande--haut entete entete-accueil">
-        <div class="max-w-6xl mx-auto">
-            <span class="lx-plaque">
-                RESSOURCES & RÉFÉRENCES
-            </span>
-            <h1>
-                Vos aide-mémoires essentiels
-            </h1>
-            <p class="sous-titre max-w-2xl mx-auto">
-                Accédez rapidement aux commandes, syntaxes et concepts clés. Une collection de fiches de synthèse pour développeurs et data scientists.
-            </p>
-        </div>
+<body class="luxe accueil">
+    <a class="aller" href="#contenu">Aller au contenu</a>
+    <header class="lx-bande lx-bande--haut barre-fixe">
+        <nav class="menu" aria-label="Menu principal">
+            <a href="index.html" aria-current="page">Aide-mémoire</a>
+        </nav>
     </header>
 
-    <!-- Main Content -->
-    <main id="explore" class="max-w-7xl mx-auto p-4 sm:p-6">
+    <main id="contenu">
+        <div class="ec-premier">
+            <div class="ec-choix">
+                <div class="tete">
+                    <div class="titres">
+                        <h1>Aide-mémoire</h1>
+                        <p class="accroche">36&nbsp;fiches pour développer et analyser des données.</p>
+                    </div>
+                    <div class="recherche" hidden>
+                        <label class="hors-ecran" for="recherche">Rechercher une fiche</label>
+                        <input type="search" id="recherche" class="lx-champ" placeholder="Rechercher une fiche" autocomplete="off">
+                        <p class="compte" role="status"></p>
+                    </div>
+                </div>
 
-        <!-- Search & Filters Panel -->
-        <div class="flex flex-col md:flex-row gap-4 md:gap-6 items-stretch md:items-start justify-between mb-8 mt-6">
-
-            <!-- Filters -->
-            <div class="space-y-4 flex-1">
-                <div class="flex flex-wrap gap-2" role="group" aria-label="Filtres par catégorie">
-                    <button type="button" class="lx-touche lx-touche--petite filtre" aria-pressed="true" onclick="setFilter('type', 'all', this)">Tout voir</button>
-                    <button type="button" class="lx-touche lx-touche--petite filtre" aria-pressed="false" onclick="setFilter('type', 'Data Science', this)">Data Science</button>
-                    <button type="button" class="lx-touche lx-touche--petite filtre" aria-pressed="false" onclick="setFilter('type', 'Web & DevOps', this)">Web & DevOps</button>
-                    <button type="button" class="lx-touche lx-touche--petite filtre" aria-pressed="false" onclick="setFilter('type', 'Outils', this)">Outils</button>
-                    <button type="button" class="lx-touche lx-touche--petite filtre" aria-pressed="false" onclick="setFilter('type', 'Concepts', this)">
-                        <i class="fas fa-lightbulb" aria-hidden="true"></i>Concepts
-                    </button>
+                <div class="familles">
+                    <details class="lx-carte famille" open>
+                        <summary>
+                            <svg class="picto" aria-hidden="true" focusable="false"><use href="vendor/socle/pictos.svg#graphique"/></svg>
+                            <h2>Data Science</h2>
+                            <span class="nombre">8&nbsp;fiches</span>
+                            <span class="exemples"></span>
+                        </summary>
+                        <ul>
+                            <li><a href="sheets/pandas.html" title="Manipulation de DataFrames, imports CSV et nettoyage.">Python Pandas</a></li>
+                            <li><a href="sheets/dataviz.html" title="Création de graphiques et visualisation de données.">Matplotlib &amp; Seaborn</a></li>
+                            <li><a href="sheets/ml-dl.html" title="sklearn, PyTorch, Explainable AI (SHAP, LIME, Captum, Grad-CAM).">Machine Learning &amp; Deep Learning</a></li>
+                            <li><a href="sheets/nlp.html" title="Spacy, BERTopic, sentiment analysis, embeddings et topic modeling.">NLP Python</a></li>
+                            <li><a href="sheets/vision.html" title="OpenCV, PIL, détection d&#x27;objets et deep learning vision.">Computer Vision</a></li>
+                            <li><a href="sheets/sql.html" title="Requêtes SELECT, JOINS, GROUP BY et agrégations.">SQL Mémento</a></li>
+                            <li><a href="sheets/r-tidyverse.html" title="Grammaire de manipulation des données avec dplyr &amp; tidyr.">R Tidyverse</a></li>
+                            <li><a href="sheets/vectordb.html" title="FAISS, ChromaDB, Pinecone et intégration LangChain pour RAG.">Bases Vectorielles</a></li>
+                        </ul>
+                    </details>
+                    <details class="lx-carte famille" open>
+                        <summary>
+                            <svg class="picto" aria-hidden="true" focusable="false"><use href="vendor/socle/pictos.svg#ordinateur"/></svg>
+                            <h2>Web &amp; DevOps</h2>
+                            <span class="nombre">10&nbsp;fiches</span>
+                            <span class="exemples"></span>
+                        </summary>
+                        <ul>
+                            <li><a href="sheets/html.html" title="Structure sémantique, formulaires avancés avec GPS et multimédia.">HTML5 &amp; Formulaires</a></li>
+                            <li><a href="sheets/css.html" title="Flexbox, Grid, animations et responsive design.">CSS3 Moderne</a></li>
+                            <li><a href="sheets/javascript.html" title="Fondamentaux ES6+, DOM, async/await et manipulation de données.">JavaScript</a></li>
+                            <li><a href="sheets/angular.html" title="CLI, composants, services, routing et RxJS.">Angular</a></li>
+                            <li><a href="sheets/react.html" title="Aide-mémoire pour useState, useEffect et le cycle de vie.">React Hooks</a></li>
+                            <li><a href="sheets/django.html" title="Gestion de projet : startproject, migrations, runserver et shell.">Django Framework</a></li>
+                            <li><a href="sheets/django-rest.html" title="Création d&#x27;APIs RESTful : serializers, viewsets, authentification.">Django REST API</a></li>
+                            <li><a href="sheets/rust.html" title="Syntaxe, ownership, borrowing, Cargo et gestion des erreurs.">Rust</a></li>
+                            <li><a href="sheets/docker.html" title="Gestion des conteneurs, images et Dockerfile de base.">Docker Mémo</a></li>
+                            <li><a href="sheets/devsecops.html" title="Sécurité CI/CD, scanning de vulnérabilités, secrets et hardening.">DevSecOps</a></li>
+                        </ul>
+                    </details>
+                    <details class="lx-carte famille" open>
+                        <summary>
+                            <svg class="picto" aria-hidden="true" focusable="false"><use href="vendor/socle/pictos.svg#cle"/></svg>
+                            <h2>Outils</h2>
+                            <span class="nombre">8&nbsp;fiches</span>
+                            <span class="exemples"></span>
+                        </summary>
+                        <ul>
+                            <li><a href="sheets/git.html" title="Workflow standard : add, commit, push, merge et rebase.">Git Essentiels</a></li>
+                            <li><a href="sheets/shell.html" title="Commandes Bash indispensables pour naviguer et gérer les fichiers.">Shell Linux</a></li>
+                            <li><a href="sheets/windows.html" title="PowerShell &amp; CMD : Administration système et scripts d&#x27;automatisation.">Windows Terminal</a></li>
+                            <li><a href="sheets/regex.html" title="Guide de survie pour les expressions régulières.">Regex (Expressions)</a></li>
+                            <li><a href="sheets/cron.html" title="Syntaxe crontab, automatisation et planification de tâches.">Cron &amp; Planification</a></li>
+                            <li><a href="sheets/network.html" title="Diagnostic réseau, configuration IP, DNS et firewall.">Réseau Linux</a></li>
+                            <li><a href="sheets/security.html" title="Permissions, SSH, chiffrement et hardening système.">Sécurité Linux</a></li>
+                            <li><a href="sheets/server.html" title="Nginx, Apache, systemd, SSL/TLS et déploiement.">Configuration Serveur</a></li>
+                        </ul>
+                    </details>
+                    <details class="lx-carte famille" open>
+                        <summary>
+                            <svg class="picto" aria-hidden="true" focusable="false"><use href="vendor/socle/pictos.svg#bulle-de-pensee"/></svg>
+                            <h2>Concepts</h2>
+                            <span class="nombre">10&nbsp;fiches</span>
+                            <span class="exemples"></span>
+                        </summary>
+                        <ul>
+                            <li><a href="sheets/math-applied.html" title="Algèbre linéaire, optimisation, fondations ML/DL et LLM.">Mathématiques Appliquées</a></li>
+                            <li><a href="sheets/statistics.html" title="Stats descriptives, tests d&#x27;hypothèses, régression et métriques.">Statistiques</a></li>
+                            <li><a href="sheets/probability.html" title="Distributions, Bayes, théorèmes fondamentaux et inférence.">Probabilités</a></li>
+                            <li><a href="sheets/algorithms.html" title="Structures de données, algorithmes de tri, graphes et complexité.">Algorithmie</a></li>
+                            <li><a href="sheets/optimization.html" title="Gradient descent, métaheuristiques, algorithmes génétiques.">Optimisation</a></li>
+                            <li><a href="sheets/ml-theory.html" title="Bias-variance, régularisation, validation, ensemble methods.">Théorie ML/DL</a></li>
+                            <li><a href="sheets/design-patterns.html" title="Patterns créationnels, structurels, comportementaux.">Design Patterns</a></li>
+                            <li><a href="sheets/software-architecture.html" title="SOLID, Clean Architecture, microservices, API design.">Architecture Logicielle</a></li>
+                            <li><a href="sheets/cryptography.html" title="Chiffrement, hashing, signatures, certificats, TLS.">Cryptographie</a></li>
+                            <li><a href="sheets/it-security.html" title="CIA triad, authentification, OWASP, threat modeling.">Sécurité Informatique</a></li>
+                        </ul>
+                    </details>
                 </div>
             </div>
-
-            <!-- Search -->
-            <div class="relative w-full md:w-96">
-                <label for="searchInput" class="sr-only">Rechercher une fiche</label>
-                <input type="text" id="searchInput" placeholder="Chercher une fiche (ex: Pandas, Docker)..."
-                       class="lx-champ champ-recherche">
-                <i class="fas fa-search loupe" aria-hidden="true"></i>
-            </div>
         </div>
-
-        <!-- Cheatsheets Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="categoriesGrid">
-            <!-- Injected by JS -->
-        </div>
-
     </main>
 
     <footer class="lx-bande lx-bande--bas lx-pied">
         <p>© 2026 - Dr FENOHASINA Toto Jean Felicien</p>
     </footer>
-
-    <script src="js/app.js"></script>
 </body>
 </html>

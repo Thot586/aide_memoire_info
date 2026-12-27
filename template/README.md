@@ -44,8 +44,10 @@ Copiez ce dossier `template/` dans votre nouveau projet.
     <link rel="stylesheet" href="vendor/socle/luxe.css">
     <link rel="stylesheet" href="vendor/socle/luxe-nuit.css">
 
-    <!-- Styles du template -->
+    <!-- Styles du template, puis la barre fixe -->
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="vendor/socle/barre.css">
+    <script type="module" src="vendor/socle/barre.js"></script>
 </head>
 <body class="luxe">
     <!-- Votre contenu -->
@@ -99,12 +101,28 @@ Un seul bouton plein par écran.
 <span class="lx-plaque">Actif</span>
 ```
 
-### Haut de page
+### Barre de navigation
+
+Elle reste en haut de l'écran. La page ouverte porte `aria-current="page"`.
 
 ```html
-<header class="lx-bande lx-bande--haut entete">
-    <h1>Titre</h1>
+<a class="aller" href="#contenu">Aller au contenu</a>
+<header class="lx-bande lx-bande--haut barre-fixe">
+    <nav class="menu" aria-label="Menu principal">
+        <a href="../index.html">Aide-mémoire</a>
+        <a href="index.html" aria-current="page">Nom de la fiche</a>
+    </nav>
 </header>
+```
+
+### Haut de page
+
+Sous la barre, il défile avec la page.
+
+```html
+<div class="lx-bande lx-bande--haut entete">
+    <h1>Titre</h1>
+</div>
 ```
 
 ## 🎨 Couleurs et polices

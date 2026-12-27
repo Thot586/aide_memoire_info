@@ -1,0 +1,107 @@
+/* L'essentiel sur un écran : le premier écran d'une page montre tous ses choix sans défiler, quelle que soit la
+   fenêtre. Règle du propriétaire du 27 décembre 2026. Aucune taille d'écran n'est écrite ici.
+
+   `svh` est la hauteur que le navigateur laisse à la page : la barre des tâches, les onglets, l'adresse et les favoris
+   en sont déjà retirés. L'espace qui reste après les textes va aux images : elles cèdent les premières.
+   Les textes sont en rem. Si la personne les agrandit et que tout ne tient plus, la page défile : rien n'est coupé.
+
+   Cette feuille suffit seule. Avec `ecran.js`, la page se resserre encore dans une fenêtre basse : voir la fin. */
+
+.ec-premier {
+  display: flex;
+  flex-direction: column;
+  min-block-size: min(100vh - var(--barre-place), var(--ec-premier-haut));
+  min-block-size: min(100svh - var(--barre-place), var(--ec-premier-haut));
+}
+.ec-choix {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  container: ec-choix / inline-size;
+}
+
+/* La grille prend ce que le titre et l'introduction laissent. Des colonnes d'au moins --ec-colonne, jamais plus de
+   --ec-colonnes. Chaque rangée de cartes a 2 lignes, une pour les images et une pour les textes : les noms s'alignent. */
+.ec-grille {
+  --ec-part: calc((100% - (var(--ec-colonnes, 3) - 1) * var(--ec-ecart, var(--ec-ecart-grille))) / var(--ec-colonnes, 3));
+  flex: 1 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(var(--ec-colonne, var(--ec-largeur-carte)), var(--ec-part))), 1fr));
+  grid-auto-rows: minmax(0, 1fr) auto;
+  gap: var(--ec-ecart, var(--ec-ecart-grille));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ec-carte {
+  display: grid;
+  grid-row: span 2;
+  grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+  grid-template: subgrid / minmax(0, 1fr); /* un navigateur ancien garde la ligne du dessus */
+  row-gap: 0;
+  min-inline-size: 0;
+}
+
+/* L'image ne demande aucune hauteur : elle prend ce que le texte laisse. */
+.ec-image {
+  position: relative;
+  align-self: end;
+  block-size: 100%;
+  max-block-size: var(--ec-image-haute);
+  overflow: hidden;
+  container: ec-image / size;
+}
+.ec-image > :is(img, svg, picture) {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+}
+/* Trop petite pour être comprise : l'image disparaît en entier. */
+@container ec-image (max-height: 2.25rem) {
+  .ec-image > * { visibility: hidden; }
+}
+
+.ec-texte { overflow-wrap: break-word; }
+
+/* Une seule colonne : l'image passe à gauche du texte. La largeur se compte en rem, elle suit le texte agrandi. */
+@container ec-choix (max-width: 32rem) {
+  .ec-grille { grid-auto-rows: 1fr; }
+  .ec-carte {
+    grid-row: auto;
+    grid-template: 1fr / var(--ec-image-etroite) minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--ec-ecart-grille);
+  }
+  .ec-image { min-block-size: 2.5rem; }
+}
+
+/* Avec ecran.js : le module essaie ces présentations dans l'ordre et garde la première qui tient. Sans attribut, ou à 0,
+   c'est la présentation ample du dessus.
+   1 : l'image à gauche du texte. 2 : les écarts de moitié, sans ce qui est facultatif. 3 : sans image, en colonnes. */
+.ec-premier:is([data-serre='1'], [data-serre='2'], [data-serre='3']) {
+  .ec-grille { grid-auto-rows: 1fr; }
+  .ec-carte {
+    grid-row: auto;
+    grid-template: 1fr / var(--ec-image-etroite) minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--ec-ecart-grille);
+  }
+  .ec-image { min-block-size: 2.5rem; }
+}
+.ec-premier:is([data-serre='2'], [data-serre='3']) {
+  --ec-ecart-grille: 0.4rem;
+  .ec-facultatif { display: none; }
+}
+.ec-premier[data-serre='3'] {
+  --ec-largeur-carte: 9rem;
+  .ec-grille { --ec-colonnes: 6; }
+  .ec-image { display: none; }
+  .ec-carte { grid-template: 1fr / minmax(0, 1fr); }
+}
+
+@media print {
+  .ec-premier { min-block-size: 0; }
+  .ec-image { min-block-size: var(--ec-image-etroite); }
+}
