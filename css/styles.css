@@ -18,7 +18,8 @@ pre,
 
 /* ========================================
    Barre fixe : la même sur toutes les pages, une rangée de 56 px.
-   La page ouverte a un fond et un trait. Rien ici ne dépend d'une bibliothèque extérieure.
+   La maison et la flèche (naviguer.css du socle), puis le nom de la fiche, en texte.
+   Rien ici ne dépend d'une bibliothèque extérieure.
    ======================================== */
 
 .aller {
@@ -39,7 +40,6 @@ pre,
     box-sizing: border-box;
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 0.5rem;
     max-width: 80rem;
     min-height: 3.5rem;
@@ -47,33 +47,14 @@ pre,
     padding-inline: clamp(0.5rem, 2.5vw, 2rem);
 }
 
-:is(#lx, .luxe) .barre-fixe .menu a {
-    box-sizing: border-box;
-    display: inline-flex;
-    align-items: center;
+:is(#lx, .luxe) .barre-fixe .menu .ici {
     min-width: 0;
-    min-height: 2.75rem;
-    padding-inline: 0.625rem;
-    border-bottom: 0.1875rem solid transparent;
-    border-radius: var(--lx-rayon-petit);
+    margin: 0 0 0 auto;
     font-family: var(--police-titre);
     font-size: 1.0625rem;
     font-weight: var(--lx-graisse);
     line-height: 1.15;
-    text-decoration: none;
-}
-
-:is(#lx, .luxe) .barre-fixe .menu a:first-child {
-    flex: none;
-}
-
-:is(#lx, .luxe) .barre-fixe .menu a:hover {
-    text-decoration: underline;
-}
-
-:is(#lx, .luxe) .barre-fixe .menu a[aria-current="page"] {
-    border-bottom-color: var(--lx-laiton-clair);
-    background: color-mix(in srgb, var(--lx-encre-bande) 16%, transparent);
+    text-align: right;
 }
 
 @media print {
@@ -557,7 +538,7 @@ pre,
     overflow-wrap: break-word;
 }
 
-/* Touche à pictogramme seul : copier, fermer */
+/* Touche à pictogramme seul : copier */
 :is(#lx, .luxe) .lx-touche.btn-44 {
     flex: none;
     width: 44px;
@@ -594,23 +575,38 @@ pre,
     }
 }
 
+/* La fenêtre de détail reste une fenêtre, et se ferme, même si la bibliothèque extérieure ne charge pas. */
+#detailModal {
+    box-sizing: border-box;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+#detailModal.hidden {
+    display: none;
+}
+
 #detailModal > div {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 42rem;
+    overflow-y: auto;
     max-height: 90vh;
     max-height: 90dvh;
     overscroll-behavior: contain;
 }
 
-.tete-fenetre {
-    position: sticky;
-    top: 0;
+/* La tête reste en haut (naviguer.css) : le titre, puis « Fermer ». Elle a le fond de la fenêtre. */
+.fenetre-tete.tete-fenetre {
+    --fenetre-fond: var(--lx-fond-carte);
     z-index: 10;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    padding: 1rem 1rem 0.5rem;
+    padding: 0.75rem 1rem 0.5rem;
     border-bottom: var(--trait-filet) solid var(--separe);
-    background: var(--lx-fond-carte);
 }
 
 :is(#lx, .luxe) .tete-fenetre h3 {
@@ -618,8 +614,11 @@ pre,
     align-items: center;
     gap: 0.625rem;
     min-width: 0;
-    margin: 0 0 8px;
     font-size: 1.25rem;
+}
+
+:is(#lx, .luxe) .tete-fenetre .lx-touche {
+    margin-block: 0 4px;
 }
 
 .corps-fiche {

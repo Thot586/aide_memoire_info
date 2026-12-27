@@ -1,0 +1,203 @@
+/* Le code QR sous la barre. Sur un grand écran, une colonne à droite le garde sous la barre quand on descend : il est
+   grand en haut de la page, petit ensuite. Sur un petit écran, il est dans la barre, à la taille du doigt. Un appui
+   l'agrandit (attributs popover et popovertarget) : aucun programme. Porté du site « Décider ensemble ».
+   À charger après barre.css. */
+
+/* Le code : des carrés foncés sur un fond clair, dans tous les registres et tous les thèmes. Sans cela, un téléphone
+   ne le lit pas. La marge de 4 carrés est dans le viewBox du dessin. */
+:is(.qr-barre, .qr-touche, .qr-agrandi) > svg {
+  display: block;
+  background: var(--qr-fond);
+  border-radius: inherit;
+  forced-color-adjust: none;
+}
+:is(.qr-barre, .qr-touche, .qr-agrandi) > svg path {
+  fill: var(--qr-carre);
+  shape-rendering: crispEdges;
+}
+
+/* Les 2 boutons : le code et son cadre. */
+.qr-barre,
+.qr-touche {
+  box-sizing: border-box;
+  display: block;
+  padding: 0;
+  border: var(--trait-filet) solid var(--encre);
+  border-radius: var(--trace-fin);
+  background: var(--qr-fond);
+  cursor: pointer;
+}
+.qr-barre {
+  flex: none;
+  align-self: center;
+  width: var(--hauteur-touche);
+}
+.qr-touche {
+  width: var(--qr-cote);
+  margin-inline: auto;
+  transform-origin: 50% 0;
+}
+:is(.qr-barre, .qr-touche) > svg {
+  width: 100%;
+  height: auto;
+}
+@media (hover: hover) {
+  :is(.qr-barre, .qr-touche):hover:not(:focus-visible) {
+    outline: var(--trait-fin) solid var(--encre);
+    outline-offset: var(--pas-0);
+  }
+}
+
+.qr-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.qr-colonne {
+  display: none;
+  text-align: center;
+}
+.qr-colonne p {
+  margin: var(--pas-3) 0 0;
+  font-size: var(--corps-detail);
+  text-wrap: balance;
+}
+
+/* Grand écran : le code quitte la barre pour la colonne de droite. */
+@media screen and (min-width: 60rem) {
+  .qr-barre {
+    display: none;
+  }
+  .qr-page {
+    grid-template-columns: minmax(0, 1fr) var(--qr-cote);
+    column-gap: var(--pas-6);
+    align-items: start;
+    padding-inline-end: var(--pas-5);
+  }
+  .qr-page > :not(.qr-colonne) {
+    grid-area: 1 / 1;
+  }
+  .qr-colonne {
+    display: block;
+    grid-area: 1 / 2;
+    position: sticky;
+    inset-block-start: calc(var(--barre-haut) + var(--barre-ecart));
+    margin-block-start: var(--barre-ecart);
+  }
+}
+
+/* Le défilement conduit le mouvement : rien ne bouge si la page ne bouge pas. Un navigateur qui ne le connaît pas,
+   ou une personne qui demande moins de mouvement, garde le grand code. Ce qui suit le code monte avec lui. */
+@supports (animation-timeline: scroll()) {
+  @media screen and (min-width: 60rem) and (prefers-reduced-motion: no-preference) {
+    .qr-colonne > * {
+      animation: qr-suit linear both;
+      animation-timeline: scroll();
+      animation-range: 0 var(--qr-course);
+    }
+    .qr-colonne > .qr-touche {
+      animation-name: qr-rapetisse;
+    }
+  }
+}
+@keyframes qr-rapetisse {
+  to {
+    transform: scale(var(--qr-petit));
+  }
+}
+@keyframes qr-suit {
+  to {
+    transform: translateY(calc(var(--qr-cote) * (var(--qr-petit) - 1)));
+  }
+}
+
+/* Le code en grand */
+.qr-agrandi {
+  box-sizing: border-box;
+  max-width: calc(100vw - 2 * var(--marge-ecran));
+  max-height: calc(100vh - 2 * var(--marge-ecran));
+  max-height: calc(100svh - 2 * var(--marge-ecran));
+  padding: var(--pas-4);
+  border: var(--trait-fin) solid var(--encre);
+  border-radius: var(--trace-moyen);
+  background: var(--papier);
+  color: var(--encre);
+  text-align: center;
+}
+.qr-agrandi:popover-open {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: var(--pas-3);
+}
+.qr-agrandi::backdrop {
+  background: var(--qr-voile);
+}
+.qr-agrandi p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.qr-agrandi .actions {
+  margin: 0;
+}
+/* Le plus grand carré qui tient : en largeur, et en hauteur avec le titre, le lien et « Fermer » autour. Avec un
+   texte très agrandi, il ne descend pas sous la taille du code de la colonne : la feuille défile. */
+.qr-agrandi > svg {
+  min-width: min(var(--qr-cote), 100vw - 2 * (var(--marge-ecran) + var(--pas-4) + var(--trait-fin)));
+  width: min(var(--qr-grand), 100vw - 2 * (var(--marge-ecran) + var(--pas-4) + var(--trait-fin)), 100svh - var(--qr-autour));
+  aspect-ratio: 1;
+  height: auto;
+  border-radius: var(--trace-fin);
+}
+/* Fenêtre basse, comme un téléphone couché : le code à gauche, les mots et « Fermer » à côté. */
+@media (max-height: 30rem) and (min-width: 30rem) {
+  .qr-agrandi:popover-open {
+    grid-template-columns: auto auto;
+    grid-template-rows: 1fr auto 1fr;
+    align-content: center;
+  }
+  .qr-agrandi > p:first-child {
+    align-self: end;
+  }
+  .qr-agrandi > :last-child {
+    align-self: start;
+  }
+  .qr-agrandi > svg {
+    grid-area: 1 / 1 / span 3;
+    width: min(var(--qr-grand), 100svh - 2 * (var(--marge-ecran) + var(--pas-4) + var(--trait-fin)));
+  }
+}
+
+/* En relief : le cadre de laiton, et le papier de la page. Le bord transparent se voit quand le système impose ses
+   couleurs, et que l'ombre disparaît. */
+:is(#lx, .luxe) :is(.qr-barre, .qr-touche) {
+  border-color: transparent;
+  border-radius: var(--lx-rayon-petit);
+  box-shadow: var(--lx-ombre-niche-petite);
+}
+:is(#lx, .luxe) .qr-touche {
+  border-radius: var(--lx-rayon-niche);
+  box-shadow: var(--lx-ombre-niche);
+}
+:is(#lx, .luxe) .qr-agrandi {
+  border: var(--trait-filet) solid var(--lx-laiton-vif);
+  border-radius: var(--lx-rayon-grande);
+  background: var(--lx-fond-carte);
+}
+:is(#lx, .luxe) .qr-agrandi > svg {
+  border-radius: var(--lx-rayon);
+}
+:is(#lx, .luxe) .qr-agrandi a {
+  color: var(--lx-petrole);
+}
+
+/* Sur le papier, le code de la colonne seul : un bouton de la barre ou le code agrandi le répéterait. */
+@media print {
+  .qr-barre,
+  .qr-agrandi,
+  .qr-agrandi:popover-open {
+    display: none;
+  }
+  .qr-colonne {
+    display: block;
+  }
+}

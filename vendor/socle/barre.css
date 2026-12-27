@@ -18,6 +18,15 @@
     inset-block-start: calc(-1 * var(--barre-retrait));
   }
   :root[data-barre='libre'] .barre-fixe { position: static; }
+
+  /* La marge des ancres couvre la barre. Le navigateur y croit cachés les liens de la barre et remonte la page à chaque
+     touche du clavier : le retrait l'annule. La marge intérieure la rend à une liste qui défile dans la barre. */
+  .barre-fixe * {
+    scroll-margin-block-start: calc(-1 * (var(--barre-haut) + var(--barre-ecart)));
+    scroll-padding-block-start: calc(var(--barre-haut) + var(--barre-ecart));
+  }
+  /* Le clavier dans la barre ramène la rangée partie avec la page. */
+  .barre-fixe:has(:focus-visible) { inset-block-start: 0; }
 }
 
 /* Sans le module, la hauteur de la fenêtre décide seule. Le rem suit le texte agrandi dans les réglages du navigateur. */

@@ -44,6 +44,12 @@ function blocSyntaxe(syntaxe) {
 // Entrée de la liste d'où la fenêtre a été ouverte : le focus y revient.
 let entreeOuverte = null;
 
+// Le geste « retour » du téléphone ferme la fenêtre (naviguer.js du socle). Ce script n'est pas un module : il le
+// charge à part, et la fenêtre marche sans lui.
+let quandOnFerme = () => () => {};
+let finDeVeille = () => {};
+import('../vendor/socle/naviguer.js').then(module => { quandOnFerme = module.quandOnFerme; }).catch(() => {});
+
 /** Rend le reste de la page inactif tant que la fenêtre est ouverte. */
 function pageInactive(inactive) {
     document.querySelectorAll('body > .aller, body > header, body > .entete, body > main, body > footer')
@@ -175,14 +181,12 @@ function showDetails(categoryId, cmdIndex) {
     }
 
     content.innerHTML = `
-        <div class="tete-fenetre">
+        <div class="fenetre-tete tete-fenetre">
             <h3 id="modalTitre">
                 <i class="fas ${category.icon}" aria-hidden="true"></i>
                 Détails de la commande
             </h3>
-            <button type="button" onclick="closeModal()" class="lx-touche lx-touche--petite btn-44" aria-label="Fermer">
-                <i class="fas fa-times" aria-hidden="true"></i>
-            </button>
+            <button type="button" onclick="closeModal()" class="lx-touche lx-touche--petite fenetre-fermer">Fermer</button>
         </div>
 
         <div class="corps-fiche">
@@ -237,7 +241,9 @@ function showDetails(categoryId, cmdIndex) {
     document.body.style.overflow = 'hidden';
     pageInactive(true);
     fenetre.scrollTop = 0;
-    content.querySelector('button[aria-label="Fermer"]').focus();
+    content.querySelector('.fenetre-fermer').focus();
+    finDeVeille();
+    finDeVeille = quandOnFerme(() => closeModal());
     // Un bloc qui dépasse se fait défiler au clavier
     content.querySelectorAll('pre').forEach(bloc => {
         if (bloc.scrollWidth > bloc.clientWidth) bloc.tabIndex = 0;
@@ -251,6 +257,7 @@ function closeModal(event) {
     if (event && event.target !== event.currentTarget) return;
     const modal = document.getElementById('detailModal');
     if (modal.classList.contains('hidden')) return;
+    finDeVeille();
     modal.classList.add('hidden');
     modal.classList.remove('flex');
     document.body.style.overflow = '';
