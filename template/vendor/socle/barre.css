@@ -18,10 +18,33 @@
     inset-block-start: calc(-1 * var(--barre-retrait));
   }
   :root[data-barre='libre'] .barre-fixe { position: static; }
+
+  /* Hors de la barre, garder les ancres sous elle sans déplacer une touche déjà visible dans la barre.
+     Au clavier dans la barre, annuler les 2 marges ensemble. Une marge négative sur un lien plus petit
+     que la barre fait défiler la page dans certains navigateurs. */
+  :root:not(:has(.barre-fixe :focus-visible)) .barre-fixe * {
+    scroll-margin-block-start: calc(-1 * (var(--barre-haut) + var(--barre-ecart)));
+    scroll-padding-block-start: calc(var(--barre-haut) + var(--barre-ecart));
+  }
+  :root:has(.barre-fixe :focus-visible) { scroll-padding-block-start: 0; }
+  /* Le clavier dans la barre ramène la rangée partie avec la page. */
+  .barre-fixe:has(:focus-visible) { inset-block-start: 0; }
 }
 
 /* Sans le module, la hauteur de la fenêtre décide seule. Le rem suit le texte agrandi dans les réglages du navigateur. */
 @media screen and (max-height: 30rem) {
   :root:has(.barre-fixe):not([data-barre]) { scroll-padding-block-start: 0; }
   :root:not([data-barre]) .barre-fixe { position: static; }
+}
+
+/* Réglage éteint au départ : le calage déplace la page à plus d'un arrêt sur deux (docs/cognition-et-interfaces.md).
+   La personne peut l'allumer. L'attribut se pose alors sur <html>. */
+@media screen and (min-height: 30rem) and (prefers-reduced-motion: no-preference) {
+  :root[data-ancrage='souple']:not([data-barre='libre']) {
+    scroll-snap-type: y proximity;
+  }
+  :root[data-ancrage='souple'] [data-ancre] {
+    scroll-snap-align: start;
+    scroll-snap-stop: normal;
+  }
 }

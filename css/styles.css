@@ -23,7 +23,7 @@ pre,
    ======================================== */
 
 .aller {
-    position: absolute;
+    position: fixed;
     inset-block-start: -10rem;
     inset-inline-start: 0.5rem;
     z-index: calc(var(--barre-rang) + 1);
@@ -160,19 +160,13 @@ pre,
     max-width: 26rem;
 }
 
-/* La place du nombre de fiches n'est réservée que pendant une recherche. */
-:is(#lx, .luxe) .recherche:has(.compte:not(:empty)) .lx-champ {
-    padding-right: 7.5rem;
+.compte {
+    margin: 0;
+    font-size: 1rem;
 }
 
-.compte {
-    position: absolute;
-    top: 50%;
-    right: 0.875rem;
-    margin: 0;
-    transform: translateY(-50%);
-    font-size: 1rem;
-    pointer-events: none;
+.compte:not(:empty) {
+    margin-block-start: var(--pas-2);
 }
 
 .familles {
@@ -510,10 +504,9 @@ pre,
     }
 }
 
-/* Titre : coupé entre les mots, un mot trop long défile */
+/* La commande affichée reste lisible sur une ligne étroite. Le bouton copie le texte d'origine. */
 .titre-entree {
     display: block;
-    overflow-x: auto;
     padding: 0.375rem 0.625rem;
     border-radius: var(--lx-rayon-petit);
     background: var(--lx-fond-encart);
@@ -524,6 +517,11 @@ pre,
     word-break: normal;
     font-size: 1rem;
     line-height: 1.5;
+}
+
+.titre-entree .mot {
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
 
 .mot {
@@ -797,7 +795,7 @@ pre:focus-visible,
 }
 
 .defile {
-    overflow-x: auto;
+    overflow-wrap: anywhere;
 }
 
 ::-webkit-scrollbar {

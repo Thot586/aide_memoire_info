@@ -1,0 +1,171 @@
+/* Retour, accueil, fermer et « i » : les 4 gestes qui permettent de s'orienter et de sortir. Règle du propriétaire du
+   27 décembre 2026. Ils se posent sur une touche de la page (lx-touche dans le registre luxe) : ce fichier donne la
+   place, la taille et le dessin, pas la matière. À charger après barre.css et luxe.css, avec naviguer.js.
+
+   Dans la barre fixe : <a class="barre-accueil" href="…"><span>Accueil</span></a>, puis
+   <a class="barre-retour" href="page parente"><span>Retour</span></a>, sur toute page autre que l'accueil.
+   Dans une fenêtre : <div class="fenetre-tete">, le titre, « i » (.fenetre-info), puis « Fermer » (.fenetre-fermer). */
+
+.barre-accueil { --geste-dessin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11.5 12 4l9 7.5M5.5 9.8V20h13V9.8M10 20v-5.5h4V20'/%3E%3C/svg%3E"); }
+.barre-retour { --geste-dessin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12H4.5M11 5.5 4.5 12l6.5 6.5'/%3E%3C/svg%3E"); }
+.fenetre-info { --geste-dessin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v5.5M12 7.5v.01'/%3E%3C/svg%3E"); }
+.fenetre-fermer { --geste-dessin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='m6 6 12 12M18 6 6 18'/%3E%3C/svg%3E"); }
+
+:is(.barre-accueil, .barre-retour, .fenetre-info, .fenetre-fermer) {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pas-2);
+  min-inline-size: var(--hauteur-touche);
+  min-block-size: var(--hauteur-touche);
+}
+/* Une page qui cache le retour (l'accueil d'un site à une seule page) l'emporte sur le registre luxe. */
+:is(.barre-accueil, .barre-retour, .fenetre-info, .fenetre-fermer)[hidden] { display: none !important; }
+:is(.barre-accueil, .barre-retour, .fenetre-info, .fenetre-fermer)::before {
+  content: '';
+  flex: none;
+  inline-size: var(--geste-cote);
+  block-size: var(--geste-cote);
+  background-color: currentcolor;
+  mask: var(--geste-dessin) center / contain no-repeat;
+}
+/* Une couleur imposée par le système efface les fonds : le dessin prend celle du texte. */
+@media (forced-colors: active) {
+  :is(.barre-accueil, .barre-retour, .fenetre-info, .fenetre-fermer)::before {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+  }
+}
+
+/* « i » : le dessin seul. Son nom reste pour le lecteur d'écran, dans un <span>. */
+.fenetre-info > span {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:is(#lx, .luxe) .fenetre-info.lx-touche { padding: 0; }
+.fenetre-info[aria-expanded='true'] { background: var(--surligneur); }
+:is(#lx, .luxe) .fenetre-info.lx-touche[aria-expanded='true'] {
+  transform: translateY(var(--lx-course));
+  box-shadow: var(--lx-ombre-touche-appui);
+}
+
+/* Au téléphone et sur une tablette, la maison et la flèche seules : les rubriques gardent leur place. Les mots
+   reviennent dès que la fenêtre fait 60 rem. */
+@media (max-width: 59.99rem) {
+  :is(.barre-accueil, .barre-retour) > span {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  :is(#lx, .luxe) :is(.barre-accueil, .barre-retour).lx-touche { padding: 0; }
+}
+
+/* La tête d'une fenêtre reste en haut quand le contenu défile. Son fond est celui de la fenêtre : si elle n'est pas
+   d'une couleur unie, la page donne à --fenetre-fond la couleur de son haut. */
+.fenetre-tete {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--pas-2) var(--pas-3);
+  padding-block: var(--pas-2);
+  background: var(--fenetre-fond, inherit);
+}
+/* Le titre garde au moins son mot le plus long. S'il ne reste pas la place, les touches passent dessous, à droite. */
+.fenetre-tete > :first-child {
+  flex: 1;
+  max-inline-size: 100%;
+  margin: 0;
+  overflow-wrap: break-word;
+}
+.fenetre-tete > form { margin: 0; }
+
+/* Ce que dit « i » : à quoi sert la fenêtre, en 1 ou 2 phrases. */
+.fenetre-dit {
+  margin: var(--pas-2) 0 var(--pas-3);
+  padding: var(--pas-3);
+  border-inline-start: var(--pas-1) solid var(--surligneur);
+}
+.fenetre-dit[hidden] { display: none; }
+
+@media print {
+  :is(.barre-retour, .fenetre-info, .fenetre-fermer) { display: none; }
+}
+
+/* Lire une note ou ouvrir un plan sans déplacer la page. La tête reste visible même à fort grossissement.
+   Une marge garde « Fermer » et la dernière ligne loin du bord du téléphone. */
+@media screen {
+  /* La place de la barre de défilement est gardée : sans elle, la page se décale à chaque ouverture. */
+  html:has(dialog.fenetre-lecture) { scrollbar-gutter: stable; }
+  html:has(dialog.fenetre-lecture[open]) {
+    overflow: hidden;
+    background: color-mix(in srgb, var(--lx-petrole-fonce) 52%, var(--lx-papier));
+  }
+  dialog.fenetre-lecture {
+    box-sizing: border-box;
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    inline-size: var(--largeur-une-page);
+    max-inline-size: calc(100% - 2 * var(--pas-3));
+    container-type: inline-size;
+    max-block-size: calc(100vh - 2 * var(--pas-4));
+    max-block-size: calc(100dvh - 2 * var(--pas-4));
+    padding: var(--pas-2) var(--pas-4) max(var(--pas-4), env(safe-area-inset-bottom));
+    border: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    color: var(--encre);
+    overflow-wrap: anywhere;
+  }
+  dialog.fenetre-lecture:not([open]) { display: none; }
+  /* Un fond uni : le dégradé d'une carte recommencerait dans la tête, et ferait une bande. */
+  .fenetre-lecture { --fenetre-fond: var(--lx-papier); }
+  :is(#lx, .luxe) .fenetre-lecture.lx-carte { background: var(--fenetre-fond); }
+  .fenetre-lecture::backdrop { background: color-mix(in srgb, var(--lx-petrole-fonce) 52%, transparent); }
+  .fenetre-lecture .fenetre-tete { inset-block-start: calc(-1 * var(--pas-2)); }
+  .fenetre-lecture .fenetre-tete > :first-child {
+    min-inline-size: min(100%, 8ch);
+    overflow-wrap: anywhere;
+  }
+  /* Un mot long garde toute la ligne. Les commandes restent ensemble sous le titre. */
+  @container (max-width: 20rem) {
+    .fenetre-lecture .fenetre-tete > :first-child { flex-basis: 100%; }
+    :is(#lx, .luxe) .fenetre-lecture .fenetre-fermer.lx-touche {
+      min-inline-size: var(--hauteur-touche);
+      padding-inline: var(--pas-2);
+      margin-inline: 0;
+    }
+  }
+  .fenetre-lecture [data-contenu] { margin-block-start: var(--pas-3); }
+  .fenetre-lecture [data-contenu] a, [data-plan] a {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--hauteur-touche);
+  }
+  [data-plan] [aria-current='location'] {
+    padding-inline-start: var(--pas-3);
+    border-inline-start: var(--pas-1) solid currentColor;
+    font-weight: bold;
+  }
+  [data-reprise] { background-color: color-mix(in srgb, var(--surligneur) 24%, transparent); }
+  /* Deux appels peuvent partager le même paragraphe. Le contour distingue celui qu'on vient de lire. */
+  [data-reprise] [data-extrait]:focus, [data-reprise][data-extrait]:focus {
+    outline: var(--pas-0) solid currentColor;
+  }
+}
+@media print {
+  dialog.fenetre-lecture, [data-lecture]:not([data-extrait]) { display: none !important; }
+}
