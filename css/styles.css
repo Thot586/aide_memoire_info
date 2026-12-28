@@ -126,7 +126,7 @@ pre,
 .accueil .ec-premier {
     box-sizing: border-box;
     gap: 0;
-    padding: clamp(0.5rem, 2vw, 1.5rem) clamp(0.5rem, 2.5vw, 2rem);
+    padding: clamp(var(--pas-3), 2vw, 1.5rem) clamp(0.5rem, 2.5vw, 2rem);
 }
 
 .accueil .ec-choix {
@@ -141,7 +141,7 @@ pre,
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.5rem 1.5rem;
+    gap: var(--pas-3) 1.5rem;
     margin-bottom: clamp(0.75rem, 2vw, 1.25rem);
 }
 
@@ -166,7 +166,7 @@ pre,
 }
 
 .compte:not(:empty) {
-    margin-block-start: var(--pas-2);
+    margin-block-start: var(--pas-3);
 }
 
 .familles {
@@ -378,7 +378,7 @@ pre,
 }
 
 .accueil .ec-premier:is([data-serre="2"], [data-serre="3"]) {
-    padding-block: 0.5rem;
+    padding-block: var(--pas-3) 0.5rem;
 
     .tete {
         margin-bottom: 0.5rem;
