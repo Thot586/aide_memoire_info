@@ -12,7 +12,7 @@ pre {
 }
 
 /* ========================================
-   Barre fixe : la même sur toutes les pages, une rangée de 56 px.
+   Barre fixe : la même sur toutes les pages, une rangée avec un espace sous le relief.
    La page ouverte a un fond et un trait.
    ======================================== */
 
@@ -28,6 +28,10 @@ pre {
     padding: 0.625rem 1rem;
     background: var(--lx-papier);
     color: var(--encre);
+}
+
+header.barre-fixe {
+    padding-bottom: 2px;
 }
 
 .menu {
