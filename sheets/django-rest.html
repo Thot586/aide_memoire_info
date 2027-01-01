@@ -103,7 +103,7 @@
                                 { code: '# settings.py\nREST_FRAMEWORK = {\n    "DEFAULT_AUTHENTICATION_CLASSES": [\n        "rest_framework.authentication.SessionAuthentication",\n        "rest_framework_simplejwt.authentication.JWTAuthentication",\n    ],\n    "DEFAULT_PERMISSION_CLASSES": [\n        "rest_framework.permissions.IsAuthenticatedOrReadOnly",\n    ],\n    "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",\n    "PAGE_SIZE": 10,\n    "DEFAULT_FILTER_BACKENDS": [\n        "django_filters.rest_framework.DjangoFilterBackend",\n        "rest_framework.filters.SearchFilter",\n        "rest_framework.filters.OrderingFilter",\n    ],\n}', desc: 'Configuration complète' }
                             ],
                             tips: ['Ces paramètres peuvent être surchargés par vue'],
-                            warnings: ['Évitez AllowAny en production sauf cas spécifique']
+                            warnings: ['AllowAny ouvre cet accès à tous, y compris sans authentification']
                         }
                     },
                     {
@@ -169,7 +169,7 @@
                                 { code: 'from rest_framework import serializers\nfrom .models import Post\n\nclass PostSerializer(serializers.ModelSerializer):\n    class Meta:\n        model = Post\n        fields = ["id", "title", "content", "author", "created"]\n        read_only_fields = ["id", "created"]', desc: 'Serializer basique' },
                                 { code: 'class PostSerializer(serializers.ModelSerializer):\n    class Meta:\n        model = Post\n        fields = "__all__"\n        extra_kwargs = {\n            "content": {"required": True, "min_length": 10},\n            "author": {"read_only": True}\n        }', desc: 'Avec extra_kwargs' }
                             ],
-                            tips: ['Préférez fields explicites plutôt que __all__'],
+                            tips: ['Nommer explicitement les champs à exposer dans fields'],
                             warnings: ['N\'exposez jamais de données sensibles (passwords, tokens)']
                         }
                     },
@@ -274,7 +274,7 @@
                                 { code: '# Généré automatiquement :\n# GET /posts/ → list\n# POST /posts/ → create\n# GET /posts/{id}/ → retrieve\n# PUT /posts/{id}/ → update\n# PATCH /posts/{id}/ → partial_update\n# DELETE /posts/{id}/ → destroy', desc: 'Endpoints générés' }
                             ],
                             tips: ['ModelViewSet = ReadOnlyModelViewSet + CreateModelMixin + UpdateModelMixin + DestroyModelMixin'],
-                            warnings: ['Pensez aux permissions pour chaque action']
+                            warnings: ['Vérifier les permissions de chaque action']
                         }
                     },
                     {

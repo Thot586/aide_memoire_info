@@ -209,7 +209,7 @@
                                 { code: 'python manage.py migrate blog', desc: 'Migrer l\'app blog' },
                                 { code: 'python manage.py migrate --plan', desc: 'Voir le plan d\'exécution' }
                             ],
-                            tips: ['Faites un backup de la DB avant de migrer en production'],
+                            tips: ['Sauvegarder la base avant toute migration en production'],
                             warnings: ['Certaines migrations sont irréversibles (perte de données)']
                         }
                     },
@@ -298,7 +298,7 @@
                                 { code: '# Annotations\nfrom django.db.models import Count\nCategory.objects.annotate(\n    post_count=Count("posts")\n)', desc: 'Compter les posts par catégorie' }
                             ],
                             tips: ['Les QuerySets sont lazy : évalués seulement quand nécessaire'],
-                            warnings: ['Évitez les requêtes dans les boucles (problème N+1)']
+                            warnings: ['Une requête par ligne peut créer le problème N+1']
                         }
                     },
                     {

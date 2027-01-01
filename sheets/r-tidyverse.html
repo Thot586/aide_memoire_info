@@ -1829,7 +1829,7 @@ exp(lca_cov$coeff)
 # Référence = dernière classe
 print(lca_cov)`, desc: 'LCA avec covariables' }
                             ],
-                            tips: ['Les covariables prédisent l\'appartenance, pas les réponses', 'La dernière classe est la référence'],
+                            tips: ['Les covariables servent à prédire la classe d’appartenance', 'La dernière classe est la référence'],
                             warnings: ['Trop de covariables peut rendre le modèle instable']
                         }
                     },
@@ -2791,7 +2791,7 @@ model <- train(Species ~ ., data = train_data, method = "rf", trControl = ctrl)
 generate_model_report(model, test_data, "Species", task = "classification")`, desc: 'Rapport de modélisation' }
                             ],
                             tips: ['Automatiser les rapports pour reproductibilité', 'Exporter en RMarkdown pour PDF/HTML'],
-                            warnings: ['Adapter la fonction selon vos besoins']
+                            warnings: ['Adapter la fonction à la variable cible et au type de modèle']
                         }
                     }
                 ]

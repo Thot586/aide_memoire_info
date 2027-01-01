@@ -656,7 +656,7 @@
                                 { code: '// Synchroniser avec localStorage\nconstructor() {\n  effect(() => {\n    localStorage.setItem("user", \n      JSON.stringify(this.user())\n    )\n  })\n}', desc: 'Persistence automatique' }
                             ],
                             tips: ['effect() doit être appelé dans un contexte d\'injection'],
-                            warnings: ['Évitez de modifier des signals dans effect() sans allowSignalWrites']
+                            warnings: ['Vérifier les restrictions de la version Angular sur les écritures dans effect()']
                         }
                     }
                 ]
@@ -707,7 +707,7 @@
                                 { code: '@Pipe({ name: "timeAgo", standalone: true })\nexport class TimeAgoPipe implements PipeTransform {\n  transform(date: Date | string): string {\n    const seconds = Math.floor(\n      (Date.now() - new Date(date).getTime()) / 1000\n    )\n    if (seconds < 60) return "À l\'instant"\n    if (seconds < 3600) return `Il y a ${Math.floor(seconds/60)} min`\n    if (seconds < 86400) return `Il y a ${Math.floor(seconds/3600)} h`\n    return `Il y a ${Math.floor(seconds/86400)} j`\n  }\n}', desc: 'Pipe "il y a"' }
                             ],
                             tips: ['Les pipes purs sont plus performants (mémorisés)'],
-                            warnings: ['Évitez les pipes impurs pour les grandes listes']
+                            warnings: ['Un pipe impur peut ralentir le traitement des grandes listes']
                         }
                     }
                 ]

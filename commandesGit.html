@@ -129,7 +129,7 @@
                                 { code: 'git init mon-projet', desc: 'Crée un nouveau dossier "mon-projet" et l\'initialise' },
                                 { code: 'git init -b main', desc: 'Initialise avec "main" comme branche principale (convention GitHub)' }
                             ],
-                            tips: ['Après git init, pensez à créer un fichier .gitignore pour exclure les fichiers inutiles', 'Vérifiez que le dépôt est créé avec ls -la (vous devriez voir .git)'],
+                            tips: ['Après git init, créer un fichier .gitignore pour exclure les fichiers inutiles', 'Vérifiez que le dépôt est créé avec ls -la (vous devriez voir .git)'],
                             warnings: [],
                             notes: ['Par défaut, Git crée une branche appelée "master". GitHub utilise "main" depuis 2020. Vous pouvez configurer votre préférence avec: git config --global init.defaultBranch main']
                         }
@@ -268,7 +268,7 @@
                                 { code: 'git commit -am "Correction du bug #42"', desc: 'Stage les fichiers modifiés + commit' },
                                 { code: 'git commit -m "fix: corrige le calcul du total"', desc: 'Message avec préfixe conventionnel' }
                             ],
-                            tips: ['Écrivez des messages clairs : préférez "Ajoute validation email" à "fix"', 'Faites des commits fréquents et petits plutôt que rares et massifs', 'Convention populaire : commencez par feat:, fix:, docs:, refactor:'],
+                            tips: ['Écrivez des messages clairs : préférez "Ajoute validation email" à "fix"', 'Réserver un commit à chaque modification cohérente', 'Convention populaire : commencez par feat:, fix:, docs:, refactor:'],
                             warnings: ['Le flag -a n\'ajoute PAS les nouveaux fichiers, seulement les fichiers déjà suivis']
                         }
                     },
@@ -499,7 +499,7 @@
                                 { code: 'git pull --rebase origin main', desc: 'Pull avec rebase pour un historique propre' },
                                 { code: 'git pull origin master', desc: 'Pour les dépôts utilisant "master" comme branche principale' }
                             ],
-                            tips: ['Faites un pull avant de commencer à travailler pour avoir la dernière version', 'Préférez --rebase pour éviter les commits de merge inutiles'],
+                            tips: ['Récupérer les changements distants avant de commencer avec git pull', 'Préférez --rebase pour éviter les commits de merge inutiles'],
                             warnings: ['Pull peut créer des conflits si vous avez des modifications locales sur les mêmes fichiers'],
                             notes: ['GitHub utilise "main", Git utilise "master" par défaut. Vérifiez avec git branch -r quelle branche utilise votre dépôt.']
                         }
@@ -550,7 +550,7 @@
                                 { code: 'git checkout -- .', desc: 'Restaure TOUS les fichiers modifiés (DANGER!)' },
                                 { code: 'git checkout -- src/', desc: 'Restaure tout le dossier src/' }
                             ],
-                            tips: ['Préférez git restore (Git 2.23+) qui est plus clair : git restore fichier.txt', 'Faites un git diff avant pour voir ce que vous allez perdre'],
+                            tips: ['Préférez git restore (Git 2.23+) qui est plus clair : git restore fichier.txt', 'Vérifier avec git diff les modifications qui seront perdues'],
                             warnings: ['Les modifications annulées sont perdues DÉFINITIVEMENT!', 'Aucun moyen de récupérer les changements après cette commande']
                         }
                     },
@@ -593,7 +593,7 @@
                                 { code: 'git reset --hard origin/main', desc: 'Synchronise exactement avec le distant' },
                                 { code: 'git reset --hard a1b2c3d', desc: 'Revient au commit spécifié' }
                             ],
-                            tips: ['Faites un git stash avant si vous n\'êtes pas sûr de vouloir tout perdre', 'git reflog peut parfois récupérer des commits perdus (dans les 30 jours)'],
+                            tips: ['Mettre les modifications suivies de côté avec git stash avant de continuer', 'git reflog peut aider à retrouver un commit tant que son entrée existe'],
                             warnings: ['TOUTES les modifications non commitées seront PERDUES!', 'Les commits supprimés après un push peuvent causer des problèmes de synchronisation', 'Ne JAMAIS utiliser sur des commits déjà partagés (push)']
                         }
                     },

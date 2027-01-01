@@ -85,7 +85,7 @@
                                 { code: 'const user = { name: "Alice" }\nuser.name = "Bob" // OK - propriété modifiable', desc: 'const objet' }
                             ],
                             tips: ['Préférez const par défaut, let uniquement si réassignation nécessaire'],
-                            warnings: ['Évitez var - problèmes de hoisting et scope']
+                            warnings: ['Vérifier la portée des variables déclarées avec var']
                         }
                     },
                     {
@@ -288,7 +288,7 @@
                                 { code: 'document.querySelectorAll("button")', desc: 'Tous les boutons' },
                                 { code: 'element.querySelector(".child")', desc: 'Dans un élément' }
                             ],
-                            tips: ['querySelectorAll retourne une NodeList, pas un Array - utiliser [...nodeList] pour convertir'],
+                            tips: ['querySelectorAll renvoie une NodeList. La syntaxe [...nodeList] en fait un tableau'],
                             warnings: []
                         }
                     },
@@ -311,7 +311,7 @@
                                 { code: 'input.addEventListener("input", e => {\n  console.log(e.target.value)\n})', desc: 'Input en temps réel' }
                             ],
                             tips: ['e.preventDefault() empêche le comportement par défaut'],
-                            warnings: ['Pensez à removeEventListener pour éviter les fuites mémoire']
+                            warnings: ['Retirer les écouteurs inutilisés avec removeEventListener']
                         }
                     },
                     {
@@ -400,7 +400,7 @@
                                 { code: 'const res = await fetch("/api/users", {\n  method: "POST",\n  headers: { "Content-Type": "application/json" },\n  body: JSON.stringify({ name: "Alice" })\n})', desc: 'POST JSON' },
                                 { code: 'if (!res.ok) throw new Error(res.statusText)', desc: 'Vérifier le statut' }
                             ],
-                            tips: ['fetch ne rejette que sur erreur réseau, pas sur 404/500 - vérifiez res.ok'],
+                            tips: ['Une réponse HTTP 404 ou 500 peut résoudre la promesse de fetch. Vérifier res.ok'],
                             warnings: ['res.json() est aussi une Promise, n\'oubliez pas await']
                         }
                     }
@@ -513,7 +513,7 @@
                                 { code: 'const c = new Circle(5)\nc.radius = 10 // Setter\nconsole.log(c.area) // Getter (78.54...)', desc: 'Utilisation transparente' }
                             ],
                             tips: ['Les getters sont parfaits pour les propriétés calculées'],
-                            warnings: ['Évitez les effets de bord dans les getters']
+                            warnings: ['Un getter se limite à lire ou à calculer une valeur']
                         }
                     }
                 ]
@@ -582,7 +582,7 @@
                                 { code: 'const name = user?.name ?? "Anonyme"', desc: 'Avec nullish coalescing' }
                             ],
                             tips: ['Combine bien avec ?? (nullish coalescing) pour les valeurs par défaut'],
-                            warnings: ['Retourne undefined, pas une erreur - peut masquer des bugs']
+                            warnings: ['Le résultat undefined peut masquer une erreur']
                         }
                     }
                 ]

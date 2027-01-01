@@ -269,7 +269,7 @@ refactor/simplify-utils`, desc: '📝 Conventions de nommage' }
                             ],
                             warnings: [
                                 'Ne travaillez JAMAIS directement sur main',
-                                'Évitez les noms génériques comme "dev" ou "test"'
+                                'Nommer la branche selon la modification prévue'
                             ]
                         }
                     },
@@ -304,7 +304,7 @@ git status -s
 # ?? = Non suivi`, desc: 'Status compact' }
                             ],
                             tips: [
-                                'Faites git status AVANT chaque commit',
+                                'Vérifier les fichiers avec git status avant chaque commit',
                                 'git diff --staged montre exactement ce qui sera commité'
                             ],
                             warnings: []
@@ -314,7 +314,7 @@ git status -s
                         cmd: 'Sauvegarder mon travail (commit)',
                         desc: 'Créer un point de sauvegarde avec un message clair',
                         details: {
-                            explanation: 'Un commit est une photo de votre code à un instant T. Faites des commits fréquents et atomiques (un commit = un changement logique).',
+                            explanation: 'Un commit conserve un état du projet. Chaque commit peut regrouper les changements nécessaires à une même correction.',
                             syntax: 'git add <fichiers>\ngit commit -m "<type>: <description>"',
                             options: [
                                 { flag: 'feat:', desc: 'Nouvelle fonctionnalité' },
@@ -350,7 +350,7 @@ git commit -am "fix: corrige le bug d'affichage"`, desc: 'Raccourci commit -am' 
                             ],
                             tips: [
                                 'Commits fréquents et atomiques : un commit = un changement logique',
-                                'Message clair : décrit le QUOI, pas le COMMENT',
+                                'Le message décrit la modification apportée',
                                 'Utilisez les préfixes feat:, fix:, docs: pour un historique lisible'
                             ],
                             warnings: [
@@ -362,7 +362,7 @@ git commit -am "fix: corrige le bug d'affichage"`, desc: 'Raccourci commit -am' 
                         cmd: 'Envoyer mon travail sur GitHub',
                         desc: 'Pousser mes commits vers le dépôt distant',
                         details: {
-                            explanation: 'Push envoie vos commits locaux vers GitHub. Faites-le régulièrement pour sauvegarder votre travail.',
+                            explanation: 'git push transmet les commits locaux au dépôt distant.',
                             syntax: 'git push [-u] origin <branche>',
                             options: [
                                 { flag: '-u', desc: 'Lie la branche locale à la distante (première fois)' },
@@ -391,7 +391,7 @@ git push`, desc: 'Workflow complet' }
                                 'Poussez régulièrement pour ne pas perdre votre travail'
                             ],
                             warnings: [
-                                'Si push échoue avec "rejected", faites d\'abord git pull'
+                                'En cas de rejet, vérifier le motif et les changements distants'
                             ]
                         }
                     },
@@ -399,7 +399,7 @@ git push`, desc: 'Workflow complet' }
                         cmd: 'Récupérer les dernières modifications',
                         desc: 'Mettre à jour ma branche avec les changements distants',
                         details: {
-                            explanation: 'Pull récupère et fusionne les modifications du dépôt distant. Faites-le régulièrement, surtout avant de commencer à travailler.',
+                            explanation: 'git pull récupère les modifications distantes et les intègre à la branche locale.',
                             syntax: 'git pull [origin] [branche]',
                             options: [
                                 { flag: 'git pull', desc: 'Récupère la branche courante' },
@@ -423,7 +423,7 @@ git pull
 # Maintenant vous êtes à jour !`, desc: 'Routine matinale' }
                             ],
                             tips: [
-                                'Faites git pull AVANT de commencer à travailler',
+                                'Actualiser la branche avec git pull avant de commencer',
                                 'git pull = git fetch + git merge',
                                 '--rebase garde un historique plus propre'
                             ],
@@ -728,7 +728,7 @@ gh pr checkout 123`, desc: 'Avec GitHub CLI' }
                             ],
                             tips: [
                                 'PRs petites (< 400 lignes) sont plus faciles à reviewer',
-                                'Expliquez le POURQUOI, pas le QUOI (le code montre le quoi)',
+                                'Expliquer la raison du changement',
                                 'Ajoutez des screenshots pour les changements UI'
                             ],
                             warnings: []
@@ -967,7 +967,7 @@ git reset --hard HEAD~1
 # ⚠️ Revenir à un commit spécifique
 git reset --hard abc123`, desc: 'Reset hard (DANGER)' },
                                 { code: `# OUPS ! J'ai fait reset --hard par erreur !
-# Pas de panique, reflog garde tout pendant 90 jours
+# Le reflog local peut contenir le commit recherché
 
 git reflog  # Voir l'historique des actions
 # abc123 HEAD@{0}: reset: moving to HEAD~1
@@ -979,8 +979,8 @@ git checkout def456
 git reset --hard def456`, desc: '🚑 Récupérer après reset --hard' }
                             ],
                             tips: [
-                                'reflog est votre filet de sécurité (garde 90 jours)',
-                                'Faites git stash avant en cas de doute'
+                                'git reflog affiche les positions récentes de HEAD dans ce dépôt',
+                                'Mettre les modifications suivies de côté avec git stash'
                             ],
                             warnings: [
                                 '⚠️ DANGER : toutes les modifications non commitées sont PERDUES',
@@ -1087,7 +1087,7 @@ asdfgh           # ???
 Fixed stuff      # Pas de type, pas descriptif`, desc: 'À éviter' }
                             ],
                             tips: [
-                                'Décrivez le QUOI, pas le COMMENT',
+                                'Décrire la modification',
                                 'Première lettre en minuscule après le type',
                                 'Pas de point à la fin',
                                 'Limite recommandée : 72 caractères'
@@ -1473,7 +1473,7 @@ __pycache__/
                                 { code: 'git reset --hard HEAD~1', desc: '⚠️ Supprime tout' }
                             ],
                             tips: [],
-                            warnings: ['--hard est IRRÉVERSIBLE (sauf reflog)']
+                            warnings: ['--hard peut effacer définitivement les modifications locales non validées']
                         }
                     },
                     {
@@ -1498,7 +1498,7 @@ __pycache__/
                     },
                     {
                         cmd: 'git reflog',
-                        desc: 'Historique des actions (filet de sécurité)',
+                        desc: 'Historique local des déplacements de HEAD',
                         details: {
                             explanation: 'Affiche l\'historique de toutes les actions Git. Permet de récupérer des commits "perdus".',
                             syntax: 'git reflog',
@@ -1508,7 +1508,7 @@ __pycache__/
                                 { code: 'git checkout HEAD@{2}', desc: 'Revenir à un état' },
                                 { code: 'git reset --hard HEAD@{3}', desc: 'Récupérer après erreur' }
                             ],
-                            tips: ['Votre filet de sécurité ! Garde tout pendant 90 jours'],
+                            tips: ['Les entrées expirent. Leur durée de conservation dépend de la configuration de Git'],
                             warnings: []
                         }
                     }

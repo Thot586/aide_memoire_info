@@ -454,7 +454,7 @@
                                 { code: '# Hadolint (linter)\nhadolint Dockerfile\nhadolint --ignore DL3008 Dockerfile', desc: 'Lint Dockerfile' }
                             ],
                             tips: ['Utilisez des images distroless ou scratch quand possible'],
-                            warnings: ['Évitez ADD sauf pour extraire des archives']
+                            warnings: ['Réserver ADD à l’extraction des archives dans cet exemple']
                         }
                     },
                     {
@@ -797,7 +797,7 @@
                                 { code: '# Audit RBAC\nkubectl auth can-i --list --as=system:serviceaccount:default:myapp', desc: 'Audit' }
                             ],
                             tips: ['Principe du moindre privilège - donnez le minimum nécessaire'],
-                            warnings: ['Évitez cluster-admin sauf absolument nécessaire']
+                            warnings: ['Réserver cluster-admin aux tâches qui exigent ces droits']
                         }
                     },
                     {

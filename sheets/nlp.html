@@ -167,7 +167,7 @@ nltk.download('wordnet')`, desc: 'Setup complet' },
 pip install spacy transformers torch
 python -m spacy download fr_core_news_md`, desc: 'Setup minimal' }
                             ],
-                            tips: ['Installez progressivement selon vos besoins'],
+                            tips: ['Installer les bibliothèques nécessaires au traitement choisi'],
                             warnings: []
                         }
                     },
@@ -771,7 +771,7 @@ for label, score in zip(result['labels'], result['scores']):
 # ✓ bug: 0.95
 # ✓ urgent: 0.87`, desc: 'Classification multi-label' }
                             ],
-                            tips: ['Parfait pour le prototypage rapide', 'Personnalisez les catégories selon vos besoins'],
+                            tips: ['Permet de préparer un premier modèle', 'Choisir les catégories à reconnaître dans le texte'],
                             warnings: ['Plus lent que les classifieurs entraînés']
                         }
                     },
@@ -1469,7 +1469,7 @@ topics, probs = topic_model.fit_transform(documents)
 # Les topics auront des labels générés par le LLM
 print(topic_model.get_topic_info())`, desc: 'Labels LLM avec Ollama' }
                             ],
-                            tips: ['Installez Ollama et téléchargez mistral : ollama pull mistral', 'Personnalisez le prompt selon vos besoins'],
+                            tips: ['Installez Ollama et téléchargez mistral : ollama pull mistral', 'Préciser la tâche et le format de réponse dans la consigne'],
                             warnings: ['Nécessite Ollama installé et en cours d\'exécution']
                         }
                     },

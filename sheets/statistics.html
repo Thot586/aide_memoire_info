@@ -381,7 +381,7 @@ print(tukey)`, desc: 'ANOVA et post-hoc' }
                         desc: 'Mann-Whitney, Wilcoxon, Kruskal-Wallis',
                         details: {
                             explanation: 'Tests qui ne supposent pas de distribution particulière des données.',
-                            syntax: 'Basées sur les rangs plutôt que les valeurs',
+                            syntax: 'Calculées à partir des rangs',
                             options: [
                                 { flag: 'Mann-Whitney U', desc: 'Alternative au t-test indépendant' },
                                 { flag: 'Wilcoxon signed-rank', desc: 'Alternative au t-test apparié' },
@@ -658,7 +658,7 @@ r_squared = r ** 2  # 0.56 = 56% de variance expliquee`, desc: 'Corrélation de 
                             explanation: 'Corrélation de Spearman est basée sur les rangs, détecte les relations monotones non-linéaires.',
                             syntax: '$$\\rho = 1 - \\frac{6\\sum d_i^2}{n(n^2-1)}$$',
                             options: [
-                                { flag: 'Rangs', desc: 'Basée sur les rangs, pas les valeurs' },
+                                { flag: 'Rangs', desc: 'Calculée à partir des rangs' },
                                 { flag: 'Monotone', desc: 'Détecte relations monotones (croissantes/décroissantes)' },
                                 { flag: 'Robuste', desc: 'Moins sensible aux outliers' }
                             ],

@@ -96,7 +96,7 @@
                             examples: [
                                 { code: 'src/\n  components/       # Composants réutilisables\n    Button/\n      Button.jsx\n      Button.css\n  features/         # Fonctionnalités métier\n    users/\n      UserList.jsx\n      UserCard.jsx\n  hooks/            # Custom hooks\n    useLocalStorage.js\n    useDebounce.js\n  context/          # Contextes React\n    AuthContext.jsx\n  services/         # Appels API\n    api.js\n    userService.js\n  utils/            # Utilitaires\n  App.jsx\n  main.jsx', desc: 'Structure type' }
                             ],
-                            tips: ['Groupez par fonctionnalité plutôt que par type de fichier'],
+                            tips: ['Regrouper les fichiers par fonctionnalité'],
                             warnings: []
                         }
                     },
@@ -320,7 +320,7 @@
                             examples: [
                                 { code: '// context/AuthContext.jsx\nconst AuthContext = createContext(null)\n\nconst initialState = {\n  user: null,\n  isAuthenticated: false,\n  loading: true\n}\n\nfunction authReducer(state, action) {\n  switch (action.type) {\n    case "LOGIN":\n      return {\n        ...state,\n        user: action.payload,\n        isAuthenticated: true,\n        loading: false\n      }\n    case "LOGOUT":\n      return {\n        ...state,\n        user: null,\n        isAuthenticated: false,\n        loading: false\n      }\n    case "SET_LOADING":\n      return { ...state, loading: action.payload }\n    default:\n      return state\n  }\n}\n\nexport function AuthProvider({ children }) {\n  const [state, dispatch] = useReducer(authReducer, initialState)\n  \n  const login = (userData) => {\n    dispatch({ type: "LOGIN", payload: userData })\n  }\n  \n  const logout = () => {\n    dispatch({ type: "LOGOUT" })\n  }\n  \n  return (\n    <AuthContext.Provider value={{ ...state, login, logout }}>\n      {children}\n    </AuthContext.Provider>\n  )\n}\n\nexport function useAuth() {\n  const context = useContext(AuthContext)\n  if (!context) throw new Error("useAuth must be within AuthProvider")\n  return context\n}', desc: 'AuthContext complet' }
                             ],
-                            tips: ['Exposez des actions (login, logout) plutôt que dispatch'],
+                            tips: ['Exposer les actions login et logout aux composants'],
                             warnings: []
                         }
                     },

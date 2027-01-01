@@ -333,7 +333,7 @@
                                 { code: '# Colonnes par pattern\ndf.filter(regex="^price_")', desc: 'Colonnes commençant par' }
                             ],
                             tips: ['[[]] pour garder un DataFrame, [] pour une Series', 'filter() est puissant avec regex'],
-                            warnings: ['df.col marche mais évitez si noms avec espaces ou conflits']
+                            warnings: ['Utiliser les crochets si le nom contient des espaces ou désigne un attribut']
                         }
                     },
                     {
@@ -476,7 +476,7 @@
                                 { code: '# map() avec dictionnaire\ndf["sexe_label"] = df["sexe"].map({"M": "Homme", "F": "Femme"})', desc: 'Remapping avec dict' }
                             ],
                             tips: ['map() est plus rapide avec un dictionnaire', 'Préférez les opérations vectorisées quand possible'],
-                            warnings: ['apply() peut être lent - évitez sur gros datasets']
+                            warnings: ['apply() peut ralentir le traitement des grands tableaux']
                         }
                     },
                     {
@@ -1082,7 +1082,7 @@
                                 { code: '# Jours ouvrés\nfrom pandas.tseries.offsets import BDay\ndf["livraison"] = df["date"] + BDay(5)', desc: '5 jours ouvrés' }
                             ],
                             tips: ['.dt.days pour convertir timedelta en nombre', 'BDay() pour les jours ouvrés'],
-                            warnings: ['La différence donne un timedelta, pas un int']
+                            warnings: ['La différence est une durée de type timedelta']
                         }
                     }
                 ]

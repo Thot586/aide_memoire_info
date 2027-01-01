@@ -724,7 +724,7 @@
                             examples: [
                                 { code: 'check_requirements() {\n  info "Vérification des prérequis..."\n  \n  # Vérifier les commandes nécessaires\n  local required_cmds=(git docker rsync ssh)\n  for cmd in "${required_cmds[@]}"; do\n    command -v "$cmd" >/dev/null 2>&1 || die "$cmd n\'est pas installé"\n  done\n  \n  # Vérifier les fichiers de config\n  [ -f ".env" ] || die "Fichier .env manquant"\n  [ -f "docker-compose.yml" ] || die "docker-compose.yml manquant"\n  \n  # Vérifier les droits\n  [ -w "$LOG_FILE" ] || touch "$LOG_FILE" 2>/dev/null || die "Impossible d\'écrire dans $LOG_FILE"\n  \n  # Vérifier la connexion réseau\n  ping -c1 -W2 "$DEPLOY_HOST" >/dev/null 2>&1 || die "Serveur $DEPLOY_HOST inaccessible"\n  \n  info "Tous les prérequis sont satisfaits"\n}', desc: 'Vérifications complètes' }
                             ],
-                            tips: ['Échouez tôt et clairement plutôt que tard avec des erreurs cryptiques'],
+                            tips: ['Signaler une erreur dès sa détection et en préciser la cause'],
                             warnings: []
                         }
                     },

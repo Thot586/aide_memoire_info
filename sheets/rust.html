@@ -284,7 +284,7 @@
                                 { code: 'use rayon::prelude::*;\n\nfn main() {\n    let data: Vec<i32> = (0..1_000_000).collect();\n    \n    // Transformation parallèle\n    let results: Vec<i32> = data\n        .par_iter()\n        .map(|x| expensive_computation(*x))\n        .filter(|x| *x > 100)\n        .collect();\n    \n    // Réduction parallèle\n    let sum: i64 = data\n        .par_iter()\n        .map(|x| (*x as i64).pow(2))\n        .sum();\n}', desc: 'Map/reduce parallèle' }
                             ],
                             tips: ['Rayon choisit automatiquement le nombre de threads'],
-                            warnings: ['Évitez pour I/O-bound (utilisez tokio)']
+                            warnings: ['Pour les tâches qui attendent surtout des entrées et sorties, utiliser Tokio']
                         }
                     },
                     {
@@ -700,7 +700,7 @@
                         cmd: 'Configurer Tokio correctement',
                         desc: 'Runtime flavors et features',
                         details: {
-                            explanation: 'Tokio offre différentes configurations de runtime selon vos besoins de performance.',
+                            explanation: 'Tokio peut exécuter les tâches sur un seul thread ou sur plusieurs.',
                             syntax: 'cargo add tokio --features full',
                             options: [
                                 { flag: 'rt-multi-thread', desc: 'Runtime multi-threadé' },

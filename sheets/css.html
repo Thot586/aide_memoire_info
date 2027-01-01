@@ -114,7 +114,7 @@ div#container { max-width: 1200px; }`, desc: 'Sélecteurs de base' }
                             ],
                             tips: [
                                 'Préférez les classes aux id (réutilisables)',
-                                'Évitez les sélecteurs trop spécifiques',
+                                'Limiter la spécificité des sélecteurs',
                                 'box-sizing: border-box sur * est une bonne pratique'
                             ],
                             warnings: []
@@ -558,7 +558,7 @@ input::placeholder {
                             tips: [
                                 'gap remplace les margins pour l\'espacement',
                                 'flex-wrap: wrap pour les layouts responsives',
-                                'Pensez Flexbox pour les layouts 1D'
+                                'Flexbox organise les éléments en ligne ou en colonne'
                             ],
                             warnings: []
                         }
@@ -1754,7 +1754,7 @@ p {
                             tips: [
                                 'text-underline-offset améliore le rendu du soulignement',
                                 'letter-spacing en em s\'adapte à la taille',
-                                'Évitez justify sur écrans étroits'
+                                'Sur écran étroit, le texte justifié peut créer de grands espaces'
                             ],
                             warnings: []
                         }
@@ -1879,7 +1879,7 @@ body {
 }`, desc: 'Transitions' }
                             ],
                             tips: [
-                                'Évitez "all" pour les performances',
+                                'Limiter la transition aux propriétés qui changent',
                                 'ease-out pour entrées, ease-in pour sorties',
                                 'cubic-bezier.com pour créer des courbes'
                             ],
@@ -2033,7 +2033,7 @@ body {
                             ],
                             tips: [
                                 'transform est très performant (GPU)',
-                                'Animez transform plutôt que left/top',
+                                'Utiliser transform pour animer les déplacements',
                                 'transform-origin change le point de pivot'
                             ],
                             warnings: []

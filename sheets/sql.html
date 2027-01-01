@@ -84,7 +84,7 @@
                                 { code: 'SELECT * FROM clients LIMIT 10', desc: 'Les 10 premières lignes' },
                                 { code: 'SELECT TOP 10 * FROM clients', desc: 'SQL Server : 10 premières lignes' }
                             ],
-                            tips: ['Évitez SELECT * en production, spécifiez les colonnes', 'Toujours utiliser LIMIT pour les grandes tables'],
+                            tips: ['En production, nommer les colonnes nécessaires', 'Toujours utiliser LIMIT pour les grandes tables'],
                             warnings: ['SELECT * peut être très lent sur de grandes tables']
                         }
                     },
@@ -1028,7 +1028,7 @@
                                 { code: 'ALTER TABLE clients\nRENAME COLUMN nom TO nom_complet', desc: 'Renommer une colonne' },
                                 { code: 'ALTER TABLE commandes\nADD CONSTRAINT fk_client\nFOREIGN KEY (client_id) REFERENCES clients(id)', desc: 'Ajouter une clé étrangère' }
                             ],
-                            tips: ['Faites un backup avant de modifier la structure', 'Ajoutez les colonnes avec DEFAULT pour éviter les NULL'],
+                            tips: ['Sauvegarder la base avant de modifier sa structure', 'Ajoutez les colonnes avec DEFAULT pour éviter les NULL'],
                             warnings: ['DROP COLUMN est irréversible', 'Modifier le type peut échouer si données incompatibles']
                         }
                     },

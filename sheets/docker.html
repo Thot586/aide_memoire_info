@@ -114,7 +114,7 @@
                                 { code: '# Node.js app\nFROM node:20-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --only=production\nCOPY . .\nEXPOSE 3000\nCMD ["node", "server.js"]', desc: 'App Node.js' }
                             ],
                             tips: ['Utilisez des images slim/alpine pour réduire la taille', 'Combinez les RUN pour réduire les layers', 'Copiez d\'abord les dépendances puis le code'],
-                            warnings: ['Évitez ADD sauf pour extraire des archives', 'Ne stockez jamais de secrets dans le Dockerfile']
+                            warnings: ['Réserver ADD à l’extraction des archives dans cet exemple', 'Ne stockez jamais de secrets dans le Dockerfile']
                         }
                     },
                     {
@@ -153,7 +153,7 @@
                                 { code: 'docker tag myapp:latest myapp:$(git rev-parse --short HEAD)', desc: 'Tag avec commit SHA' }
                             ],
                             tips: ['Utilisez le semantic versioning (major.minor.patch)', 'Tagguez aussi avec le SHA du commit pour traçabilité'],
-                            warnings: ['latest ne signifie pas forcément la plus récente - évitez en production']
+                            warnings: ['Le tag latest ne garantit pas la version la plus récente. Fixer la version en production']
                         }
                     },
                     {

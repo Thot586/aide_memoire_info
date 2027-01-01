@@ -279,7 +279,7 @@ print(x_opt)  # proche de [0, 0]`, desc: 'Gradient Descent from scratch' }
                         cmd: 'SGD et Mini-batch',
                         desc: 'Stochastic Gradient Descent',
                         details: {
-                            explanation: 'Calcule le gradient sur un échantillon plutôt que tout le dataset.',
+                            explanation: 'Calcule le gradient sur un échantillon des données.',
                             syntax: '$$\\theta_{t+1} = \\theta_t - \\eta \\nabla f(\\theta_t; x_i)$$',
                             options: [
                                 { flag: 'Batch GD', desc: 'Tout le dataset, stable mais lent' },
@@ -633,7 +633,7 @@ def genetic_algorithm(fitness_fn, n_genes, pop_size=100, n_generations=100,
                             options: [
                                 { flag: 'Roulette', desc: 'Proba proportionnelle au fitness' },
                                 { flag: 'Tournament', desc: 'Compétition entre k individus' },
-                                { flag: 'Rank', desc: 'Basé sur le rang, pas la valeur' },
+                                { flag: 'Rank', desc: 'Fondé sur le rang de chaque valeur' },
                                 { flag: 'Élitisme', desc: 'Garde les meilleurs directement' }
                             ],
                             examples: [
